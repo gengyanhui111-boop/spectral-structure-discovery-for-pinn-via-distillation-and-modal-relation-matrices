@@ -1,0 +1,15 @@
+{
+  "figure_id": "FIG-0005",
+  "title": "NC-style field maps for four PDE cases",
+  "intent": "Show ground truth, plain-student, structured-student predictions and absolute error for all four cases as contour maps, matching the visual convention of Liu et al., Nat. Commun. 16:9558 (2025), Fig. 4.",
+  "data_provenance": "Re-materialized models from method/pipeline.py::run_case, seed=0, identical training protocol and budget. Recomputed held-out MSE matches the frozen results/raw/full_results.json to 6 decimals for all four cases (verified in export_fields.py). No new experiments; visualization only.",
+  "layout": "4 rows (C1-C4) x 4 columns (truth / plain / structured / absolute error). 2D cases use true contour fields; 1D cases use x-t evolution fields plus a 1D profile at the sampled time.",
+  "source_files": {
+    "code": "Figure/Data/FIG-0005_field_maps/code/plot.py",
+    "export": "Figure/Data/FIG-0005_field_maps/code/export_fields.py",
+    "data": "Figure/Data/FIG-0005_field_maps/data/*.npz"
+  },
+  "status": "exported",
+  "formats": ["pdf", "png"],
+  "target_manuscript": "Figure 5 in paper/manuscript_v4_submission.{md,tex}"
+}

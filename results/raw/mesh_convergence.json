@@ -1,0 +1,576 @@
+{
+  "levels": [
+    5,
+    7,
+    9,
+    11
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "dt": 0.1,
+  "t_train": 0.4,
+  "t_transfer": 0.8,
+  "discretization": [
+    {
+      "N": 5,
+      "pressure_dof": 25,
+      "velocity_dof": 40,
+      "p_L2": 0.002046568519417757,
+      "u_L2": 0.002474489870031677,
+      "p_Linf": 0.011072134998992733,
+      "discrete_rot2_residual": 1.0152079257436445e-15,
+      "t": 0.4
+    },
+    {
+      "N": 7,
+      "pressure_dof": 49,
+      "velocity_dof": 84,
+      "p_L2": 3.1016656631852796e-05,
+      "u_L2": 0.0003224205131826868,
+      "p_Linf": 0.00020911972439885407,
+      "discrete_rot2_residual": 4.939772791687055e-16,
+      "t": 0.4
+    },
+    {
+      "N": 9,
+      "pressure_dof": 81,
+      "velocity_dof": 144,
+      "p_L2": 2.6726966368788777e-07,
+      "u_L2": 0.00032035857805295937,
+      "p_Linf": 2.085821579678182e-06,
+      "discrete_rot2_residual": 1.0404133825175662e-15,
+      "t": 0.4
+    },
+    {
+      "N": 11,
+      "pressure_dof": 121,
+      "velocity_dof": 220,
+      "p_L2": 1.4995316150833688e-09,
+      "u_L2": 0.00032035842723263384,
+      "p_Linf": 1.3124927256136232e-08,
+      "discrete_rot2_residual": 1.4126131269369043e-15,
+      "t": 0.4
+    }
+  ],
+  "pipeline": [
+    {
+      "N": 5,
+      "pressure_dof": 25,
+      "train_nodes": 15,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "stats": {
+        "sym_residual_plain": {
+          "mean": 0.21309999999999998,
+          "std": 0.12338021559391117
+        },
+        "sym_residual_struct": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "plain_student_mse": {
+          "mean": 0.008812366666666667,
+          "std": 0.002948289552043505
+        },
+        "struct_student_mse": {
+          "mean": 0.0021128833333333335,
+          "std": 0.002550796195835506
+        },
+        "plain_transfer_mse": {
+          "mean": 0.016443813333333335,
+          "std": 0.0016785888287553393
+        },
+        "struct_transfer_mse": {
+          "mean": 0.01344506,
+          "std": 0.0009565052730643987
+        },
+        "distill_sym_gain_pct": {
+          "mean": -62.633333333333326,
+          "std": 59.516514981604516
+        },
+        "direct_sym_residual": {
+          "mean": 0.08919333333333333,
+          "std": 0.02738300730177182
+        },
+        "distilled_sym_residual": {
+          "mean": 0.14778333333333332,
+          "std": 0.08431176166796395
+        }
+      },
+      "records": [
+        {
+          "case": "C4_darcy_sem",
+          "seed": 0,
+          "structure": "rot2",
+          "teacher_mse": 0.00531054,
+          "train_mse": 0.00113833,
+          "sparsity_ratio": 325,
+          "node_count": 15,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.11095,
+          "direct_sym_residual": 0.05588,
+          "distilled_sym_residual": 0.10773,
+          "distill_sym_gain_pct": -92.8,
+          "sym_residual_plain": 0.33848,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.01296793,
+          "struct_student_mse": 0.00040106,
+          "plain_transfer_mse": 0.01830646,
+          "struct_transfer_mse": 0.01217585,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 5
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 1,
+          "structure": "rot2",
+          "teacher_mse": 0.00125459,
+          "train_mse": 0.00084988,
+          "sparsity_ratio": 325,
+          "node_count": 15,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.21508,
+          "direct_sym_residual": 0.12295,
+          "distilled_sym_residual": 0.26507,
+          "distill_sym_gain_pct": -115.6,
+          "sym_residual_plain": 0.04532,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00702969,
+          "struct_student_mse": 0.00021887,
+          "plain_transfer_mse": 0.01423797,
+          "struct_transfer_mse": 0.01367447,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 5
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 2,
+          "structure": "rot2",
+          "teacher_mse": 0.00399435,
+          "train_mse": 0.00022948,
+          "sparsity_ratio": 325,
+          "node_count": 15,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.13882,
+          "direct_sym_residual": 0.08875,
+          "distilled_sym_residual": 0.07055,
+          "distill_sym_gain_pct": 20.5,
+          "sym_residual_plain": 0.2555,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00643948,
+          "struct_student_mse": 0.00571872,
+          "plain_transfer_mse": 0.01678701,
+          "struct_transfer_mse": 0.01448486,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 5
+        }
+      ],
+      "wall_seconds": 18.4
+    },
+    {
+      "N": 7,
+      "pressure_dof": 49,
+      "train_nodes": 29,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "stats": {
+        "sym_residual_plain": {
+          "mean": 0.10368,
+          "std": 0.026170506300031725
+        },
+        "sym_residual_struct": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "plain_student_mse": {
+          "mean": 0.00131153,
+          "std": 0.000321406917888627
+        },
+        "struct_student_mse": {
+          "mean": 0.0002490566666666667,
+          "std": 9.148256858853253e-05
+        },
+        "plain_transfer_mse": {
+          "mean": 0.028660786666666663,
+          "std": 0.0004495684864647672
+        },
+        "struct_transfer_mse": {
+          "mean": 0.028185730000000003,
+          "std": 0.0012527095181246132
+        },
+        "distill_sym_gain_pct": {
+          "mean": -113.2,
+          "std": 127.82401965202003
+        },
+        "direct_sym_residual": {
+          "mean": 0.07211666666666666,
+          "std": 0.034303245068392905
+        },
+        "distilled_sym_residual": {
+          "mean": 0.11067666666666666,
+          "std": 0.032615385258426055
+        }
+      },
+      "records": [
+        {
+          "case": "C4_darcy_sem",
+          "seed": 0,
+          "structure": "rot2",
+          "teacher_mse": 0.00133166,
+          "train_mse": 0.00055625,
+          "sparsity_ratio": 324,
+          "node_count": 29,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.1052,
+          "direct_sym_residual": 0.02379,
+          "distilled_sym_residual": 0.09208,
+          "distill_sym_gain_pct": -287.1,
+          "sym_residual_plain": 0.12413,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00167247,
+          "struct_student_mse": 0.00037825,
+          "plain_transfer_mse": 0.02899514,
+          "struct_transfer_mse": 0.02989001,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 7
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 1,
+          "structure": "rot2",
+          "teacher_mse": 0.00052953,
+          "train_mse": 0.00015287,
+          "sparsity_ratio": 324,
+          "node_count": 29,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.03663,
+          "direct_sym_residual": 0.09995,
+          "distilled_sym_residual": 0.08342,
+          "distill_sym_gain_pct": 16.5,
+          "sym_residual_plain": 0.06674,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.0008918,
+          "struct_student_mse": 0.00019041,
+          "plain_transfer_mse": 0.02802529,
+          "struct_transfer_mse": 0.02691467,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 7
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 2,
+          "structure": "rot2",
+          "teacher_mse": 0.00048675,
+          "train_mse": 0.00024038,
+          "sparsity_ratio": 324,
+          "node_count": 29,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.06158,
+          "direct_sym_residual": 0.09261,
+          "distilled_sym_residual": 0.15653,
+          "distill_sym_gain_pct": -69.0,
+          "sym_residual_plain": 0.12017,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00137032,
+          "struct_student_mse": 0.00017851,
+          "plain_transfer_mse": 0.02896193,
+          "struct_transfer_mse": 0.02775251,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 7
+        }
+      ],
+      "wall_seconds": 12.9
+    },
+    {
+      "N": 9,
+      "pressure_dof": 81,
+      "train_nodes": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "stats": {
+        "sym_residual_plain": {
+          "mean": 0.08779333333333333,
+          "std": 0.01441107059019404
+        },
+        "sym_residual_struct": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "plain_student_mse": {
+          "mean": 0.0009552333333333334,
+          "std": 0.0004516582631690567
+        },
+        "struct_student_mse": {
+          "mean": 0.00012335666666666667,
+          "std": 2.0858722129816318e-05
+        },
+        "plain_transfer_mse": {
+          "mean": 0.022926363333333335,
+          "std": 0.00044502394072928506
+        },
+        "struct_transfer_mse": {
+          "mean": 0.022252333333333336,
+          "std": 0.0003696364583689708
+        },
+        "distill_sym_gain_pct": {
+          "mean": -23.366666666666664,
+          "std": 41.961437323121125
+        },
+        "direct_sym_residual": {
+          "mean": 0.07723666666666666,
+          "std": 0.018576509060878175
+        },
+        "distilled_sym_residual": {
+          "mean": 0.09113,
+          "std": 0.022699538908679765
+        }
+      },
+      "records": [
+        {
+          "case": "C4_darcy_sem",
+          "seed": 0,
+          "structure": "rot2",
+          "teacher_mse": 0.00061202,
+          "train_mse": 0.00035076,
+          "sparsity_ratio": 324,
+          "node_count": 48,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.05677,
+          "direct_sym_residual": 0.06466,
+          "distilled_sym_residual": 0.06119,
+          "distill_sym_gain_pct": 5.4,
+          "sym_residual_plain": 0.10285,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00081673,
+          "struct_student_mse": 0.0001369,
+          "plain_transfer_mse": 0.02278905,
+          "struct_transfer_mse": 0.02210757,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 9
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 1,
+          "structure": "rot2",
+          "teacher_mse": 0.00032442,
+          "train_mse": 0.00018118,
+          "sparsity_ratio": 324,
+          "node_count": 48,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.05641,
+          "direct_sym_residual": 0.1035,
+          "distilled_sym_residual": 0.09607,
+          "distill_sym_gain_pct": 7.2,
+          "sym_residual_plain": 0.06837,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00048448,
+          "struct_student_mse": 0.00013928,
+          "plain_transfer_mse": 0.02246311,
+          "struct_transfer_mse": 0.02275972,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 9
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 2,
+          "structure": "rot2",
+          "teacher_mse": 0.00033223,
+          "train_mse": 0.00036055,
+          "sparsity_ratio": 324,
+          "node_count": 48,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.03045,
+          "direct_sym_residual": 0.06355,
+          "distilled_sym_residual": 0.11613,
+          "distill_sym_gain_pct": -82.7,
+          "sym_residual_plain": 0.09216,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00156449,
+          "struct_student_mse": 9.389e-05,
+          "plain_transfer_mse": 0.02352693,
+          "struct_transfer_mse": 0.02188971,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 9
+        }
+      ],
+      "wall_seconds": 11.5
+    },
+    {
+      "N": 11,
+      "pressure_dof": 121,
+      "train_nodes": 72,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "stats": {
+        "sym_residual_plain": {
+          "mean": 0.08244666666666667,
+          "std": 0.028333716467997785
+        },
+        "sym_residual_struct": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "plain_student_mse": {
+          "mean": 0.0009225366666666666,
+          "std": 0.0004257592263500842
+        },
+        "struct_student_mse": {
+          "mean": 0.00015358666666666666,
+          "std": 3.855785033196511e-05
+        },
+        "plain_transfer_mse": {
+          "mean": 0.023855249999999998,
+          "std": 0.0009329608147183887
+        },
+        "struct_transfer_mse": {
+          "mean": 0.02231622333333333,
+          "std": 0.00012705267682693247
+        },
+        "distill_sym_gain_pct": {
+          "mean": -28.499999999999996,
+          "std": 28.545519204713486
+        },
+        "direct_sym_residual": {
+          "mean": 0.08255666666666667,
+          "std": 0.023341324345936804
+        },
+        "distilled_sym_residual": {
+          "mean": 0.10011333333333333,
+          "std": 0.009533318181806145
+        }
+      },
+      "records": [
+        {
+          "case": "C4_darcy_sem",
+          "seed": 0,
+          "structure": "rot2",
+          "teacher_mse": 0.00057669,
+          "train_mse": 0.00032592,
+          "sparsity_ratio": 325,
+          "node_count": 72,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.05055,
+          "direct_sym_residual": 0.05913,
+          "distilled_sym_residual": 0.09863,
+          "distill_sym_gain_pct": -66.8,
+          "sym_residual_plain": 0.12195,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00149779,
+          "struct_student_mse": 0.00020114,
+          "plain_transfer_mse": 0.02489848,
+          "struct_transfer_mse": 0.02214451,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 11
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 1,
+          "structure": "rot2",
+          "teacher_mse": 0.00051274,
+          "train_mse": 0.00018647,
+          "sparsity_ratio": 325,
+          "node_count": 72,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.0322,
+          "direct_sym_residual": 0.07413,
+          "distilled_sym_residual": 0.08925,
+          "distill_sym_gain_pct": -20.4,
+          "sym_residual_plain": 0.06851,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.00078892,
+          "struct_student_mse": 0.00015292,
+          "plain_transfer_mse": 0.02403319,
+          "struct_transfer_mse": 0.02235626,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 11
+        },
+        {
+          "case": "C4_darcy_sem",
+          "seed": 2,
+          "structure": "rot2",
+          "teacher_mse": 0.00037467,
+          "train_mse": 0.00019406,
+          "sparsity_ratio": 325,
+          "node_count": 72,
+          "support_ari": null,
+          "direct_support_ari": null,
+          "teacher_sym_residual": 0.06426,
+          "direct_sym_residual": 0.11441,
+          "distilled_sym_residual": 0.11246,
+          "distill_sym_gain_pct": 1.7,
+          "sym_residual_plain": 0.05688,
+          "sym_residual_struct": 0.0,
+          "plain_student_mse": 0.0004809,
+          "struct_student_mse": 0.0001067,
+          "plain_transfer_mse": 0.02263408,
+          "struct_transfer_mse": 0.0224479,
+          "teacher_params": 4417,
+          "plain_params": 501,
+          "struct_params": 501,
+          "compression_ratio": 8.82,
+          "mesh_N": 11
+        }
+      ],
+      "wall_seconds": 11.8
+    }
+  ]
+}

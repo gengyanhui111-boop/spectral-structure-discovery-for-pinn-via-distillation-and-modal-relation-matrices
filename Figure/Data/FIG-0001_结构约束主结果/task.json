@@ -1,0 +1,26 @@
+{
+  "question": "Under equal parameter budgets, does imposing the discovered spectral structure improve symmetry satisfaction and held-out accuracy across four PDEs?",
+  "backend": "python",
+  "claims": {
+    "symmetry": {"statement": "The constrained student reduces symmetry residual in all four cases.", "boundary": "Four smooth PDE cases, three seeds each; no significance test."},
+    "accuracy": {"statement": "Held-out accuracy improves in three of four cases and is nearly unchanged in the fourth.", "boundary": "In-distribution only; cross-parameter transfer is reported separately."}
+  },
+  "panels": [
+    {
+      "id": "A",
+      "source": "main",
+      "claim": "symmetry",
+      "role": "primary",
+      "question": "How large is the paired symmetry-residual reduction for each case?",
+      "chart": {"intent": "estimates", "x": "case_label", "y": "sym_reduction_pct", "unit": "seed", "data_level": "raw"}
+    },
+    {
+      "id": "B",
+      "source": "main",
+      "claim": "accuracy",
+      "role": "complementary",
+      "question": "Does the constraint preserve or improve held-out accuracy for each case?",
+      "chart": {"intent": "compare", "x": "case_label", "values": ["mse_plain", "mse_struct"], "unit": "seed", "data_level": "raw"}
+    }
+  ]
+}

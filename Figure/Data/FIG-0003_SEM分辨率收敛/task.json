@@ -1,0 +1,34 @@
+{
+  "question": "Is the Darcy structural result robust to SEM resolution, and is the reference solution converged?",
+  "backend": "python",
+  "claims": {
+    "solver": {"statement": "The discrete SEM pressure converges under polynomial refinement.", "boundary": "Single spectral element, one manufactured solution, dt=0.1."},
+    "student": {"statement": "The structured student keeps zero rotational residual and lower held-out MSE at every resolution.", "boundary": "Three seeds per resolution; descriptive variability only."}
+  },
+  "panels": [
+    {
+      "id": "A",
+      "source": "resolution",
+      "claim": "solver",
+      "role": "primary",
+      "question": "How do pressure and velocity L2 errors vary with polynomial degree N?",
+      "chart": {"intent": "trend", "x": "N", "values": ["p_L2", "u_L2"], "ordered": true, "data_level": "raw"}
+    },
+    {
+      "id": "B",
+      "source": "resolution",
+      "claim": "student",
+      "role": "complementary",
+      "question": "Does the rotational residual advantage persist across N?",
+      "chart": {"intent": "compare", "x": "N", "values": ["sym_plain", "sym_struct"], "unit": "seed", "data_level": "raw"}
+    },
+    {
+      "id": "C",
+      "source": "resolution",
+      "claim": "student",
+      "role": "complementary",
+      "question": "Does held-out accuracy of the constrained student remain better at every N?",
+      "chart": {"intent": "compare", "x": "N", "values": ["mse_plain", "mse_struct"], "unit": "seed", "data_level": "raw"}
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "automated_status": "PASS",
+  "visual_review": {
+    "status": "completed (executor inspection)",
+    "notes": [
+      "Inspected fig3_sem_resolution.png and its PDF render: three panels readable, pressure convergence and plateau of velocity error visible, structured zero residual visible at each N; no clipping or legend/data overlap. 12 source rows = 4 N levels x 3 seeds; solver columns repeated per seed by design."
+    ],
+    "stage": "first export: legend issue in FIG-0002 fixed and re-rendered; all figures re-inspected"
+  },
+  "export_binding": {
+    "method": "pypdf page count + sips PDF raster + SHA-256 binding (PyMuPDF unavailable)",
+    "pdf_pages": 1,
+    "png_pixels": [
+      2125,
+      897
+    ],
+    "pdf_preview_pixels": [
+      1063,
+      448
+    ],
+    "files": {
+      "fig3_sem_resolution.pdf": {
+        "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution.pdf",
+        "sha256": "9f5147d9707cc038e2e4bdb11e59684e17d02241e6ecc5d330fc0a2d919fc451",
+        "bytes": 48705
+      },
+      "fig3_sem_resolution.svg": {
+        "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution.svg",
+        "sha256": "cd3b3b2d270be47cc493f497a24b2ebf57d48ea95f15a08448ee036a2e25c475",
+        "bytes": 68710
+      },
+      "fig3_sem_resolution.png": {
+        "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution.png",
+        "sha256": "d60c4abe63b244b84b2e1583a6b879bb108f314d237ff64a06353fc640da8b90",
+        "bytes": 157617
+      },
+      "fig3_sem_resolution_pdf_preview.png": {
+        "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution_pdf_preview.png",
+        "sha256": "ad8c110fb65fa1c1050d6d455bc9605400c87fe82fca717db2d12d7c373a90c0",
+        "bytes": 81839
+      },
+      "fig3_sem_resolution_grayscale.png": {
+        "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution_grayscale.png",
+        "sha256": "e38ba7ce3586fda7b62519a2e41beb58c6782bc8bfd77b04cb8817d1d48292ca",
+        "bytes": 67906
+      }
+    }
+  },
+  "source_manifest": {
+    "source_data": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/data/fig3_data.csv",
+      "sha256": "f734eab794be9c168df82c9799d226f801c7ae3dcc2523430367512c0e6ece9f",
+      "bytes": 1245
+    },
+    "code": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/code/plot.py",
+      "sha256": "b92200ec279cbf06f11d6f726e60e1e4866695e4daf8d513468aef4a615716e3",
+      "bytes": 4171
+    },
+    "task": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/task.json",
+      "sha256": "e156ef059aae437295a9856867344d747c273c94ce5dc3d7036837fa20f16d7c",
+      "bytes": 1520
+    },
+    "caption": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/caption.md",
+      "sha256": "5f0be065dab42f60b52d1f7a8b30ef43535a507483338b855b018540ccabf86b",
+      "bytes": 983
+    },
+    "style": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/project-style.json",
+      "sha256": "01ebc3d4c2135e7bac89469fd14b22eb792380480b3cdcf4a635e9720dc42c40",
+      "bytes": 1522
+    }
+  },
+  "source_row_count": 12,
+  "limitations": [
+    "Executor inspection, not an independent reviewer.",
+    "No statistical significance test is implied by the plotted points."
+  ],
+  "review_artifacts": {
+    "fig3_sem_resolution.pdf": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution.pdf",
+      "sha256": "9f5147d9707cc038e2e4bdb11e59684e17d02241e6ecc5d330fc0a2d919fc451",
+      "bytes": 48705
+    },
+    "fig3_sem_resolution.svg": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution.svg",
+      "sha256": "cd3b3b2d270be47cc493f497a24b2ebf57d48ea95f15a08448ee036a2e25c475",
+      "bytes": 68710
+    },
+    "fig3_sem_resolution.png": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution.png",
+      "sha256": "d60c4abe63b244b84b2e1583a6b879bb108f314d237ff64a06353fc640da8b90",
+      "bytes": 157617
+    },
+    "fig3_sem_resolution_pdf_preview.png": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution_pdf_preview.png",
+      "sha256": "ad8c110fb65fa1c1050d6d455bc9605400c87fe82fca717db2d12d7c373a90c0",
+      "bytes": 81839
+    },
+    "fig3_sem_resolution_grayscale.png": {
+      "path": "/Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/Figure/Data/FIG-0003_SEM分辨率收敛/exports/fig3_sem_resolution_grayscale.png",
+      "sha256": "e38ba7ce3586fda7b62519a2e41beb58c6782bc8bfd77b04cb8817d1d48292ca",
+      "bytes": 67906
+    }
+  }
+}

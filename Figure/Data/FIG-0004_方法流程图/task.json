@@ -1,0 +1,10 @@
+{
+  "figure_id": "FIG-0004",
+  "title": "Method schematic: W-RM vs S-RM full pipeline",
+  "type": "schematic",
+  "source": "schematic from method/common.py + method/pipeline.py; no numeric data",
+  "panels": {
+    "a": "shared teacher->distillation, two branches (weight vs spectral), reconstruct+finetune, outcomes"
+  },
+  "style": "Nature double-column 183 mm, Arial, >=6.4 pt, colorblind-safe palette"
+}

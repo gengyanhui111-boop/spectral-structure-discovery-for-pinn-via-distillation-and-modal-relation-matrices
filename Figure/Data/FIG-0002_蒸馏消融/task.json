@@ -1,0 +1,26 @@
+{
+  "question": "Does distillation improve the extracted structure signature compared with an equal-width, equal-budget directly supervised student?",
+  "backend": "python",
+  "claims": {
+    "residual": {"statement": "Direct and distilled students are compared on the same functional symmetry residual.", "boundary": "Equal width (32) and equal budget (250 epochs); three seeds."},
+    "gain": {"statement": "The sign of the distillation gain is not consistent across PDE cases.", "boundary": "Large seed variance; no significance claim."}
+  },
+  "panels": [
+    {
+      "id": "A",
+      "source": "ablation",
+      "claim": "residual",
+      "role": "primary",
+      "question": "How do direct and distilled symmetry residuals compare within each case?",
+      "chart": {"intent": "compare", "x": "case_label", "values": ["direct_sym", "distilled_sym"], "unit": "seed", "data_level": "raw"}
+    },
+    {
+      "id": "B",
+      "source": "ablation",
+      "claim": "gain",
+      "role": "complementary",
+      "question": "What is the paired distillation gain per case, including negative values?",
+      "chart": {"intent": "estimates", "x": "case_label", "y": "distill_gain_pct", "unit": "seed", "data_level": "raw"}
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "experiment": "EXP-0005 robustness + 5 seeds",
+  "created": "2026-12-07",
+  "budget_new_runs": 14,
+  "budget_wall_minutes": 15,
+  "main_table": {
+    "cases": ["C1", "C2", "C3", "C4"],
+    "seeds_existing": [0, 1, 2],
+    "seeds_new": [3, 4],
+    "new_runs": 8,
+    "entry": "method.pipeline.run_case(case_fn, seed)",
+    "output": "results/raw/full_results.json"
+  },
+  "noise_robustness": {
+    "case": "C4",
+    "noise_levels": [0.01, 0.05],
+    "seeds": [0, 1, 2],
+    "new_runs": 6,
+    "noise_seed": 777,
+    "target": "training labels Y only; held-out and transfer untouched",
+    "sigma": "noise_level * std(Y_clean)",
+    "output": "Experiment/EXP-0005_robustness/noise_results.json"
+  }
+}

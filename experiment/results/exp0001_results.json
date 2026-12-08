@@ -1,0 +1,56 @@
+{
+  "records": [
+    {
+      "seed": 0,
+      "n_modes_99": 3,
+      "n_nodes_99": 174,
+      "odd_energy": 1.0,
+      "ari_spectral": 1.0,
+      "ari_node": -0.0013,
+      "teacher_mse": 0.003456,
+      "sparsity_ratio": 0.0172
+    },
+    {
+      "seed": 1,
+      "n_modes_99": 3,
+      "n_nodes_99": 174,
+      "odd_energy": 1.0,
+      "ari_spectral": 1.0,
+      "ari_node": -0.0013,
+      "teacher_mse": 0.007181,
+      "sparsity_ratio": 0.0172
+    },
+    {
+      "seed": 2,
+      "n_modes_99": 3,
+      "n_nodes_99": 174,
+      "odd_energy": 1.0,
+      "ari_spectral": 1.0,
+      "ari_node": -0.0011,
+      "teacher_mse": 0.019505,
+      "sparsity_ratio": 0.0172
+    }
+  ],
+  "transfer": {
+    "err_plain_transfer": 0.00885,
+    "err_spectral_transfer": 0.008683,
+    "fit_plain_nu1": 6e-06,
+    "fit_spectral_nu1": 1.3e-05,
+    "note": "both models trained ONLY on nu=0.01/pi; evaluated on nu=0.04/pi; spectral model encodes odd-parity structure discovered by modal clustering"
+  },
+  "stress": {
+    "n_train": 24,
+    "nu_ratio": 8,
+    "err_plain": 0.04043,
+    "err_spectral": 0.039464,
+    "improvement_pct": 2.4
+  },
+  "rotation": {
+    "test": "radial_2d",
+    "n_modes_99": 23,
+    "n_nodes_99": 3217,
+    "sparsity_ratio": 0.0071,
+    "ari_spectral_band": 0.003,
+    "note": "radial symmetry: spectral energy concentrated in low radial wavenumbers"
+  }
+}

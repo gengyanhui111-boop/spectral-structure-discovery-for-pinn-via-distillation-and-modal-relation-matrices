@@ -1,0 +1,73 @@
+{
+  "planned": 5,
+  "completed": 5,
+  "teacher_pass_new": 4,
+  "teacher_pass_old": 0,
+  "per_condition": {
+    "V01": {
+      "conv_old": 0.1361,
+      "conv_new": 0.0195,
+      "pass_old": false,
+      "pass_new": true,
+      "teacher_l2_delta_pct": -62.1,
+      "teacher_sym_delta_pct": -67.3,
+      "cluster_ari": {
+        "L0": 1.0,
+        "L1": 1.0,
+        "L2": -0.119
+      }
+    },
+    "V02": {
+      "conv_old": 0.109,
+      "conv_new": 0.1413,
+      "pass_old": false,
+      "pass_new": false,
+      "teacher_l2_delta_pct": -2.4,
+      "teacher_sym_delta_pct": -36.8,
+      "cluster_ari": {
+        "L0": 1.0,
+        "L1": -0.167,
+        "L2": 0.533
+      }
+    },
+    "V03": {
+      "conv_old": 0.1109,
+      "conv_new": 0.0161,
+      "pass_old": false,
+      "pass_new": true,
+      "teacher_l2_delta_pct": -36.8,
+      "teacher_sym_delta_pct": -39.7,
+      "cluster_ari": {
+        "L0": 1.0,
+        "L1": 1.0,
+        "L2": 1.0
+      }
+    },
+    "V04": {
+      "conv_old": 0.1461,
+      "conv_new": 0.0506,
+      "pass_old": false,
+      "pass_new": true,
+      "teacher_l2_delta_pct": 17.4,
+      "teacher_sym_delta_pct": 76.4,
+      "cluster_ari": {
+        "L0": -0.061,
+        "L1": -0.061,
+        "L2": -0.062
+      }
+    },
+    "V05": {
+      "conv_old": 0.2179,
+      "conv_new": 0.0097,
+      "pass_old": false,
+      "pass_new": true,
+      "teacher_l2_delta_pct": -38.1,
+      "teacher_sym_delta_pct": -37.4,
+      "cluster_ari": {
+        "L0": 1.0,
+        "L1": -0.154,
+        "L2": -0.03
+      }
+    }
+  }
+}

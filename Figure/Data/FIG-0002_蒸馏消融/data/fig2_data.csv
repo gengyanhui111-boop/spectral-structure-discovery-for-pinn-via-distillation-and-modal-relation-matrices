@@ -1,0 +1,21 @@
+case,case_label,seed,direct_sym,distilled_sym,distill_gain_pct,direct_support_ari,distilled_support_ari
+C1_burgers,C1 Burgers,0,0.05295,0.04143,21.8,0.4859,0.4859
+C1_burgers,C1 Burgers,1,0.06855,0.06423,6.3,1.0,1.0
+C1_burgers,C1 Burgers,2,0.05909,0.05772,2.3,1.0,1.0
+C1_burgers,C1 Burgers,3,0.0892,0.02897,67.5,1.0,1.0
+C1_burgers,C1 Burgers,4,0.04527,0.04558,-0.7,1.0,1.0
+C2_poisson_disk,C2 Poisson,0,0.82157,0.6698,18.5,,
+C2_poisson_disk,C2 Poisson,1,0.64207,0.56305,12.3,,
+C2_poisson_disk,C2 Poisson,2,0.69549,0.72099,-3.7,,
+C2_poisson_disk,C2 Poisson,3,0.1483,0.08208,44.7,,
+C2_poisson_disk,C2 Poisson,4,0.40195,0.22114,45.0,,
+C3_wave,C3 Wave,0,0.25831,0.24961,3.4,1.0,1.0
+C3_wave,C3 Wave,1,0.06715,0.06725,-0.1,1.0,1.0
+C3_wave,C3 Wave,2,0.1199,0.12247,-2.1,1.0,1.0
+C3_wave,C3 Wave,3,0.18289,0.20106,-9.9,1.0,1.0
+C3_wave,C3 Wave,4,0.1202,0.12319,-2.5,1.0,1.0
+C4_darcy_sem,C4 Darcy SEM,0,0.02379,0.09208,-287.1,,
+C4_darcy_sem,C4 Darcy SEM,1,0.09995,0.08342,16.5,,
+C4_darcy_sem,C4 Darcy SEM,2,0.09261,0.15653,-69.0,,
+C4_darcy_sem,C4 Darcy SEM,3,0.0897,0.08449,5.8,,
+C4_darcy_sem,C4 Darcy SEM,4,0.06068,0.03133,48.4,,

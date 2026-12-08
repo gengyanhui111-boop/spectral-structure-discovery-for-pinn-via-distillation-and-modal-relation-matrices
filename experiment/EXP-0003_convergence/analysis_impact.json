@@ -1,0 +1,60 @@
+{
+  "n_conditions": 15,
+  "scenarios": {
+    "as_is_2e4": {
+      "n_pairs": 90,
+      "mean": -0.0074,
+      "std": 0.1756,
+      "frac_near_zero": 0.933,
+      "frac_gt_0_3": 0.067,
+      "per_layer": {
+        "L0": {
+          "n": 30,
+          "mean": -0.0116,
+          "std": 0.2112,
+          "gt_0_3": 1
+        },
+        "L1": {
+          "n": 30,
+          "mean": -0.0217,
+          "std": 0.1857,
+          "gt_0_3": 3
+        },
+        "L2": {
+          "n": 30,
+          "mean": 0.0111,
+          "std": 0.1134,
+          "gt_0_3": 2
+        }
+      }
+    },
+    "with_4e4_teachers": {
+      "n_pairs": 90,
+      "mean": -0.0031,
+      "std": 0.1759,
+      "frac_near_zero": 0.911,
+      "frac_gt_0_3": 0.067,
+      "per_layer": {
+        "L0": {
+          "n": 30,
+          "mean": 0.0011,
+          "std": 0.2096,
+          "gt_0_3": 1
+        },
+        "L1": {
+          "n": 30,
+          "mean": -0.036,
+          "std": 0.1842,
+          "gt_0_3": 3
+        },
+        "L2": {
+          "n": 30,
+          "mean": 0.0257,
+          "std": 0.1142,
+          "gt_0_3": 2
+        }
+      }
+    }
+  },
+  "note": "V runs replace only the teacher of their parent; students unchanged. V runs are QC rechecks of the same conditions, not new samples."
+}

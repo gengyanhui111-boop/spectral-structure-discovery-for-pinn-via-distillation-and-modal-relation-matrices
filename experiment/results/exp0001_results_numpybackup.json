@@ -1,0 +1,40 @@
+{
+  "records": [
+    {
+      "seed": 0,
+      "n_modes_99": 3,
+      "n_nodes_99": 174,
+      "odd_energy": 1.0,
+      "ari_spectral": 1.0,
+      "ari_node": -0.0013,
+      "teacher_mse": 0.003456,
+      "sparsity_ratio": 0.0172
+    },
+    {
+      "seed": 1,
+      "n_modes_99": 3,
+      "n_nodes_99": 174,
+      "odd_energy": 1.0,
+      "ari_spectral": 1.0,
+      "ari_node": -0.0013,
+      "teacher_mse": 0.007181,
+      "sparsity_ratio": 0.0172
+    },
+    {
+      "seed": 2,
+      "n_modes_99": 3,
+      "n_nodes_99": 174,
+      "odd_energy": 1.0,
+      "ari_spectral": 1.0,
+      "ari_node": -0.0011,
+      "teacher_mse": 0.019505,
+      "sparsity_ratio": 0.0172
+    }
+  ],
+  "transfer": {
+    "err_spectral_transfer": 0.334449,
+    "err_weight_transfer": 0.00993,
+    "n_active_modes": 30,
+    "n_total_modes": 32
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "experiment": "EXP-0003 teacher convergence recheck",
+  "created": "2026-12-07",
+  "budget_runs": 5,
+  "budget_wall_minutes": 90,
+  "runs": [
+    {"run_id": "V01", "seed": 1234, "activation": "tanh",  "steps": 40000, "train_ratio": 0.5, "parent": "R01_s1234_tanh", "status": "planned"},
+    {"run_id": "V02", "seed": 42,   "activation": "relu2", "steps": 40000, "train_ratio": 0.5, "parent": "R09_s42_relu2", "status": "planned"},
+    {"run_id": "V03", "seed": 2024, "activation": "tanh",  "steps": 40000, "train_ratio": 0.5, "parent": "C01_s2024_tanh", "status": "planned"},
+    {"run_id": "V04", "seed": 2024, "activation": "relu2", "steps": 40000, "train_ratio": 0.5, "parent": "C05_s2024_relu2", "status": "planned"},
+    {"run_id": "V05", "seed": 2025, "activation": "relu2", "steps": 40000, "train_ratio": 0.5, "parent": "C06_s2025_relu2", "status": "planned"}
+  ]
+}
