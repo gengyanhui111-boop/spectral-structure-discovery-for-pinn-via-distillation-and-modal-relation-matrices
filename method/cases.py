@@ -224,4 +224,124 @@ def darcy_sem(n=8, n_elem=2, dt=0.1, t_train=0.4, t_transfer=0.8, seed=0):
     return X, Y, Xt, Yt, X2, Y2, meta
 
 
-CASES = {"C1": burgers, "C2": poisson_disk, "C3": wave_1d, "C4": darcy_sem}
+def _gaussian_source_gradphi(sigma=0.18, c1=(0.3, 0.3), c2=(0.7, 0.7)):
+    """Gradient of a two-center Gaussian potential: a NON-manufactured source.
+
+    phi(x,y,t) = [G(x,y;c1) + G(x,y;c2)] * exp(-t),  G = exp(-||r-c||^2/(2 sigma^2))
+    f = grad phi  is divergence-free-free in the sense that it drives a nontrivial
+    pressure (div f = Laplacian phi != 0).  The two centers are related by a
+    180-degree rotation about the domain center, so phi -- and hence the solved
+    pressure -- is invariant under that rotation (structural label m=2).
+
+    The pressure has NO closed-form expression; its truth value is the converged
+    SEM solution.  This removes the manufactured-solution criticism of C4.
+    """
+    def gradphi(x, y, t):
+        e = np.exp(-t)
+        fx = np.zeros_like(x)
+        fy = np.zeros_like(y)
+        for cx, cy in (c1, c2):
+            dx = x - cx
+            dy = y - cy
+            G = np.exp(-(dx * dx + dy * dy) / (2 * sigma * sigma))
+            fx += -dx / (sigma * sigma) * G
+            fy += -dy / (sigma * sigma) * G
+        return e * fx, e * fy
+    return gradphi
+
+
+def darcy_source_sem(n=8, dt=0.1, t_train=0.4, t_transfer=0.8, seed=0,
+                     n_ref=16, sigma=0.18):
+    """C5: NON-manufactured 2D Darcy with an independent physical source.
+
+    Truth = converged SEM solution at polynomial degree N_ref (=n_ref-1),
+    interpolated onto the coarse N=n-1 GLL pressure nodes used for training.
+    No manufactured pressure is written down anywhere; the forcing is a
+    two-center Gaussian potential whose structure (rot2) is guaranteed by
+    the source geometry, not imposed on the field.
+
+    The full five-stage teacher->distill->extract->reconstruct->finetune
+    pipeline in method.pipeline.run_case applies unchanged, with structure
+    label 'rot2' (handled identically to C4).
+    """
+    from method.sem.solver import DarcySEM2D
+    from scipy.interpolate import RegularGridInterpolator
+
+    gradphi = _gaussian_source_gradphi(sigma=sigma)
+
+    def solve(N):
+        solver = DarcySEM2D(N=N, domain_x=(0, 1), domain_y=(0, 1), alpha=1.0)
+        sim = solver.run_with_source(dt=dt, T_final=t_transfer, forcing_fn=gradphi)
+        xg = solver._phys_x_Nm1()
+        yg = solver._phys_y_Nm1()
+        return solver, sim, xg, yg
+
+    # Coarse solve (regression nodes) and fine reference (truth)
+    solver, sim, xg, yg = solve(n - 1)
+    _, sim_ref, xgr, ygr = solve(n_ref - 1)
+
+    itrain = int(np.argmin(np.abs(sim["t"] - t_train)))
+    itrans = int(np.argmin(np.abs(sim["t"] - t_transfer)))
+    itrain_r = int(np.argmin(np.abs(sim_ref["t"] - t_train)))
+    itrans_r = int(np.argmin(np.abs(sim_ref["t"] - t_transfer)))
+
+    Pr = sim_ref["p"][itrain_r].reshape(len(xgr), len(ygr))
+    Pr2 = sim_ref["p"][itrans_r].reshape(len(xgr), len(ygr))
+
+    Xg, Yg = np.meshgrid(2 * xg - 1, 2 * yg - 1, indexing="ij")
+    Xq, Yq = np.meshgrid(xg, yg, indexing="ij")
+    query = np.column_stack([Xq.ravel(), Yq.ravel()])
+    interp = RegularGridInterpolator((xgr, ygr), Pr, bounds_error=False, fill_value=None)
+    interp2 = RegularGridInterpolator((xgr, ygr), Pr2, bounds_error=False, fill_value=None)
+    P = interp(query).reshape(len(xg), len(yg))
+    P2 = interp2(query).reshape(len(xg), len(yg))
+
+    rng = np.random.default_rng(seed)
+    pos = np.column_stack([Xg.ravel(), Yg.ravel()])
+    vals = P.ravel()
+    perm = rng.permutation(len(pos))
+    n_train = int(0.6 * len(pos))
+    tr, te = perm[:n_train], perm[n_train:]
+    X, Y = pos[tr], vals[tr]
+    Xt, Yt = pos[te], vals[te]
+    X2, Y2 = Xt, P2.ravel()[te]
+
+    # Numerical-integrity assertions (fail loudly if the math breaks)
+    B = solver._divergence()
+    u_last = sim["u"][itrain]
+    div_res = float(np.linalg.norm(B @ u_last) / (np.linalg.norm(u_last) + 1e-14))
+    Mp = solver._mass_p()
+    p_mean = float(np.dot(Mp, sim["p"][itrain]) / np.sum(Mp))
+    rot_res = float(np.linalg.norm(P - P[::-1, ::-1]) / (np.linalg.norm(P) + 1e-14))
+    assert div_res < 1e-8, f"C5 divergence constraint violated: {div_res}"
+    assert abs(p_mean) < 1e-8, f"C5 pressure gauge violated: {p_mean}"
+    assert rot_res < 1e-6, f"C5 rotational symmetry violated: {rot_res}"
+
+    # Spectral structure of the reference field (2D FFT on uniform resample)
+    g = np.linspace(-1, 1, 64, endpoint=False)
+    Ug, Vg = np.meshgrid(g, g, indexing="ij")
+    query_u = np.column_stack([0.5 * (Ug.ravel() + 1), 0.5 * (Vg.ravel() + 1)])
+    Pu = interp(query_u).reshape(64, 64)
+    C = np.fft.fft2(Pu)
+    mag = np.abs(C)
+    kk = np.fft.fftfreq(64, d=2.0 / 64) * 2 * np.pi
+    KX, KY = np.meshgrid(kk, kk, indexing="ij")
+    KMAG = np.hypot(KX, KY)
+    order = np.argsort(KMAG.ravel())
+    sel = order[:min(len(order), 400)]
+    kmed = np.median(KMAG[KMAG > 0])
+    label = (KMAG.ravel()[sel] > kmed).astype(int)
+    energy = (mag.ravel()[sel]) ** 2
+
+    meta = dict(case="C5_darcy_source", structure="rot2", label=label, energy=energy,
+                n_modes=len(sel), node_count=len(X), angular_order=2,
+                sem_N=int(solver.N), ref_N=int(n_ref - 1),
+                n_pressure_nodes=int(len(xg) * len(yg)),
+                n_train_nodes=int(len(X)), n_heldout_nodes=int(len(Xt)),
+                div_residual=div_res, pressure_mean=p_mean, rot2_residual=rot_res,
+                t_train=float(sim["t"][itrain]), t_transfer=float(sim["t"][itrans]),
+                description="Non-manufactured 2D Darcy pressure from independent Gaussian source, SEM truth")
+    return X, Y, Xt, Yt, X2, Y2, meta
+
+
+CASES = {"C1": burgers, "C2": poisson_disk, "C3": wave_1d, "C4": darcy_sem, "C5": darcy_source_sem}

@@ -366,3 +366,92 @@ class DarcySEM2D:
             'err_u_Linf': np.array(err_u_Linf),
             'err_p_Linf': np.array(err_p_Linf),
         }
+
+    # ----------------------------------------------------------------
+    # Independent-source mode (non-manufactured PDE)
+    # ----------------------------------------------------------------
+    def run_with_source(self, dt, T_final, forcing_fn, u0_fn=None, method='direct'):
+        """Solve the same Darcy system with an INDEPENDENT source term.
+
+        Unlike `run()`, the forcing here is supplied externally and is NOT
+        derived by reverse-engineering a manufactured pressure. The pressure
+        field therefore has no closed-form target; its truth value is the
+        converged numerical solution (see cases.darcy_source_sem).
+
+        Equations and discretization are identical to `run()`:
+            alpha (u^{n+1}-u^n)/dt + alpha u^{n+1} + grad p^{n+1} = f^{n+1}
+            div u^{n+1} = 0
+        with the same saddle-point matrix and mean-zero pressure gauge.
+
+        Parameters
+        ----------
+        forcing_fn : callable(x, y, t) -> (fx, fy)
+            Physical source evaluated at velocity nodes. Must be integrable
+            by the GLL quadrature; smoothness determines convergence rate.
+        u0_fn : callable(x, y) -> (ux, uy), optional
+            Initial velocity. Must be divergence-free and satisfy u.n=0.
+            Defaults to zero (which trivially satisfies both).
+        method : 'direct' only (penalty is not supported in source mode).
+
+        Returns
+        -------
+        dict with keys t, u, p (histories). No manufactured-error fields.
+        """
+        if method != 'direct':
+            raise ValueError("run_with_source supports method='direct' only")
+        M_u_diag = self._mass_u_full()
+        M_p_diag = self._mass_p()
+        B = self._divergence()
+
+        n_steps = int(np.ceil(T_final / dt))
+        dt_actual = T_final / n_steps
+        nu = self.ndof_u
+        np_ = self.ndof_p
+
+        K = self._assemble_saddle_point(dt_actual, M_u_diag, B)
+        ntot = nu + np_
+        K_aug = K.copy()
+        K_aug[-1, :] = 0.0
+        K_aug[-1, nu:] = M_p_diag
+        K_factored = linalg.lu_factor(K_aug)
+
+        xN = self._phys_x_N(); yN = self._phys_y_N()
+        xNm1 = self._phys_x_Nm1(); yNm1 = self._phys_y_Nm1()
+
+        u = np.zeros(nu)
+        if u0_fn is not None:
+            for d, (i, j) in self.ux_inv.items():
+                u[d], _ = u0_fn(xN[i], yNm1[j])
+            off = self.ndof_ux
+            for d, (i, j) in self.uy_inv.items():
+                _, u[off + d] = u0_fn(xNm1[i], yN[j])
+
+        t_vals = [0.0]
+        u_hist = [u.copy()]
+        p_hist = [np.zeros(np_)]  # pressure gauge at t=0 (not used by cases)
+
+        for step in range(n_steps):
+            t_np1 = (step + 1) * dt_actual
+            f_vec = np.zeros(nu)
+            for d, (i, j) in self.ux_inv.items():
+                f_vec[d], _ = forcing_fn(xN[i], yNm1[j], t_np1)
+            off = self.ndof_ux
+            for d, (i, j) in self.uy_inv.items():
+                _, f_vec[off + d] = forcing_fn(xNm1[i], yN[j], t_np1)
+
+            rhs = np.zeros(ntot)
+            rhs[:nu] = M_u_diag * (self.alpha * u / dt_actual + f_vec)
+            rhs[-1] = 0.0
+            sol = linalg.lu_solve(K_factored, rhs)
+            u = sol[:nu]
+            p = sol[nu:]
+
+            t_vals.append(t_np1)
+            u_hist.append(u.copy())
+            p_hist.append(p.copy())
+
+        return {
+            't': np.array(t_vals),
+            'u': np.array(u_hist),
+            'p': np.array(p_hist),
+        }

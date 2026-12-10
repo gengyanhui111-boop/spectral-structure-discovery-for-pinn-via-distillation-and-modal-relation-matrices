@@ -148,7 +148,7 @@ Figure 6 shows the paired per-seed changes behind these averages.
 
 ### 4.2 Weight-space vs spectral-space structure: W-RM baseline
 
-To test whether the *representation* matters rather than the mere presence of a structural constraint, we implemented the $\Psi$-NN-style W-RM baseline described in Section 2.1 and compared it against S-RM under the same teacher and distillation budget. The W-RM student differs from the S-RM student in exactly one respect: same-cluster weight rows are tied, and **no hard symmetry is imposed**, so any structure must come from the weight relations. The literal $\delta=0.1$ threshold degenerates to one cluster per weight row on our compact student and is therefore reported separately as a protocol limitation; the comparison below uses the calibrated $K=4$ setting (K2/K8 are consistent; see supplementary record).
+To test whether the *representation* matters rather than the mere presence of a structural constraint, we implemented the $\Psi$-NN-style W-RM baseline described in Section 2.1 and compared it against S-RM under the same teacher and distillation budget. The W-RM student differs from the S-RM student in exactly one respect: same-cluster weight rows are tied, and **no hard symmetry is imposed**, so any structure must come from the weight relations. The literal $\delta=0.1$ threshold degenerates to one cluster per weight row on our compact student and is therefore reported separately as a protocol limitation; the comparison below uses the calibrated $K=4$ setting (K2/K8 are consistent; per-seed values are in the accompanying data files).
 
 **Table 2. Weight-space (W-RM) versus spectral-space (S-RM) structure under a shared teacher.** Three-seed protocol; not pooled with Table 1.
 

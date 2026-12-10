@@ -5,7 +5,7 @@ Computer Methods in Applied Mechanics and Engineering
 
 Dear Editor,
 
-We submit our manuscript entitled "Spectral Structure as an Architectural Constraint for Physics-Informed Networks: A Full-Pipeline Study Across Four PDEs" for consideration in *Computer Methods in Applied Mechanics and Engineering*.
+We submit our manuscript entitled "Spectral structure discovery for physics-informed neural networks via knowledge distillation and modal relation matrices" for consideration in *Computer Methods in Applied Mechanics and Engineering*.
 
 The work addresses a specific question raised by the $\Psi$-NN framework: when physical structure is discovered automatically from a physics-informed network, does the representation in which structure is sought matter, and is the distillation step that precedes discovery essential? We answer with a controlled, full-pipeline comparison in which a spectral modal-support representation is used to derive a hard architectural constraint, against a weight-relation baseline under identical teacher, distillation and finetuning budgets.
 
