@@ -6,6 +6,33 @@
 
 ---
 
+## 执行状态更新（2026-12-10）
+
+| 阶段 | 状态 | 说明 |
+|---|---|---|
+| P0-A 真实 PDE（C5） | ✅ 完成 | EXP-0007：独立高斯源 Darcy，无闭式解；sym-res 5/5→0，MSE 增益 +16.7%（4/5），蒸馏 4/5 有害；数值断言全过 |
+| P0-B representation 机制 | ✅ 完成 | EXP-0008：奇偶谱纯度 0.995–0.999，权重反配对 ≈0.4；旋转案例较弱（C2 0.62）如实标注 |
+| 数值正确性验证 | ✅ 完成 | EXP-0006：SEM 散度/压力规范/对称性 + 三案例结构标签，15/15 PASS |
+| 阶段1 叙事改造 | ✅ 完成 | NC 稿标题 11 词、摘要 194 词无引用、引言结尾主张链、Discussion 首段机制框架 |
+| 阶段2 结构改造 | ✅ 部分完成 | 章节顺序改 Introduction→Relation→Results→Discussion→Methods→声明（\ref 自动编号）；去 Conclusion；**图表数 8图+9表=17 仍超 NC 的 ≤10** |
+| 阶段3 跨文件同步 | ✅ 完成 | md 版同步、cover_letter_NC.md、supplementary 引用改为指向随稿数据 |
+| 阶段4 编译校验 | ✅ 完成 | NC 稿 17 页 0 overfull/0 undefined；CMAME 稿 16 页 0 overfull/0 undefined，P0-1/2/3 全关 |
+| 归档 GitHub | ✅ 完成 | commit c620773 已推送私有仓库，22 文件 |
+| **投稿决策** | ⏳ 待拍板 | 见下 |
+
+### 仍需处理的两项（不阻稿，但影响 NC 命中率）
+
+1. **Display items 超限（P1，格式）**：当前 17 个（8 图 + 9 表），NC 硬限 ≤10。建议把 fig:distill、fig:sem 移入 Supplementary（数据已在 Table 4/6），并把 Table 5/7 转为正文文字。未强行执行是为了不损害核心图表证据——需你确认后再做。
+2. **CMAME 版参考文献顺序（P1）**：31/33 引用未按首次出现顺序，Elsevier 排版阶段通常自动重排，不致命，未改。
+
+### 关键事实澄清（读官方代码后）
+
+- Ψ-NN 官方代码在 `literature/Psi-NN-main/`（Apache 2.0，DOI 一致），蒸馏为 soft-label MSE——论文描述正确。
+- 关系矩阵的聚类 notebook（`pic_parameter.ipynb`）README 引用但未随仓库分发——论文"official extraction notebook is not distributed"表述正确。
+- 官方 `PsiNN_burgers.py` 用 ± 配对硬编码奇偶结构，佐证"结构族由案例固定、依赖 tanh 符号机制"。
+
+---
+
 ## 0. 现状判断（为什么这么排）
 
 | 项 | 结论 |
