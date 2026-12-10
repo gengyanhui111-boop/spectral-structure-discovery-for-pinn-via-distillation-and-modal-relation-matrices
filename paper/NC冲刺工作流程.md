@@ -112,3 +112,57 @@
 - 每个 P0 实验建独立 `experiment/EXP-000N_*/`，含 `brief.md`、`run_matrix.json`、`source_hashes.json`、`execution-report.md`、结果 JSON/CSV —— 沿用现有工程模式。
 - 冻结协议：seed 固定、预算固定、source hash 记录；结果可重跑核对。
 - 提交信息用作者匿名身份，双盲期仓库保持私有。
+
+---
+
+## 7. 投稿就绪状态（2026-12-10，目标 Nature Communications）
+
+### 7.1 格式硬指标（全部达标）
+
+| 指标 | NC 要求 | 当前 |
+|---|---|---|
+| 标题词数 | ≤15 | 11 |
+| 摘要词数 | ≤200，无引用 | 194，无引用 |
+| 章节顺序 | Intro → Results → Discussion → Methods | 已符合（含 Relation matrix 独立节） |
+| 独立 Conclusion | 不允许 | 已删除，并入 Discussion |
+| Display items | ≤10 | 10（6 图 + 4 表） |
+| 图注词数 | ≤350/条 | 最长 140 |
+| 参考文号 | 按首次出现顺序、括号内升序 | 已重排（33 条，全部被引） |
+| Methods 位置 | Discussion 之后 | 已后置 |
+| 正文词数 | 理想 ≤5000 | 约 4460（不含图/表/参考文献） |
+
+### 7.2 正文 display items（10）
+
+- Fig. 1 方法流程（W-RM vs S-RM 双分支）
+- Fig. 2–5 C1 Burgers / C2 Poisson disk / C3 standing wave / C4 SEM Darcy 场图
+- Fig. 6 结构约束的配对效应（per-seed sym-res + held-out MSE）
+- Table 1 主结果（5 seeds，sym-res / MSE / 压缩比）
+- Table 2 W-RM vs S-RM 对照（3 seeds）
+- Table 3 C5 非制造 Darcy（5 seeds）
+- Table 4 representation 机制（谱纯度 vs 权重反配对）
+
+### 7.3 转移至补充材料（Supplementary Information）
+
+- Supplementary Fig. 1 蒸馏消融（原 Fig. 7）
+- Supplementary Fig. 2 SEM 分辨率研究（原 Fig. 8）
+- Supplementary Table 1 跨参数迁移（原 Table 3）
+- Supplementary Table 2 蒸馏消融数值（原 Table 4）
+- Supplementary Table 3 求解器收敛（原 Table 5）
+- Supplementary Table 4 各分辨率结构增益（原 Table 6）
+- Supplementary Table 5 标签噪声鲁棒性（原 Table 7）
+- Supplementary Note 1 参考解数值完整性（15/15 检查，含两处自查纠错）
+- Supplementary Note 2 W-RM 的 faithful 边界（复现了什么、改了什么、没复现什么）
+- Supplementary Note 3 复现入口与环境版本
+
+### 7.4 本次修正的实质错误
+
+1. C5 参考解写 $N_{\rm ref}=13$，代码实际为 15（`n_ref=16` 默认值）→ 已改。
+2. C5 旋转残差写 $5.6\times10^{-15}$，实测 $1.7\times10^{-14}$ → 已改。
+3. 封面信声称"为双盲审稿删去作者信息"——NC 为单盲，已改为"作者信息在投稿系统，如需双盲可提供匿名版"。
+4. md 镜像版引用编号仍为旧序号（正文重排后不一致）→ 已按 key 映射全部重映射并升序化。
+
+### 7.5 仍需用户本人完成（AI 不做）
+
+- 投稿系统账号登录、作者信息/单位/ORCID/基金号录入
+- 推荐审稿人名单、Cover letter 上传、Reporting Summary（若系统要求）
+- 最终"Submit"按钮；查重与数据/代码仓库公开时机的确认

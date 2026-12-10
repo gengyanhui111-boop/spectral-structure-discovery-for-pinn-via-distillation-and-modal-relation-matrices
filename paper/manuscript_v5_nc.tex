@@ -46,7 +46,7 @@ Physics-informed neural networks encode physical laws through loss functions tha
 
 Complex systems are governed by high-dimensional, nonlinear partial differential equations (PDEs) whose solutions exhibit structural features such as symmetries and conservation laws. Classical numerical methods — finite elements \cite{belytschko1996}, meshless schemes \cite{belytschko1996} and spectral techniques \cite{chorfi2025} — have advanced physical modeling for decades, but remain costly in high-dimensional parameter spaces and inverse problems, and exploit the underlying structure of the system only implicitly. Physics-informed neural networks (PINNs) \cite{raissi2019,karniadakis2021} offer a mesh-free alternative by embedding physical laws through loss functions, giving them flexibility and scalability \cite{raissi2020,zhu2019}. Yet most PINN formulations encode physics externally: the loss penalizes the \textit{average} inconsistency with the governing equation, which does not guarantee that predictions obey the relevant conservation law or symmetry \cite{karniadakis2021,wang2021}. This limitation matters most precisely where structural fidelity is the objective.
 
-Two strategies have been pursued to close this gap. The first embeds constraints in the output or loss — Hamiltonian \cite{greydanus2019}, Lagrangian \cite{cranmer2019}, symplectic \cite{chen2020}, automatic symmetry discovery \cite{liutegmark2022}, and continuous-symmetry and hard-constraint projections \cite{zhang2023,chenhcp2021,lin2022} — but these still enforce structure only approximately or require it to be specified. The second builds physics into the network \textit{architecture} itself, as in constrained networks for reaction--diffusion systems \cite{rao2023} and lattice symmetries \cite{zhang2018,wen2016}, which guarantee exact satisfaction but depend on strong prior knowledge and manual design. Automatic discovery of network structure — reducing reliance on hand-crafted priors — would therefore substantially widen the applicability of structured scientific models. Regularization is a natural extraction mechanism \cite{wen2016,lecun1989}, but in PINNs it can conflict with the physics-gradient directions and degrade accuracy \cite{liu2025,wang2021}, which motivates a staged training strategy.
+Two strategies have been pursued to close this gap. The first embeds constraints in the output or loss — Hamiltonian \cite{greydanus2019}, Lagrangian \cite{cranmer2019}, symplectic \cite{chen2020}, automatic symmetry discovery \cite{liutegmark2022}, and continuous-symmetry and hard-constraint projections \cite{zhang2023,chenhcp2021,lin2022} — but these still enforce structure only approximately or require it to be specified. The second builds physics into the network \textit{architecture} itself, as in constrained networks for reaction--diffusion systems \cite{rao2023} and lattice symmetries \cite{zhang2018,wen2016}, which guarantee exact satisfaction but depend on strong prior knowledge and manual design. Automatic discovery of network structure — reducing reliance on hand-crafted priors — would therefore substantially widen the applicability of structured scientific models. Regularization is a natural extraction mechanism \cite{wen2016,lecun1989}, but in PINNs it can conflict with the physics-gradient directions and degrade accuracy \cite{wang2021,liu2025}, which motivates a staged training strategy.
 
 The $\Psi$-NN framework \cite{liu2025} addressed this through knowledge distillation \cite{hinton2015}: a teacher PINN is trained with the physical loss, a student is distilled against the teacher's outputs under parameter regularization \cite{lecun1989}, and hierarchical clustering \cite{sokal1958,ward1963} of the student weights yields a relation matrix encoding parameter sharing, sign reversal and permutation, from which a compact structured student is reconstructed. Reported gains on Laplace, Burgers, Poisson and cylinder-flow problems are substantial. However, $\Psi$-NN's theory and experiments are built on three-layer $\tanh$ networks — sign transformations rely on the odd activation — and extensions to rotational or modal-coupling structures are not established. More fundamentally, two questions remain open. Is weight space the right representation in which to seek physical structure, and is the distillation step itself essential? A global symmetry induces a dense correlated pattern in node/weight space but often a sparse selection rule in a spectral basis \cite{xu2020}, so the success of architecture-constrained discovery should depend on the representation in which structure is sought; the role of distillation must likewise be isolated against an equal-capacity control.
 
@@ -85,7 +85,7 @@ Both methods use the same teacher (3-layer tanh MLP), the same distillation sche
 \label{fig:method}
 \end{figure}
 
-All numbers are mean $\pm$ std over 5 seeds; per-seed values are shown in Figures~\ref{fig:struct} and~\ref{fig:distill}.
+All numbers are mean $\pm$ std over 5 seeds; per-seed values are shown in Figure~\ref{fig:struct} and Supplementary Fig.~1.
 
 \subsection{Symmetry satisfaction and accuracy (equal parameter budget)}
 \label{sec:symacc}
@@ -176,52 +176,14 @@ Weight tying does not induce the target symmetry: W-RM's symmetry residual is hi
 
 \subsection{Transfer across PDE parameters (negative result)}
 \label{sec:transfer}
-\begin{table}[H]
-\centering
-\caption{\textbf{Table 3.} Cross-parameter transfer mean-squared error. Negative change denotes degradation.}
-\begin{tabular}{lcc}
-\toprule
-Case & transfer MSE plain $\to$ structured & Change \\
-\midrule
-C1 Burgers ($\nu\times4$) & 0.0118 $\to$ 0.0120 & $-1.3\%$ \\
-C2 Poisson ($m\,3\to4$) & 0.0942 $\to$ 0.1493 & $-58.5\%$ \\
-C3 wave ($t\to t+0.4$) & 0.6392 $\to$ 0.6821 & $-6.7\%$ \\
-C4 SEM Darcy ($t=0.4\to0.8$) & 0.0292 $\to$ 0.0280 & $+4.0\%$ \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-Cross-parameter transfer is \textbf{not} systematically improved by hard structural constraints in three of four cases. In C2 the change of angular order $m$ alters the symmetry itself, so the order-3 constraint becomes actively harmful --- an expected and instructive failure. We conclude that discovered structure is a \textit{within-regime} prior: it improves fidelity and symmetry consistency where the structure holds, and must be re-discovered when the governing symmetry changes. The sole mild positive (C4, $+4.0\%$) is consistent with the fact that the symmetry ($m=2$) is unchanged and only the amplitude decays. The transfer experiment was conducted on C1--C4; the non-manufactured case C5 has no parameter-shifted counterpart in this study.
+Cross-parameter transfer is \textbf{not} systematically improved by hard structural constraints in three of four cases. In C2 the change of angular order $m$ alters the symmetry itself, so the order-3 constraint becomes actively harmful --- an expected and instructive failure. The per-case numbers are given in Supplementary Table~1. We conclude that discovered structure is a \textit{within-regime} prior: it improves fidelity and symmetry consistency where the structure holds, and must be re-discovered when the governing symmetry changes. The sole mild positive (C4, $+4.0\%$) is consistent with the fact that the symmetry ($m=2$) is unchanged and only the amplitude decays. The transfer experiment was conducted on C1--C4; the non-manufactured case C5 has no parameter-shifted counterpart in this study.
 
 \subsection{Ablation: is the distillation step necessary?}
 \label{sec:ablation}
 To isolate distillation from student capacity and training budget, we train a control student of \textbf{identical width (32) and identical budget (250 epochs) directly on the true labels}, without a teacher. The same structure extraction is applied to the distilled student and to this control.
 
-\begin{table}[H]
-\centering
-\caption{\textbf{Table 4.} Fair distillation ablation. Direct supervision and distillation at equal width (32) and budget (250 epochs).}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lccc}
-\toprule
-Case & support ARI (direct $\to$ distilled) & sym residual (direct $\to$ distilled) & distill gain \\
-\midrule
-C1 Burgers & 0.829 $\to$ 0.829 & 0.0602 $\to$ 0.0545 & $+10.1\%$ \\
-C2 Poisson & n/a & 0.7197 $\to$ 0.6513 & $+9.0\%$ \\
-C3 wave & 1.000 $\to$ 1.000 & 0.1485 $\to$ 0.1464 & $+0.4\%$ \\
-C4 SEM Darcy & n/a & 0.0721 $\to$ 0.1107 & \textbf{$-113.2\%$} \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-The result is \textbf{mixed and case-dependent}. On Burgers and Poisson, distillation yields a modest 9--10\% cleaner symmetry signature; on the standing wave the two are indistinguishable; on the real Darcy case distillation \textit{degrades} the symmetry signature by more than a factor of two. A plausible mechanism is that on the sparse 29-node Darcy training set, soft labels from a teacher that already has low but non-zero symmetry error transmit that error to the student, whereas direct supervision on the true discrete pressure lets the student fit the symmetric target more closely. We therefore \textbf{do not claim that distillation is generally necessary for structure extraction}; its value appears regime-dependent and should be measured, not assumed. Support ARI is identical between direct and distilled students in C1/C3, indicating that modal-support discovery itself does not require distillation in these cases. Figure~\ref{fig:distill} plots the paired residuals and gains, including the negative Darcy seeds.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig2.png}
-\caption{\textbf{Fair distillation ablation.} The control student has the same width (32) and the same training budget (250 epochs) as the distilled student but is supervised directly on the true labels; both use the same teacher-derived distillation schedule where applicable. (A) Functional symmetry residual of the direct and distilled students (logarithmic vertical axis). (B) Paired distillation gain, $100(1-r_{\mathrm{distilled}}/r_{\mathrm{direct}})$; the zero line marks no gain and positive values favor distillation. Small points are individual seeds ($n=5$); the short horizontal mark is the seed mean. Open grey circles denote direct supervision; filled blue squares denote distillation. The sign of the gain is case-dependent: modest positive gains occur in C1--C3, whereas C4 shows a negative mean with large seed variance. Numerical values are in Section~\ref{sec:ablation} of the manuscript.}
-\label{fig:distill}
-\end{figure}
+The result is \textbf{mixed and case-dependent} (Supplementary Table~2). On Burgers and Poisson, distillation yields a modest 9--10\% cleaner symmetry signature; on the standing wave the two are indistinguishable; on the real Darcy case distillation \textit{degrades} the symmetry signature by more than a factor of two. A plausible mechanism is that on the sparse 29-node Darcy training set, soft labels from a teacher that already has low but non-zero symmetry error transmit that error to the student, whereas direct supervision on the true discrete pressure lets the student fit the symmetric target more closely. We therefore \textbf{do not claim that distillation is generally necessary for structure extraction}; its value appears regime-dependent and should be measured, not assumed. Support ARI is identical between direct and distilled students in C1/C3, indicating that modal-support discovery itself does not require distillation in these cases. Supplementary Fig.~1 plots the paired residuals and gains, including the negative Darcy seeds.
 
 \subsection{Modal support recovery}
 \label{sec:support}
@@ -231,80 +193,25 @@ Support-ARI is $0.83 \pm 0.24$ (C1), $1.00 \pm 0.00$ (C3); C2's angular label an
 \label{sec:resolution}
 \textbf{Solver reference.} Refining the single spectral element from $N=5$ to $N=11$ reduces the pressure L2 error by roughly six orders of magnitude while the discrete 180-degree rotational residual of the numerical pressure stays at round-off level.
 
-\begin{table}[H]
-\centering
-\caption{\textbf{Table 5.} Spectral-element solver convergence for the Darcy case. Pressure and velocity $L_2$ errors and the discrete rotational residual at $t=0.4$.}
-\begin{tabular}{ccccc}
-\toprule
-$N$ & pressure DOF & $p$-L2 & $u$-L2 & discrete rot2 residual \\
-\midrule
-5 & 25 & $2.047\times10^{-3}$ & $2.474\times10^{-3}$ & $1.02\times10^{-15}$ \\
-7 & 49 & $3.102\times10^{-5}$ & $3.224\times10^{-4}$ & $4.94\times10^{-16}$ \\
-9 & 81 & $2.673\times10^{-7}$ & $3.204\times10^{-4}$ & $1.04\times10^{-15}$ \\
-11 & 121 & $1.500\times10^{-9}$ & $3.204\times10^{-4}$ & $1.41\times10^{-15}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
+These values are tabulated in Supplementary Table~3. The plateau of the velocity error at $\approx3.2\times10^{-4}$ for $N\ge7$ is the implicit-Euler time-discretization error at $\Delta t=0.1$; it does not enter the regression target, which is pressure only.
 
-The plateau of the velocity error at $\approx3.2\times10^{-4}$ for $N\ge7$ is the implicit-Euler time-discretization error at $\Delta t=0.1$; it does not enter the regression target, which is pressure only.
+\textbf{Structural gain.} The full pipeline is rerun at every resolution (Supplementary Table~4). with seeds $\{0,1,2\}$ and unchanged budgets.
 
-\textbf{Structural gain.} The full pipeline is rerun at every resolution with seeds $\{0,1,2\}$ and unchanged budgets.
-
-\begin{table}[H]
-\centering
-\caption{\textbf{Table 6.} Structural gain across spectral-element resolutions. Mean $\pm$ standard deviation over three seeds; budgets unchanged.}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{ccccccc}
-\toprule
-$N$ & training nodes & sym-res plain & sym-res struct. & MSE plain & MSE struct. & distill gain \\
-\midrule
-5 & 15 & $0.2131\pm0.1234$ & \textbf{$0.0000\pm0.0000$} & $0.0088\pm0.0029$ & \textbf{$0.0021\pm0.0026$} & $-62.6\pm59.5\%$ \\
-7 & 29 & $0.1037\pm0.0262$ & \textbf{$0.0000\pm0.0000$} & $0.0013\pm0.0003$ & \textbf{$0.0002\pm0.0001$} & $-113.2\pm127.8\%$ \\
-9 & 48 & $0.0878\pm0.0144$ & \textbf{$0.0000\pm0.0000$} & $0.0010\pm0.0005$ & \textbf{$0.0001\pm0.0000$} & $-23.4\pm42.0\%$ \\
-11 & 72 & $0.0824\pm0.0283$ & \textbf{$0.0000\pm0.0000$} & $0.0009\pm0.0004$ & \textbf{$0.0002\pm0.0000$} & $-28.5\pm28.5\%$ \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-The structural constraint is \textit{resolution-independent}: the constrained student attains zero rotational residual at all four levels, and its held-out MSE is lower than the plain student's at every level. The plain student's residual decreases with $N$ ($0.213\to0.082$) because denser GLL sampling makes the symmetry easier to learn from data alone; this is expected and does not weaken the constraint's role. The distillation gain, by contrast, is negative in mean at every resolution but has large variance and mixed per-seed signs, so the $N=7$ value reported in Section~\ref{sec:ablation} should not be read as a resolution-specific optimum. Overall, the resolution study removes ``single-mesh artifact'' as an explanation of the C4 result while reinforcing the case-dependent conclusion about distillation. Figure~\ref{fig:sem} plots both the solver convergence and the student metrics across resolutions.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig3.png}
-\caption{\textbf{SEM resolution study for the Darcy case.} (A) Pressure and velocity $L_2$ errors of the discrete spectral-element solution at $t=0.4$ versus polynomial degree $N$ (one spectral element on $[0,1]^2$, implicit Euler with $\Delta t=0.1$); the error axis is logarithmic. The velocity error plateaus at the time-discretization level for $N\ge7$; pressure is the only regression target. (B) Rotational residual of the plain and structure-constrained students versus $N$ (linear vertical axis; zero residuals are plotted at zero). (C) Held-out mean-squared error versus $N$ (logarithmic vertical axis). Small points are individual seeds ($n=3$ per resolution); lines connect the seed means. Open grey circles denote the plain student; filled blue squares denote the structure-constrained student. The constrained student keeps zero rotational residual and lower held-out error at every resolution. Numerical values are reported in the tables and in the accompanying data file.}
-\label{fig:sem}
-\end{figure}
+The structural constraint is \textit{resolution-independent}: the constrained student attains zero rotational residual at all four levels, and its held-out MSE is lower than the plain student's at every level. The plain student's residual decreases with $N$ ($0.213\to0.082$) because denser GLL sampling makes the symmetry easier to learn from data alone; this is expected and does not weaken the constraint's role. The distillation gain, by contrast, is negative in mean at every resolution but has large variance and mixed per-seed signs, so the $N=7$ value reported in Section~\ref{sec:ablation} should not be read as a resolution-specific optimum. Overall, the resolution study removes ``single-mesh artifact'' as an explanation of the C4 result while reinforcing the case-dependent conclusion about distillation. Supplementary Fig.~2 plots both the solver convergence and the student metrics across resolutions.
 
 \subsection{Robustness to noisy training labels (C4)}
 \label{sec:noise}
 To test whether the structural advantage depends on noiseless training data, we inject additive Gaussian noise into the \textbf{training pressure labels} of C4 at $\sigma = 1\%$ and $5\%$ of the label standard deviation (fixed noise seed 777). Held-out nodes, the transfer set and all input coordinates remain unchanged; teacher, distillation and finetuning budgets are identical to the clean pipeline.
 
-\begin{table}[H]
-\centering
-\caption{\textbf{Table 7.} Robustness to Gaussian noise on the C4 training pressure labels. Criterion counts are out of three seeds per noise level.}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{cccccc}
-\toprule
-noise & sym-res plain $\to$ structured & MSE plain $\to$ structured & sym gain & MSE gain & $n$ (sym / MSE) \\
-\midrule
-0\% (clean) & 0.1037 $\to$ \textbf{0.0000} & 0.00131 $\to$ \textbf{0.00025} & $+100\%$ & $+83.7\%$ & --- \\
-1\% & 0.1001 $\to$ \textbf{0.0000} & 0.00128 $\to$ \textbf{0.00021} & $+100\%$ & $+84.0\%$ & 3/3, 3/3 \\
-5\% & 0.0902 $\to$ \textbf{0.0000} & 0.00139 $\to$ \textbf{0.00034} & $+100\%$ & $+75.3\%$ & 3/3, 3/3 \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-The constrained student attains zero rotational residual in 6/6 noisy runs and improves held-out MSE in 6/6 (for time-dependent extensions see \cite{meng2020}); the MSE gain decreases only modestly from 84.0\% (1\%) to 75.3\% (5\%). Both pre-registered robustness criteria (symmetry advantage in $\ge2/3$ seeds; structured MSE $\le 1.10\times$ plain in $\ge2/3$ seeds) are met at both noise levels. This is evidence for label-noise robustness \textbf{on C4 only}; input-coordinate noise, train/test distribution shift and the remaining PDEs were not tested.
+Supplementary Table~5 lists the per-noise-level values. The constrained student attains zero rotational residual in 6/6 noisy runs and improves held-out MSE in 6/6 (for time-dependent extensions see \cite{meng2020}); the MSE gain decreases only modestly from 84.0\% (1\%) to 75.3\% (5\%). Both pre-registered robustness criteria (symmetry advantage in $\ge2/3$ seeds; structured MSE $\le 1.10\times$ plain in $\ge2/3$ seeds) are met at both noise levels. This is evidence for label-noise robustness \textbf{on C4 only}; input-coordinate noise, train/test distribution shift and the remaining PDEs were not tested.
 
 \subsection{Structure discovery on a non-manufactured PDE (C5)}
 \label{sec:c5}
-To test whether the structural result depends on manufactured target fields, we repeated the full pipeline on the non-manufactured Darcy case (Section~\ref{sec:cases}, C5), whose pressure has no closed-form solution and is obtained solely from a converged SEM solve with an independent Gaussian source. The structural finding transfers: the constrained student drives the rotational residual to machine precision in \textbf{5/5 seeds}, a 100\% reduction, at $8.8\times$ compression (Table~8).
+To test whether the structural result depends on manufactured target fields, we repeated the full pipeline on the non-manufactured Darcy case (Section~\ref{sec:cases}, C5), whose pressure has no closed-form solution and is obtained solely from a converged SEM solve with an independent Gaussian source. The structural finding transfers: the constrained student drives the rotational residual to machine precision in \textbf{5/5 seeds}, a 100\% reduction, at $8.8\times$ compression (Table~3).
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Table 8.} Non-manufactured Darcy case (C5), five seeds. Symmetry gain is $100(1-r_{\rm struct}/r_{\rm plain})$; MSE gain is $100(1-\mathrm{MSE}_{\rm struct}/\mathrm{MSE}_{\rm plain})$.}
+\caption{\textbf{Table 3.} Non-manufactured Darcy case (C5), five seeds. Symmetry gain is $100(1-r_{\rm struct}/r_{\rm plain})$; MSE gain is $100(1-\mathrm{MSE}_{\rm struct}/\mathrm{MSE}_{\rm plain})$.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
@@ -322,11 +229,11 @@ Two observations matter for interpreting the result. First, \textbf{symmetry dis
 
 \subsection{Why representation matters: spectral sparsity vs weight degeneracy}
 \label{sec:mech}
-The head-to-head comparison (Section~\ref{sec:wrb}) establishes \textit{that} the representation is decisive; here we quantify \textit{why}. A global symmetry that is sparse in a modal basis becomes a dense, non-local pattern in weight space. We measure two like-for-like quantities on the distilled students (Section~\ref{sec:metrics}): \textbf{spectral purity}, the fraction of response energy in the symmetry-aligned modal sector, and \textbf{weight antipodal density}, the mean $|\cos|$ between each last-hidden-layer weight row and its most anti-parallel partner (Table~9).
+The head-to-head comparison (Section~\ref{sec:wrb}) establishes \textit{that} the representation is decisive; here we quantify \textit{why}. A global symmetry that is sparse in a modal basis becomes a dense, non-local pattern in weight space. We measure two like-for-like quantities on the distilled students (Section~\ref{sec:metrics}): \textbf{spectral purity}, the fraction of response energy in the symmetry-aligned modal sector, and \textbf{weight antipodal density}, the mean $|\cos|$ between each last-hidden-layer weight row and its most anti-parallel partner (Table~4).
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Table 9.} Representation mechanism across symmetries (mean over three seeds). Spectral purity near 1 indicates a sparse selection rule; weight antipodal density near 0.4 indicates no clean pairwise encoding.}
+\caption{\textbf{Table 4.} Representation mechanism across symmetries (mean over three seeds). Spectral purity near 1 indicates a sparse selection rule; weight antipodal density near 0.4 indicates no clean pairwise encoding.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
@@ -390,7 +297,7 @@ The architectural constraint is exact by construction, $\mathcal S[g_{\mathrm{st
 \noindent\textbf{C4 Real SEM Darcy.} The 2D time-dependent Darcy system $\alpha\mathbf u_t+\alpha\mathbf u+\nabla p=\mathbf f$, $\nabla\!\cdot\!\mathbf u=0$, $\mathbf u\!\cdot\!\mathbf n=0$ on $[0,1]^2$ is solved with a spectral element method (GLL basis, polynomial degree $N=7$ in a single element, implicit Euler, direct saddle-point solve). The manufactured pressure is $p=\cos(\pi x)\cos(\pi y)e^{-t}$; the \textbf{discrete numerical pressure} is the regression target (L2 error $3.1\times10^{-5}$), not a synthesized field. Coordinates are shifted to $X=2x-1,\,Y=2y-1$ so the symmetry center is the origin and $p=\sin(\pi X/2)\sin(\pi Y/2)$ is invariant under 180-degree rotation ($m=2$). The $7\times7=49$ GLL pressure nodes are split 29/20 into training and held-out sets; transfer uses the same solve at $t=0.8$ (identical structure, decayed amplitude). The GLL discretization follows the spectral-element formulation \cite{belytschko1996} analyzed in \cite{chorfi2025}; our implementation solves the coupled velocity--pressure system directly rather than using the penalty decoupling of \cite{chorfi2025}. Resolution dependence is examined separately in Section~\ref{sec:resolution} ($N=5,7,9,11$).
 
 \noindent\textbf{C5 Non-manufactured Darcy.} To remove any dependence on a manufactured field, we solve the same Darcy system with an \textit{independent physical source} and no closed-form pressure. The forcing is the gradient of a two-center Gaussian potential,
-$\phi=(G(x,y;c_1)+G(x,y;c_2))e^{-t}$ with $G=e^{-\|r-c\|^2/(2\sigma^2)}$, $\sigma=0.18$, $c_1=(0.3,0.3)$, $c_2=(0.7,0.7)$, and $f=\nabla\phi$. Because $\phi$ has nonzero Laplacian, the source drives a nontrivial pressure; because the two centers are related by a 180-degree rotation about the domain center, the solved pressure inherits $m=2$ symmetry from the source geometry rather than from an imposed field. No manufactured pressure/forcing pair is written down. The regression target is the converged SEM solution at $N_{\rm ref}=13$ interpolated onto the $N=7$ GLL pressure nodes (49 nodes, 29 train / 20 held-out); transfer uses the same solve at $t=0.8$. Since the pressure has no analytic form, accuracy is assessed against the fine-grid reference. Three numerical-integrity invariants are enforced at run time: the discrete divergence $\|Bu\|/\|u\|<10^{-8}$ (measured $1.6\times10^{-15}$), the weighted pressure mean $<10^{-8}$ (measured $2.1\times10^{-17}$), and the rotational residual $\|P-P_\pi\|/\|P\|<10^{-6}$ (measured $5.6\times10^{-15}$). This case tests whether the structural result survives when the target field is produced purely by a numerical PDE solve with an independent source.
+$\phi=(G(x,y;c_1)+G(x,y;c_2))e^{-t}$ with $G=e^{-\|r-c\|^2/(2\sigma^2)}$, $\sigma=0.18$, $c_1=(0.3,0.3)$, $c_2=(0.7,0.7)$, and $f=\nabla\phi$. Because $\phi$ has nonzero Laplacian, the source drives a nontrivial pressure; because the two centers are related by a 180-degree rotation about the domain center, the solved pressure inherits $m=2$ symmetry from the source geometry rather than from an imposed field. No manufactured pressure/forcing pair is written down. The regression target is the converged SEM solution at $N_{\rm ref}=15$ interpolated onto the $N=7$ GLL pressure nodes (49 nodes, 29 train / 20 held-out); transfer uses the same solve at $t=0.8$. Since the pressure has no analytic form, accuracy is assessed against the fine-grid reference. Three numerical-integrity invariants are enforced at run time: the discrete divergence $\|Bu\|/\|u\|<10^{-8}$ (measured $1.6\times10^{-15}$), the weighted pressure mean $<10^{-8}$ (measured $2.1\times10^{-17}$), and the rotational residual $\|P-P_\pi\|/\|P\|<10^{-6}$ (measured $1.7\times10^{-14}$). This case tests whether the structural result survives when the target field is produced purely by a numerical PDE solve with an independent source.
 
 \subsection{Pipeline}
 \label{sec:pipeline}
@@ -423,28 +330,26 @@ The SEM solver assembles one spectral element; refinement is therefore in polyno
 \section*{Data availability}
 All numerical data, per-seed results, analysis scripts and figure source files generated for this study are available in the project repository at reproduction time; code and data will be released publicly upon acceptance. Requests before publication should be directed to the corresponding author.
 
+\section*{Code availability}
+The complete pipeline (spectral-element Darcy solver, teacher/student training, W-RM and S-RM extraction, constrained reconstruction, all evaluation scripts) and the driver that reproduces every figure and table, including the resolution and noise protocols, is archived in a version-controlled repository; it will be released publicly upon acceptance and is available to editors and referees on request. Exact commands and environment versions are listed in the Supplementary Information (Supplementary Note 3).
+
+\section*{Author contributions}
+[To be completed at submission: initials for conceptualization, methodology, software, validation, formal analysis, investigation, writing --- original draft, writing --- review and editing, supervision, funding acquisition.]
+
+\section*{Competing interests}
+The authors declare no competing interests.
+
+\section*{Acknowledgements}
+[To be completed at submission: funding sources, computing resources and useful discussions.]
+
 % ------------------------------------------------------------
-\begin{thebibliography}{33}
+\begin{thebibliography}{33}{33}
 
-\bibitem{liu2025} Liu Z. et al. Automatic network structure discovery of physics informed neural networks via knowledge distillation. \textit{Nat. Commun.} 16:9558 (2025). DOI: 10.1038/s41467-025-64624-3.
-
-\bibitem{raissi2019} Raissi M., Perdikaris P., Karniadakis G.E. Physics-informed neural networks. \textit{J. Comput. Phys.} 378, 686--707 (2019).
-
-\bibitem{hinton2015} Hinton G., Vinyals O., Dean J. Distilling the Knowledge in a Neural Network. arXiv:1503.02531 (2015).
-
-\bibitem{greydanus2019} Greydanus S. et al. Hamiltonian Neural Networks. \textit{NeurIPS} 32 (2019).
-
-\bibitem{cranmer2019} Cranmer M. et al. Lagrangian Neural Networks. ICLR Workshop (2019).
-
-\bibitem{chen2020} Chen Z. et al. Symplectic Recurrent Neural Networks. \textit{ICLR} (2020).
-
-\bibitem{zhang2023} Zhang Z.-Y. et al. Enforcing continuous symmetries in physics-informed neural networks. \textit{J. Comput. Phys.} 492, 112415 (2023).
-
-\bibitem{sokal1958} Sokal R.R. and Michener C.D. A statistical method for evaluating systematic relationships. \textit{Univ. Kansas Sci. Bull.} 38, 1409--1438 (1958). [average-linkage hierarchical clustering]
-
-\bibitem{rao2023} Rao C. et al. Encoding physics to learn reaction--diffusion processes. \textit{Nat. Mach. Intell.} 5, 765--779 (2023).
+\bibitem{belytschko1996} Belytschko T., Krongauz Y., Organ D., Fleming M., Krysl P. Meshless methods: an overview and recent developments. \textit{CMAME} 139, 3--47 (1996). DOI: 10.1016/S0045-7825(96)01078-X.
 
 \bibitem{chorfi2025} Chorfi N., Abdelwahed M., Ouertani H. The Penalty resolution of the spectral element discretization of the time dependent Darcy equations. \textit{Boundary Value Problems} 2025, Article no. 192 (2025). DOI: 10.1186/s13661-025-02204-6.
+
+\bibitem{raissi2019} Raissi M., Perdikaris P., Karniadakis G.E. Physics-informed neural networks. \textit{J. Comput. Phys.} 378, 686--707 (2019).
 
 \bibitem{karniadakis2021} Karniadakis G., Kevrekidis I.G., Lu L., Perdikaris P., Wang S., Yang L. Physics-informed machine learning. \textit{Nat. Rev. Phys.} 3, 422--440 (2021). DOI: 10.1038/s42254-021-00314-5.
 
@@ -452,11 +357,23 @@ All numerical data, per-seed results, analysis scripts and figure source files g
 
 \bibitem{zhu2019} Zhu Y., Zabaras N., Koutsourelakis P.-S., Perdikaris P. Physics-constrained deep learning for high-dimensional surrogate modeling and uncertainty quantification without labeled data. \textit{J. Comput. Phys.} 394, 56--81 (2019). DOI: 10.1016/j.jcp.2019.05.024.
 
+\bibitem{wang2021} Wang S., Teng Y., Perdikaris P. Understanding and mitigating gradient flow pathologies in physics-informed neural networks. \textit{SIAM J. Sci. Comput.} 43, A3055--A3081 (2021). DOI: 10.1137/20M1318043.
+
+\bibitem{greydanus2019} Greydanus S. et al. Hamiltonian Neural Networks. \textit{NeurIPS} 32 (2019).
+
+\bibitem{cranmer2019} Cranmer M. et al. Lagrangian Neural Networks. ICLR Workshop (2019).
+
+\bibitem{chen2020} Chen Z. et al. Symplectic Recurrent Neural Networks. \textit{ICLR} (2020).
+
+\bibitem{liutegmark2022} Liu Z., Tegmark M. Machine-learning hidden symmetries. \textit{Phys. Rev. Lett.} 128, 180201 (2022). DOI: 10.1103/PhysRevLett.128.180201.
+
+\bibitem{zhang2023} Zhang Z.-Y. et al. Enforcing continuous symmetries in physics-informed neural networks. \textit{J. Comput. Phys.} 492, 112415 (2023).
+
 \bibitem{chenhcp2021} Chen Y., Huang D., Zhang D., Zeng J. Theory-guided hard constraint projection (HCP): a knowledge-based data-driven scientific machine learning method. \textit{J. Comput. Phys.} 426, 110624 (2021). DOI: 10.1016/j.jcp.2021.110624.
 
 \bibitem{lin2022} Lin S., Chen Y. A two-stage physics-informed neural network method based on conserved quantities and applications in localized wave solutions. \textit{J. Comput. Phys.} 450, 111053 (2022). DOI: 10.1016/j.jcp.2022.111053.
 
-\bibitem{liutegmark2022} Liu Z., Tegmark M. Machine-learning hidden symmetries. \textit{Phys. Rev. Lett.} 128, 180201 (2022). DOI: 10.1103/PhysRevLett.128.180201.
+\bibitem{rao2023} Rao C. et al. Encoding physics to learn reaction--diffusion processes. \textit{Nat. Mach. Intell.} 5, 765--779 (2023).
 
 \bibitem{zhang2018} Zhang D., Wang H., Figueiredo M.A.T., Balzano L. Learning to share: simultaneous parameter tying and sparsification in deep learning. \textit{ICLR} (2018).
 
@@ -464,9 +381,19 @@ All numerical data, per-seed results, analysis scripts and figure source files g
 
 \bibitem{lecun1989} LeCun Y., Denker J.S., Solla S.A. Optimal brain damage. \textit{NeurIPS} 2, 598--605 (1989).
 
-\bibitem{fuhg2024} Fuhg J.N., Jones R.E., Bouklas N. Extreme sparsification of physics-augmented neural networks for interpretable model discovery in mechanics. \textit{CMAME} 426, 117046 (2024). DOI: 10.48550/arXiv.2310.03652.
+\bibitem{liu2025} Liu Z. et al. Automatic network structure discovery of physics informed neural networks via knowledge distillation. \textit{Nat. Commun.} 16:9558 (2025). DOI: 10.1038/s41467-025-64624-3.
+
+\bibitem{hinton2015} Hinton G., Vinyals O., Dean J. Distilling the Knowledge in a Neural Network. arXiv:1503.02531 (2015).
+
+\bibitem{sokal1958} Sokal R.R. and Michener C.D. A statistical method for evaluating systematic relationships. \textit{Univ. Kansas Sci. Bull.} 38, 1409--1438 (1958). [average-linkage hierarchical clustering]
+
+\bibitem{ward1963} Ward J.H. Hierarchical grouping to optimize an objective function. \textit{J. Am. Stat. Assoc.} 58, 236--244 (1963). DOI: 10.1080/01621459.1963.10500845.
 
 \bibitem{xu2020} Xu Z.-Q.J., Zhang Y., Luo T., Xiao Y. Frequency principle: Fourier analysis sheds light on deep neural networks. \textit{Commun. Comput. Phys.} 28, 1746--1767 (2020). DOI: 10.4208/cicp.OA-2020-0085.
+
+\bibitem{fuhg2024} Fuhg J.N., Jones R.E., Bouklas N. Extreme sparsification of physics-augmented neural networks for interpretable model discovery in mechanics. \textit{CMAME} 426, 117046 (2024). DOI: 10.48550/arXiv.2310.03652.
+
+\bibitem{meng2020} Meng X., Li Z., Zhang D., Karniadakis G.E. PPINN: Parareal physics-informed neural network for time-dependent PDEs. \textit{CMAME} 370, 113250 (2020). DOI: 10.48550/arXiv.1909.10145.
 
 \bibitem{grossmann2024} Grossmann T.G., Komorowska U.J., Latz J., Sch\"onlieb C.-B. Can physics-informed neural networks beat the finite element method? \textit{IMA J. Appl. Math.} 89, 143--174 (2024). DOI: 10.1093/imamat/hxae011.
 
@@ -479,14 +406,6 @@ All numerical data, per-seed results, analysis scripts and figure source files g
 \bibitem{schmidt2009} Schmidt M., Lipson H. Distilling free-form natural laws from experimental data. \textit{Science} 324, 81--85 (2009). DOI: 10.1126/science.1165893.
 
 \bibitem{lookman2019} Lookman T., Balachandran P.V., Xue D., Yuan R. Active learning in materials science with emphasis on adaptive sampling using uncertainties for targeted design. \textit{npj Comput. Mater.} 5, 21 (2019). DOI: 10.1038/s41524-019-0153-8.
-
-\bibitem{belytschko1996} Belytschko T., Krongauz Y., Organ D., Fleming M., Krysl P. Meshless methods: an overview and recent developments. \textit{CMAME} 139, 3--47 (1996). DOI: 10.1016/S0045-7825(96)01078-X.
-
-\bibitem{ward1963} Ward J.H. Hierarchical grouping to optimize an objective function. \textit{J. Am. Stat. Assoc.} 58, 236--244 (1963). DOI: 10.1080/01621459.1963.10500845.
-
-\bibitem{wang2021} Wang S., Teng Y., Perdikaris P. Understanding and mitigating gradient flow pathologies in physics-informed neural networks. \textit{SIAM J. Sci. Comput.} 43, A3055--A3081 (2021). DOI: 10.1137/20M1318043.
-
-\bibitem{meng2020} Meng X., Li Z., Zhang D., Karniadakis G.E. PPINN: Parareal physics-informed neural network for time-dependent PDEs. \textit{CMAME} 370, 113250 (2020). DOI: 10.48550/arXiv.1909.10145.
 
 \bibitem{hendriks2020} Hendriks J., Jidling C., Wills A. Linearly constrained neural networks. arXiv:2002.01600 (2020). DOI: 10.48550/arXiv.2002.01600.
 

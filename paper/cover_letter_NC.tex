@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\emergencystretch=3em
+\setlist[enumerate]{itemsep=2pt,topsep=2pt,leftmargin=*}
+
+\begin{document}
+
+\noindent [Date]
+
+\noindent Editorial Office\\
+Nature Communications
+
+\vspace{1em}
+\noindent Dear Editor,
+
+\vspace{0.5em}
+\noindent We submit our manuscript entitled \textbf{``Representation, not clustering, governs automatic structure discovery in neural PDE solvers''} for consideration as an Article in \textit{Nature Communications}.
+
+This work addresses a question of broad relevance to scientific machine learning: when physical structure is to be discovered automatically from a neural PDE solver, what actually determines success? Through a controlled, full-pipeline comparison we show that the answer is the representation in which structure is sought, not the clustering mechanism applied, and that the distillation step on which prior approaches depend is not essential.
+
+\noindent\textbf{The central results are:}
+
+\begin{enumerate}
+\item \textbf{A causal head-to-head.} A spectral-relation method (S-RM) and a faithful weight-tying counterpart of the $\Psi$-NN framework share the same teacher, distillation schedule and budgets, and differ only in the representation used to seek structure. Weight tying fails to induce the target symmetry in every case, while spectral-space discovery drives the rotational residual to machine precision and reduces parity residuals by 86--89\%, at 9--20$\times$ parameter compression.
+
+\item \textbf{A mechanism, not just an outcome.} For parity, the distilled student's response is almost a pure sine sector (spectral purity 0.995--0.997), a sparse selection rule, whereas the same symmetry has no clean antipodal encoding in weight space (density $\approx0.4$). This explains why structure is recoverable in one representation and not in the other.
+
+\item \textbf{A non-manufactured PDE test.} Beyond four benchmark cases, we solve a two-dimensional Darcy problem driven by an independent physical source whose pressure has no closed-form solution. The structural constraint removes the rotational residual in 5/5 seeds, with numerical-integrity checks confirming machine-precision divergence, gauge and symmetry; this rules out manufactured-field and single-mesh explanations.
+
+\item \textbf{Honest boundaries.} The discovered constraint behaves as a within-regime prior: it does not improve cross-parameter transfer, and equal-budget distillation is harmful in most cases, especially on sparse data. We frame these not as failures but as the conditions under which automatic structure discovery succeeds.
+\end{enumerate}
+
+We believe the finding --- that representation, rather than algorithmic sophistication, governs whether a neural solver can discover and hard-wire physical structure --- will interest readers working on physics-informed learning, model reduction and scientific machine learning more broadly. The manuscript is structured with Methods following the Discussion and carries 10 display items; two further figures and five further tables, together with the protocols and numerical-integrity checks, are provided as Supplementary Information. All numerical data, per-seed results, analysis scripts and figure sources are archived in a version-controlled repository, released publicly upon acceptance and available to referees on request.
+
+The manuscript is original, has not been published previously and is not under consideration elsewhere. All authors have read and approved the final version and declare no competing interests. Author names, affiliations and contact details are entered in the submission system; if the editors wish to consider the manuscript under double-blind review, a fully anonymized version can be supplied on request.
+
+\vspace{0.5em}
+\noindent Thank you for considering our submission.
+
+\vspace{1em}
+\noindent Sincerely,
+
+\vspace{1.5em}
+\noindent [Corresponding Author --- to be entered in the submission system]\par
+\noindent [Affiliation]\par
+\noindent [Email]
+
+\end{document}
