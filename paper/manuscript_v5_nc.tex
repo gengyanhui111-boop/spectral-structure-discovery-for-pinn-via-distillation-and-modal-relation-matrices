@@ -80,7 +80,7 @@ Both methods use the same teacher (3-layer tanh MLP), the same distillation sche
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig0_method.pdf}
+\includegraphics[width=\textwidth]{figures/fig0_method.pdf}
 \caption{\textbf{Full-pipeline comparison of weight-space and spectral-space structure discovery.} (a) A teacher PINN is trained with the physics loss and distilled into students under a shared budget. In the weight-space branch (W-RM, green), hierarchical clustering of weight magnitudes yields parameter tying with no hard symmetry; in the spectral branch (S-RM, blue), modal support is extracted and the symmetry operator is hard-wired into the architecture. Both branches reconstruct width-20 students, finetune on true labels and are evaluated on held-out and transfer sets. The schematic summarizes Tables~1--2: weight tying fails to induce the target symmetry in all cases, while the spectral constraint reduces the symmetry residual by 86--100\%.}
 \label{fig:method}
 \end{figure}
