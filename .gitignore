@@ -33,6 +33,20 @@ experiment/*/code/Results/**/Models/
 experiment/*/code/Database/
 experiment/*/logs/
 
-# Internal research-strategy notes (not paper artifacts)
+# Internal research-strategy and review notes (not repository artifacts)
 idea/
 journal/
+Review/
+
+# Local backups and editor-native design files
+*.backup_*
+*_backup.*
+*.miora
+
+# Root-level LaTeX build artifacts accidentally produced in the workspace
+/manuscript_v5_nc.aux
+/manuscript_v5_nc.log
+/manuscript_v5_nc.out
+
+# Local figure-polish notes
+*polish_note.md

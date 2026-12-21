@@ -12,9 +12,72 @@ Metrics (all compare like with like, no length-alignment artifacts):
 Psi-NN baseline (W-RM) and proposed (S-RM) differ ONLY in whether the discovered
 structure is imposed through weight-space relations or spectral modal support.
 """
+import os
 import numpy as np
 import torch
 from method import common as C
+
+
+def _train_pinn_teacher(case_name, X, Y, meta, seed, high_freq):
+    """Train a physics-informed teacher; return (net, predict_callable).
+
+    The returned predictor maps the training/held-out coordinates X to the
+    solution at the snapshot time used by the regression task, so the rest of
+    the pipeline (distillation, extraction, finetune) is unchanged.
+    """
+    from method import pinn_teacher as PT
+
+    is2d = np.asarray(X).shape[-1] == 2
+    epochs = int(os.environ.get("PINN_EPOCHS", "3000"))
+    w_obs = float(os.environ.get("PINN_W_OBS", "3.0"))
+
+    if case_name == "C1_burgers":
+        net = torch.nn.Sequential(torch.nn.Linear(2, 64), torch.nn.Tanh(),
+                                  torch.nn.Linear(64, 64), torch.nn.Tanh(),
+                                  torch.nn.Linear(64, 1))
+        nu = 0.01 / np.pi
+        PT.fit_burgers(net, nu=nu, t_end=0.5, epochs=epochs, lr=3e-3,
+                       seed=seed, obs=(X, Y), obs_t=0.5, w_obs=w_obs)
+        snap_t = 0.5
+    elif case_name == "C3_wave":
+        net = torch.nn.Sequential(torch.nn.Linear(2, 96), torch.nn.Tanh(),
+                                  torch.nn.Linear(96, 96), torch.nn.Tanh(),
+                                  torch.nn.Linear(96, 1))
+        PT.fit_wave(net, c=1.0, t_end=0.3, epochs=epochs, lr=3e-3,
+                    seed=seed, obs=(X, Y), obs_t=0.3, w_obs=w_obs)
+        snap_t = 0.3
+    elif case_name == "C2_poisson_disk":
+        net = torch.nn.Sequential(torch.nn.Linear(2, 64), torch.nn.Tanh(),
+                                  torch.nn.Linear(64, 64), torch.nn.Tanh(),
+                                  torch.nn.Linear(64, 1))
+        PT.fit_poisson_disk(net, m=3, epochs=epochs, lr=3e-3,
+                            seed=seed, obs=(X, Y), w_obs=w_obs)
+        snap_t = None
+    elif case_name in ("C4_darcy_sem", "C5_darcy_source"):
+        net = torch.nn.Sequential(torch.nn.Linear(2, 64), torch.nn.Tanh(),
+                                  torch.nn.Linear(64, 64), torch.nn.Tanh(),
+                                  torch.nn.Linear(64, 1))
+        forcing = None
+        if case_name == "C5_darcy_source":
+            from method.cases import _gaussian_source_gradphi
+            forcing = _gaussian_source_gradphi()
+        PT.fit_darcy_pressure(net, forcing_fn=forcing, t=0.4,
+                              epochs=epochs, lr=3e-3, seed=seed,
+                              obs=(X, Y), w_obs=w_obs)
+        snap_t = None
+    else:
+        raise ValueError(f"no PINN teacher for {case_name}")
+
+    def predict(xy):
+        arr = np.asarray(xy)
+        if snap_t is not None:
+            q = np.column_stack([arr.reshape(len(arr), -1)[:, 0],
+                                 np.full(len(arr), snap_t)])
+        else:
+            q = arr.reshape(len(arr), -1)
+        return C.predict_np(net, q)
+
+    return net, predict
 
 
 def _support_from_spectrum(pred, case_meta):
@@ -59,18 +122,43 @@ def run_case(case_fn, seed=0, verbose=True):
     # ---- Step 1: teacher (identical for both methods) ----
     # Higher-frequency cases need more capacity/training to avoid teacher underfit.
     high_freq = meta["case"] == "C3_wave"
-    torch.manual_seed(seed)
-    teacher = C.MLP2D(width=64) if is2d else C.MLP1D(width=96 if high_freq else 64)
-    C.fit(teacher, X, Y, epochs=(1200 if high_freq else 500), lr=3e-3,
-          batch=48 if high_freq else 32, seed=seed)
+    teacher_mode = os.environ.get("TEACHER_MODE", "supervised")
+    teacher_sym = None
+    if teacher_mode == "pinn":
+        teacher, teacher_predict = _train_pinn_teacher(
+            meta["case"], X, Y, meta, seed, high_freq)
+        # PINN teacher may take (x,t); use its snapshot predictor everywhere.
+        t_pred = teacher_predict
+    else:
+        torch.manual_seed(seed)
+        teacher = C.MLP2D(width=64) if is2d else C.MLP1D(width=96 if high_freq else 64)
+        C.fit(teacher, X, Y, epochs=(1200 if high_freq else 500), lr=3e-3,
+              batch=48 if high_freq else 32, seed=seed)
+        t_pred = lambda z: C.predict_np(teacher, z)
 
     # ---- Step 2: distillation (identical budget) ----
     torch.manual_seed(seed + 1)
     s_w = C.MLP2D(width=32) if is2d else C.MLP1D(width=32)
-    C.distill(teacher, s_w, X, epochs=250, seed=seed + 1)
     torch.manual_seed(seed + 1)
     s_s = C.MLP2D(width=32) if is2d else C.MLP1D(width=32)
-    C.distill(teacher, s_s, X, epochs=250, seed=seed + 1)
+    if teacher_mode == "pinn":
+        # PINN teacher forward needs (x,t); distill against its snapshot outputs.
+        soft = np.asarray(t_pred(X)).reshape(-1)
+        for student in (s_w, s_s):
+            opt = torch.optim.Adam(student.parameters(), lr=3e-3)
+            Xt_ = torch.as_tensor(np.asarray(X), dtype=torch.float32).reshape(len(X), -1)
+            soft_ = torch.as_tensor(soft, dtype=torch.float32).reshape(-1, 1)
+            gen = torch.Generator().manual_seed(seed + 1)
+            for _ in range(250):
+                idx = torch.randint(0, len(Xt_), (min(32, len(Xt_)),), generator=gen)
+                loss = ((student(Xt_[idx]) - soft_[idx]) ** 2).mean()
+                for p in student.parameters():
+                    loss = loss + 1e-4 * p.pow(2).mean()
+                opt.zero_grad(); loss.backward(); opt.step()
+    else:
+        C.distill(teacher, s_w, X, epochs=250, seed=seed + 1)
+        torch.manual_seed(seed + 1)
+        C.distill(teacher, s_s, X, epochs=250, seed=seed + 1)
 
     # Ablation control: SAME width, SAME epochs, but trained directly on the
     # true labels (no distillation). This isolates the effect of distillation
@@ -108,7 +196,17 @@ def run_case(case_fn, seed=0, verbose=True):
     distill_sym_gain = None
     if sym_kind:
         ao = int(meta.get("angular_order", 4))
-        teacher_sym_res = round(_sym_residual(teacher, X, sym_kind, ao), 5)
+        if teacher_mode == "pinn":
+            # PINN teacher: symmetry residual of its snapshot predictor on the probe grid.
+            if sym_kind == "odd":
+                pg = np.linspace(-1, 1, 512, endpoint=False)
+                fp = np.asarray(t_pred(pg)).reshape(-1)
+                teacher_sym_res = round(float(np.linalg.norm(fp + fp[::-1]) /
+                                              (np.linalg.norm(fp) + 1e-12)), 5)
+            else:
+                teacher_sym_res = None
+        else:
+            teacher_sym_res = round(_sym_residual(teacher, X, sym_kind, ao), 5)
         student_sym_res = round(_sym_residual(s_s, X, sym_kind, ao), 5)
         direct_sym_res = round(_sym_residual(s_direct, X, sym_kind, ao), 5)
         distill_sym_gain = round(100 * (1 - student_sym_res / (direct_sym_res + 1e-12)), 1)
@@ -138,8 +236,8 @@ def run_case(case_fn, seed=0, verbose=True):
     # ---- Evaluation ----
     res = dict(
         case=meta["case"], seed=seed, structure=structure,
-        teacher_mse=round(C.mse(teacher, Xt, Yt), 8),
-        train_mse=round(C.mse(teacher, X, Y), 8),
+        teacher_mse=round(float(np.mean((np.asarray(t_pred(Xt)).reshape(-1) - np.asarray(Yt).ravel()) ** 2)), 8),
+        train_mse=round(float(np.mean((np.asarray(t_pred(X)).reshape(-1) - np.asarray(Y).ravel()) ** 2)), 8),
         sparsity_ratio=round(C.energy_sparsity(meta["energy"]), 2),
         node_count=int(meta["node_count"]),
         support_ari=round(float(support_ari), 4) if np.isfinite(support_ari) else None,

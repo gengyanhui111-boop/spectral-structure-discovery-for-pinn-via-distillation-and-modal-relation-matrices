@@ -18,7 +18,7 @@ Representation, not clustering, governs automatic structure discovery\\ in neura
 \begin{document}
 \maketitle
 
-\noindent This file contains \textbf{Supplementary Figures~1--2}, \textbf{Supplementary Tables~1--5} and \textbf{Supplementary Notes~1--3}. It is referenced from the main text as ``Supplementary Fig.~$n$'', ``Supplementary Table~$n$'' and ``Supplementary Note~$n$''. No results in this file are used to support the central claims without an accompanying statement in the main text; they document protocols, per-run values and numerical-integrity checks.
+\noindent This file contains \textbf{Supplementary Figures~1--3}, \textbf{Supplementary Tables~1--5} and \textbf{Supplementary Notes~1--3}. It is referenced from the main text as ``Supplementary Fig.~$n$'', ``Supplementary Table~$n$'' and ``Supplementary Note~$n$''. No results in this file are used to support the central claims without an accompanying statement in the main text; they document protocols, per-run values and numerical-integrity checks.
 
 % ============================================================
 \section*{Supplementary Figures}
@@ -28,7 +28,7 @@ Representation, not clustering, governs automatic structure discovery\\ in neura
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{figures/fig2.png}
-\caption*{\textbf{Supplementary Figure 1. Fair distillation ablation.} The control student has the same width (32) and the same training budget (250 epochs) as the distilled student but is supervised directly on the true labels; both use the same teacher-derived distillation schedule where applicable. (A) Functional symmetry residual of the direct and distilled students (logarithmic vertical axis). (B) Paired distillation gain, $100(1-r_{\mathrm{distilled}}/r_{\mathrm{direct}})$; the zero line marks no gain and positive values favor distillation. Small points are individual seeds ($n=5$); the short horizontal mark is the seed mean. Open grey circles denote direct supervision; filled blue squares denote distillation. The sign of the gain is case-dependent: modest positive gains occur in C1--C3, whereas C4 shows a negative mean with large seed variance. Numerical values are listed in Supplementary Table~2.}
+\caption*{\textbf{Supplementary Figure 1. Fair distillation ablation.} The control student has the same width (32) and the same training budget (250 epochs) as the distilled student but is supervised directly on the true labels; both use the same teacher-derived distillation schedule where applicable. (A) Functional symmetry residual of the direct and distilled students (logarithmic vertical axis). (B) Paired distillation gain, $100(1-r_{\mathrm{distilled}}/r_{\mathrm{direct}})$; the zero line marks no gain and positive values favor distillation. Small points are individual seeds ($n=5$); the short horizontal mark is the seed mean. Open grey circles denote direct supervision; filled blue squares denote distillation. The gain is strongly negative in C1 and C4 with large seed variance, and only marginally positive in C2 and C3; soft labels from the physics-informed teacher transmit its residual symmetry error. Numerical values are listed in Supplementary Table~2.}
 \label{fig:distill}
 \end{figure}
 
@@ -39,6 +39,14 @@ Representation, not clustering, governs automatic structure discovery\\ in neura
 \includegraphics[width=0.95\textwidth]{figures/fig3.png}
 \caption*{\textbf{Supplementary Figure 2. SEM resolution study for the Darcy case.} (A) Pressure and velocity $L_2$ errors of the discrete spectral-element solution at $t=0.4$ versus polynomial degree $N$ (one spectral element on $[0,1]^2$, implicit Euler with $\Delta t=0.1$); the error axis is logarithmic. The velocity error plateaus at the time-discretization level for $N\ge7$; pressure is the only regression target. (B) Rotational residual of the plain and structure-constrained students versus $N$ (linear vertical axis; zero residuals are plotted at zero). (C) Held-out mean-squared error versus $N$ (logarithmic vertical axis). Small points are individual seeds ($n=3$ per resolution); lines connect the seed means. Open grey circles denote the plain student; filled blue squares denote the structure-constrained student. The constrained student keeps zero rotational residual and lower held-out error at every resolution. Numerical values are listed in Supplementary Tables~3 and~4.}
 \label{fig:sem}
+\end{figure}
+
+\subsection*{Supplementary Figure 3}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1.png}
+\caption*{\textbf{Supplementary Figure 3. Effect of the discovered structural constraint under matched budgets.} (A) Per-seed reduction in the functional symmetry residual, $100(1-r_{\mathrm{struct}}/r_{\mathrm{plain}})$, for each PDE case. (B) Held-out mean-squared error of the plain and structure-constrained students on the same held-out nodes (logarithmic axis). Small points are individual seeds ($n=5$), the short horizontal mark is the seed mean, and thin grey lines connect paired seeds in (B). Open grey circles denote the plain student; filled blue squares denote the structure-constrained student. The constraint lowers the symmetry residual in all four cases; held-out accuracy improves in C2--C4, while C1 shows no consistent direction (4/5 seeds slightly worse). The fifth (non-manufactured) case is reported in Table~3 of the main text. Numerical values are given in the tables and the accompanying data file.}
 \end{figure}
 
 % ============================================================
@@ -65,16 +73,16 @@ C4 SEM Darcy ($t=0.4\to0.8$) & 0.0292 $\to$ 0.0280 & $+4.0\%$ \\
 
 \begin{table}[H]
 \centering
-\caption*{\textbf{Supplementary Table 2.} Fair distillation ablation. Direct supervision and distillation at equal width (32) and budget (250 epochs).}
+\caption*{\textbf{Supplementary Table 2.} Fair distillation ablation. Direct supervision and distillation at equal width (32) and budget (250 epochs). Mean over five seeds; the paired gain is $100(1-r_{\mathrm{distilled}}/r_{\mathrm{direct}})$ averaged per seed.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
 Case & support ARI (direct $\to$ distilled) & sym residual (direct $\to$ distilled) & distill gain \\
 \midrule
-C1 Burgers & 0.829 $\to$ 0.829 & 0.0602 $\to$ 0.0545 & $+10.1\%$ \\
-C2 Poisson & n/a & 0.7197 $\to$ 0.6513 & $+9.0\%$ \\
-C3 wave & 1.000 $\to$ 1.000 & 0.1485 $\to$ 0.1464 & $+0.4\%$ \\
-C4 SEM Darcy & n/a & 0.0721 $\to$ 0.1107 & \textbf{$-113.2\%$} \\
+C1 Burgers & 0.897 $\to$ 1.000 & 0.0630 $\to$ 0.1318 & \textbf{$-104.4\%$} \\
+C2 Poisson & n/a & 0.5419 $\to$ 0.5400 & $+0.8\%$ \\
+C3 wave & 1.000 $\to$ 1.000 & 0.1497 $\to$ 0.1474 & $-0.1\%$ \\
+C4 SEM Darcy & n/a & 0.0733 $\to$ 0.1900 & \textbf{$-170.5\%$} \\
 \bottomrule
 \end{tabular}%
 }
@@ -107,10 +115,10 @@ $N$ & pressure DOF & $p$-L2 & $u$-L2 & discrete rot2 residual \\
 \toprule
 $N$ & training nodes & sym-res plain & sym-res struct. & MSE plain & MSE struct. & distill gain \\
 \midrule
-5 & 15 & $0.2131\pm0.1234$ & \textbf{$0.0000\pm0.0000$} & $0.0088\pm0.0029$ & \textbf{$0.0021\pm0.0026$} & $-62.6\pm59.5\%$ \\
-7 & 29 & $0.1037\pm0.0262$ & \textbf{$0.0000\pm0.0000$} & $0.0013\pm0.0003$ & \textbf{$0.0002\pm0.0001$} & $-113.2\pm127.8\%$ \\
-9 & 48 & $0.0878\pm0.0144$ & \textbf{$0.0000\pm0.0000$} & $0.0010\pm0.0005$ & \textbf{$0.0001\pm0.0000$} & $-23.4\pm42.0\%$ \\
-11 & 72 & $0.0824\pm0.0283$ & \textbf{$0.0000\pm0.0000$} & $0.0009\pm0.0004$ & \textbf{$0.0002\pm0.0000$} & $-28.5\pm28.5\%$ \\
+5 & 15 & $0.2131\pm0.1234$ & \textbf{$0.0000\pm0.0000$} & $0.0088\pm0.0029$ & \textbf{$0.0021\pm0.0026$} & $-211.3\pm60.8\%$ \\
+7 & 29 & $0.1037\pm0.0262$ & \textbf{$0.0000\pm0.0000$} & $0.0013\pm0.0003$ & \textbf{$0.0002\pm0.0001$} & $-146.7\pm114.0\%$ \\
+9 & 48 & $0.0878\pm0.0144$ & \textbf{$0.0000\pm0.0000$} & $0.0010\pm0.0005$ & \textbf{$0.0001\pm0.0000$} & $-72.8\pm24.5\%$ \\
+11 & 72 & $0.0824\pm0.0283$ & \textbf{$0.0000\pm0.0000$} & $0.0009\pm0.0004$ & \textbf{$0.0002\pm0.0000$} & $-107.6\pm74.2\%$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -192,14 +200,14 @@ The weight-space baseline (W-RM) is our own implementation of the weight-tying i
 % ============================================================
 \section*{Supplementary Note 3: Reproduction}
 
-\noindent\textbf{Environment.} Python 3.11.9, NumPy 1.26.4, SciPy 1.17.1, PyTorch 2.2.2, Matplotlib 3.10.8; CPU only. Randomness is controlled per run by an explicit seed; every reported seed appears in the archived per-run records.
+\noindent\textbf{Environment.} Python 3.11.9, NumPy 1.26.4, SciPy 1.17.1, PyTorch 2.2.2, Matplotlib 3.8.4; CPU only. Randomness is controlled per run by an explicit seed; every reported seed appears in the archived per-run records.
 
 \noindent\textbf{Entry points.}
 \begin{itemize}
-\item \texttt{scripts/run\_all.py} --- the full four-case $\times$ five-seed matrix (teacher, distillation, extraction, reconstruction, finetuning, evaluation); writes \texttt{results/\allowbreak raw/\allowbreak full\_results.json}.
+\item \texttt{experiment/\allowbreak EXP-0009\_pinn\_teacher/\allowbreak run\_all\_pinn.py} --- the main five-case $\times$ five-seed matrix with the physics-informed teacher (extraction, reconstruction, finetuning, evaluation); writes \texttt{full\_results\_pinn.json}. Run with \texttt{TEACHER\_MODE=pinn}, \texttt{PINN\_EPOCHS=3000} and \texttt{PINN\_W\_OBS=3.0}.
 \item \texttt{experiment/\allowbreak EXP-0006\_numerical\_verification/\allowbreak verify.py} --- the fifteen numerical-integrity checks of Supplementary Note 1.
-\item \texttt{experiment/\allowbreak EXP-0007\_real\_source\_darcy/\allowbreak run.py} --- the non-manufactured Darcy case (C5), five seeds.
-\item \texttt{experiment/\allowbreak EXP-0008\_representation\_mechanism/\allowbreak run.py} --- the spectral-purity and weight-antipodal measurements of main-text Table~4.
+\item \texttt{experiment/\allowbreak EXP-0009\_pinn\_teacher/\allowbreak run\_downstream.sh} --- one-command reproduction of all downstream experiments (W-RM baseline, representation mechanism, label noise and resolution study) under the same physics-informed teacher; writes \texttt{wrm\_results\_pinn.json}, \texttt{results\_pinn.json}, \texttt{noise\_results\_pinn.json} and \texttt{mesh\_convergence\_pinn.json}.
+\item \texttt{experiment/\allowbreak EXP-0009\_pinn\_teacher/\allowbreak summarize\_pinn.py} --- recomputes every table in the main text and in this file from the archived per-run records; writes \texttt{summary\_pinn.md}.
 \item \texttt{Figure/\allowbreak Data/\allowbreak FIG-0005\_field\_maps/\allowbreak code/\allowbreak export\_fields.py} and \texttt{plot.py} --- re-materializes the seed-0 models and regenerates the field maps of main-text Figs.~2--5, with a single-case mode for each panel.
 \end{itemize}
 

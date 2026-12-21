@@ -1,0 +1,127 @@
+{
+  "experiment": "EXP-0009",
+  "teacher_mode": "pinn",
+  "source_hashes": {
+    "method/cases.py": "360309634fe6d16384a1b224feec154f54c5216b2c65754d744ace2a96ebf44d",
+    "method/common.py": "dd5cd2230ab09ca6f3d9eb21b491b92d33d48ca619a6ff72ce11a89db511ff30",
+    "method/pipeline.py": "fc9288a10c56b760bf90242c8e0eba2f144e241faacf82fe648fd06f95fdaa3b",
+    "method/pinn_teacher.py": "06592c68971c458bb3a705072582ce10f88ea7f6952ab9b0242b5553237af43e"
+  },
+  "records": [
+    {
+      "case": "C1_burgers",
+      "seed": 0,
+      "symmetry": "parity",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": 1.0,
+      "spectral_purity_student": 0.9942,
+      "weight_antipodal_density": 0.3856
+    },
+    {
+      "case": "C2_poisson_disk",
+      "seed": 0,
+      "symmetry": "rotation",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": null,
+      "spectral_purity_student": 0.4944,
+      "angular_order": 3,
+      "weight_antipodal_density": 0.4054
+    },
+    {
+      "case": "C3_wave",
+      "seed": 0,
+      "symmetry": "parity",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": 1.0,
+      "spectral_purity_student": 0.9958,
+      "weight_antipodal_density": 0.403
+    },
+    {
+      "case": "C5_darcy_source",
+      "seed": 0,
+      "symmetry": "rotation",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": null,
+      "spectral_purity_student": 0.6309,
+      "angular_order": 2,
+      "weight_antipodal_density": 0.397
+    },
+    {
+      "case": "C1_burgers",
+      "seed": 1,
+      "symmetry": "parity",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": 1.0,
+      "spectral_purity_student": 0.9951,
+      "weight_antipodal_density": 0.3719
+    },
+    {
+      "case": "C2_poisson_disk",
+      "seed": 1,
+      "symmetry": "rotation",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": null,
+      "spectral_purity_student": 0.5223,
+      "angular_order": 3,
+      "weight_antipodal_density": 0.4179
+    },
+    {
+      "case": "C3_wave",
+      "seed": 1,
+      "symmetry": "parity",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": 1.0,
+      "spectral_purity_student": 0.9988,
+      "weight_antipodal_density": 0.4411
+    },
+    {
+      "case": "C5_darcy_source",
+      "seed": 1,
+      "symmetry": "rotation",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": null,
+      "spectral_purity_student": 0.9284,
+      "angular_order": 2,
+      "weight_antipodal_density": 0.3652
+    },
+    {
+      "case": "C1_burgers",
+      "seed": 2,
+      "symmetry": "parity",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": 1.0,
+      "spectral_purity_student": 0.9944,
+      "weight_antipodal_density": 0.3898
+    },
+    {
+      "case": "C2_poisson_disk",
+      "seed": 2,
+      "symmetry": "rotation",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": null,
+      "spectral_purity_student": 0.7059,
+      "angular_order": 3,
+      "weight_antipodal_density": 0.3697
+    },
+    {
+      "case": "C3_wave",
+      "seed": 2,
+      "symmetry": "parity",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": 1.0,
+      "spectral_purity_student": 0.9981,
+      "weight_antipodal_density": 0.4363
+    },
+    {
+      "case": "C5_darcy_source",
+      "seed": 2,
+      "symmetry": "rotation",
+      "teacher_mode": "pinn",
+      "spectral_purity_reference": null,
+      "spectral_purity_student": 0.9137,
+      "angular_order": 2,
+      "weight_antipodal_density": 0.3608
+    }
+  ],
+  "note": "Route B: genuine PINN teacher. M3 causal head-to-head is in EXP-0009 wrm_results_pinn.json (W-RM fail vs S-RM success)."
+}

@@ -1,0 +1,14 @@
+C1_burgers         seed=0 parity   spec_purity=0.9942 weight_antipodal=0.3856
+C2_poisson_disk    seed=0 rotation spec_purity=0.4944 weight_antipodal=0.4054
+C3_wave            seed=0 parity   spec_purity=0.9958 weight_antipodal=0.403
+C5_darcy_source    seed=0 rotation spec_purity=0.6309 weight_antipodal=0.397
+C1_burgers         seed=1 parity   spec_purity=0.9951 weight_antipodal=0.3719
+C2_poisson_disk    seed=1 rotation spec_purity=0.5223 weight_antipodal=0.4179
+C3_wave            seed=1 parity   spec_purity=0.9988 weight_antipodal=0.4411
+C5_darcy_source    seed=1 rotation spec_purity=0.9284 weight_antipodal=0.3652
+C1_burgers         seed=2 parity   spec_purity=0.9944 weight_antipodal=0.3898
+C2_poisson_disk    seed=2 rotation spec_purity=0.7059 weight_antipodal=0.3697
+C3_wave            seed=2 parity   spec_purity=0.9981 weight_antipodal=0.4363
+C5_darcy_source    seed=2 rotation spec_purity=0.9137 weight_antipodal=0.3608
+
+Wrote /Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/experiment/EXP-0009_pinn_teacher/results_pinn.json

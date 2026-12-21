@@ -1,0 +1,7 @@
+OK noise=0.01 seed=0 117.2s sym p=0.12094 s=0.0 mse p=0.0016051 s=0.00030628
+OK noise=0.01 seed=1 108.0s sym p=0.06523 s=0.0 mse p=0.00085513 s=0.00015598
+OK noise=0.01 seed=2 107.5s sym p=0.11423 s=0.0 mse p=0.00138568 s=0.00015386
+OK noise=0.05 seed=0 111.3s sym p=0.11614 s=0.0 mse p=0.00167966 s=0.00037067
+OK noise=0.05 seed=1 109.4s sym p=0.06386 s=0.0 mse p=0.00089941 s=0.00034843
+OK noise=0.05 seed=2 105.1s sym p=0.09065 s=0.0 mse p=0.0015974 s=0.00031244
+noise -> /Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/experiment/EXP-0009_pinn_teacher/noise_results_pinn.json

@@ -1,0 +1,14 @@
+N= 5 seed=0  sym 0.3385->0.0000  MSE 0.01297->0.00040  distill_gain -148.7%
+N= 5 seed=1  sym 0.0453->0.0000  MSE 0.00703->0.00022  distill_gain -293.7%
+N= 5 seed=2  sym 0.2555->0.0000  MSE 0.00644->0.00572  distill_gain -191.4%
+N= 7 seed=0  sym 0.1241->0.0000  MSE 0.00167->0.00038  distill_gain -295.4%
+N= 7 seed=1  sym 0.0667->0.0000  MSE 0.00089->0.00019  distill_gain -126.3%
+N= 7 seed=2  sym 0.1202->0.0000  MSE 0.00137->0.00018  distill_gain -18.3%
+N= 9 seed=0  sym 0.1028->0.0000  MSE 0.00082->0.00014  distill_gain -67.5%
+N= 9 seed=1  sym 0.0684->0.0000  MSE 0.00048->0.00014  distill_gain -45.7%
+N= 9 seed=2  sym 0.0922->0.0000  MSE 0.00156->0.00009  distill_gain -105.1%
+N=11 seed=0  sym 0.1220->0.0000  MSE 0.00150->0.00020  distill_gain -207.0%
+N=11 seed=1  sym 0.0685->0.0000  MSE 0.00079->0.00015  distill_gain -28.9%
+N=11 seed=2  sym 0.0569->0.0000  MSE 0.00048->0.00011  distill_gain -86.8%
+
+DONE -> /Users/gyh/WorkBuddy/2026-12-04-18-33-11/psi-nn-project/experiment/EXP-0009_pinn_teacher/mesh_convergence_pinn.json
