@@ -71,11 +71,10 @@ Figure/Data/
   data/                  exact numbers behind every drawn element
   exports/               PDF / PNG / SVG figures
 
-paper/
-  manuscript_v6_nc.tex / .pdf    main submission version
-  supplementary_nc.tex / .pdf    supplementary information
-  figures/                       figure files included by the .tex
 ```
+
+Manuscripts, supplementary information and submission materials are maintained
+locally and are not distributed through this code repository.
 
 ## Reproducing the main results
 
