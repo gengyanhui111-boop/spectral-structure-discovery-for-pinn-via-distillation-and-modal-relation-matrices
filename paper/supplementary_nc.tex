@@ -7,16 +7,20 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{caption}
 \usepackage{float}
+\usepackage{url}
 \captionsetup{font=small,labelfont=bf}
 \emergencystretch=3em
 
 \title{\textbf{Supplementary Information}\\[4pt]
 Representation, not clustering, governs automatic structure discovery\\ in neural PDE solvers}
-\author{Anonymous Author(s)}
+\author{Yanhui Geng$^{a,b}$}
 \date{}
 
 \begin{document}
 \maketitle
+
+\noindent{\small $^a$ Department of Civil Engineering, Hebei University of Water Resources and Electric Engineering, Cangzhou 061001, China}\\
+\noindent{\small $^b$ Hebei Technology Innovation Center of Phase Change Thermal Management of Data Center, Cangzhou 061001, China}
 
 \noindent This file contains \textbf{Supplementary Figures~1--3}, \textbf{Supplementary Tables~1--5} and \textbf{Supplementary Notes~1--3}. It is referenced from the main text as ``Supplementary Fig.~$n$'', ``Supplementary Table~$n$'' and ``Supplementary Note~$n$''. No results in this file are used to support the central claims without an accompanying statement in the main text; they document protocols, per-run values and numerical-integrity checks.
 
@@ -199,6 +203,8 @@ The weight-space baseline (W-RM) is our own implementation of the weight-tying i
 
 % ============================================================
 \section*{Supplementary Note 3: Reproduction}
+
+\noindent\textbf{Repository.} The complete archived reproduction package is available at \url{https://github.com/gengyanhui111-boop/spectral-structure-discovery-for-pinn-via-distillation-and-modal-relation-matrices} (commit \texttt{805aa3056247437ad41e0613bddbd2676e3041da}).
 
 \noindent\textbf{Environment.} Python 3.11.9, NumPy 1.26.4, SciPy 1.17.1, PyTorch 2.2.2, Matplotlib 3.8.4; CPU only. Randomness is controlled per run by an explicit seed; every reported seed appears in the archived per-run records.
 
