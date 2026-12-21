@@ -58,6 +58,11 @@ experiment/EXP-0009_pinn_teacher/
   full_results_pinn.json, wrm_results_pinn.json, results_pinn.json,
   noise_results_pinn.json, mesh_convergence_pinn.json, summary_pinn.md
 
+experiment/EXP-0010_controls_and_stats/
+  run_controls_and_seeds.py  C1/C4 ten-seed oracle and teacher-free controls
+  analyze_controls_stats.py  seed-0 QC and 10,000-resample bootstrap CIs
+  raw_controls_stats.json, summary_controls_stats.md, execution-report.md
+
 Figure/Data/
   FIG-0001_结构约束主结果, FIG-0002_蒸馏消融,
   FIG-0003_SEM分辨率收敛, FIG-0004_方法流程图,
@@ -85,6 +90,11 @@ export PINN_W_OBS=3.0
 python experiment/EXP-0009_pinn_teacher/run_all_pinn.py
 bash experiment/EXP-0009_pinn_teacher/run_downstream.sh
 python experiment/EXP-0009_pinn_teacher/summarize_pinn.py
+
+# C1/C4 ten-seed controls and bootstrap intervals
+SEEDS=0,1,2,3,4,5,6,7,8,9 ONLY_CASES=C1,C4 \
+python experiment/EXP-0010_controls_and_stats/run_controls_and_seeds.py
+python experiment/EXP-0010_controls_and_stats/analyze_controls_stats.py
 ```
 
 All runs are CPU-only. Determinism is controlled by explicit seeds (`seed ∈ {0,1,2,3,4}` for the main table; three seeds for the W-RM/representation analyses; `0–2` for the resolution study).
@@ -95,7 +105,7 @@ Each figure directory is self-contained: `data/` holds the exact numbers, and `c
 
 ## Environment
 
-Python 3.11.9 · PyTorch 2.2.2 · NumPy 1.26.4 · SciPy 1.17.1 · Matplotlib 3.8.4 · pandas 2.2.3
+Python 3.11.9 (EXP-0009) / 3.11.15 (EXP-0010 controls) · PyTorch 2.2.2 · NumPy 1.26.4 · SciPy 1.17.1 · Matplotlib 3.8.4 · pandas 2.2.3
 
 ## Scope and limitations
 

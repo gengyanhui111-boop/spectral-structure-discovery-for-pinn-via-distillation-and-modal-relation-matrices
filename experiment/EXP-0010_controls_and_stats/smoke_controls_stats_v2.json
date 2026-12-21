@@ -1,0 +1,122 @@
+[
+  {
+    "experiment": "EXP-0010",
+    "case": "C1",
+    "seed": 0,
+    "case_family": "C1_burgers",
+    "structure": "parity",
+    "teacher_mode": "pinn",
+    "teacher_epochs": 30,
+    "teacher_w_obs": 3.0,
+    "front_end_epochs": 250,
+    "deployed_epochs": 300,
+    "teacher_params": 4417,
+    "deployed_params": 481,
+    "teacher_mse": 0.24410934598706238,
+    "support_ari_distilled": 0.4858965640079027,
+    "support_ari_direct": 0.4858965640079027,
+    "front_sym_residual_distilled": 0.6895537537257692,
+    "front_sym_residual_direct": 0.05295451777073614,
+    "front_distill_gain_pct": 92.32046559320221,
+    "plain_sym_residual": 0.024713642311051675,
+    "distilled_spectral_sym_residual": 0.00633496651038049,
+    "direct_no_distill_sym_residual": 0.00631311949724178,
+    "oracle_hard_sym_residual": 0.006281605985032224,
+    "plain_mse": 0.0029285590830214776,
+    "distilled_spectral_mse": 0.0031447320006268466,
+    "direct_no_distill_mse": 0.003021912472887048,
+    "oracle_hard_mse": 0.002664545502950225,
+    "plain_transfer_mse": 0.013533901272490247,
+    "distilled_spectral_transfer_mse": 0.013850502223196986,
+    "wall_seconds": 6.3,
+    "recorded_at": "2026-12-21T21:01:43+08:00",
+    "environment": {
+      "python": "3.11.15",
+      "platform": "macOS-12.7.6-x86_64-i386-64bit",
+      "numpy": "1.26.4",
+      "torch": "2.2.2",
+      "pinn_epochs": 30,
+      "pinn_w_obs": 3.0,
+      "smoke": true,
+      "only_cases": [
+        "C1",
+        "C4"
+      ],
+      "seeds": [
+        0
+      ],
+      "git": {
+        "head": "d922606fc251f0d10dc822885b3c77f3a2787528",
+        "dirty": true,
+        "status_excerpt": "M paper/cover_letter_NC.md\n M paper/cover_letter_NC.pdf\n M paper/cover_letter_NC.tex\n M paper/manuscript_v5_nc.md\n M paper/manuscript_v5_nc.pdf\n M paper/manuscript_v5_nc.tex\n M paper/manuscript_v6_nc.tex\n?? experiment/EXP-0010_controls_and_stats/\n?? \"paper/manuscript_v5_nc_\\344\\270\\255\\346\\226\\207\\347\\211\\210.docx\"\n?? paper/manuscript_v6_nc.md"
+      },
+      "source_hashes": {
+        "method/common.py": "dd5cd2230ab09ca6f3d9eb21b491b92d33d48ca619a6ff72ce11a89db511ff30",
+        "method/cases.py": "360309634fe6d16384a1b224feec154f54c5216b2c65754d744ace2a96ebf44d",
+        "method/pipeline.py": "fc9288a10c56b760bf90242c8e0eba2f144e241faacf82fe648fd06f95fdaa3b",
+        "method/pinn_teacher.py": "06592c68971c458bb3a705072582ce10f88ea7f6952ab9b0242b5553237af43e",
+        "experiment/EXP-0010_controls_and_stats/run_controls_and_seeds.py": "079f18ca9970c2315463a9bd5ebede3b2752dcea76efad652395db4c3521a8c4"
+      }
+    }
+  },
+  {
+    "experiment": "EXP-0010",
+    "case": "C4",
+    "seed": 0,
+    "case_family": "C4_darcy_sem",
+    "structure": "rot2",
+    "teacher_mode": "pinn",
+    "teacher_epochs": 30,
+    "teacher_w_obs": 3.0,
+    "front_end_epochs": 250,
+    "deployed_epochs": 300,
+    "teacher_params": 4417,
+    "deployed_params": 501,
+    "teacher_mse": 0.1419015268395748,
+    "support_ari_distilled": null,
+    "support_ari_direct": null,
+    "front_sym_residual_distilled": 1.7879948951205846,
+    "front_sym_residual_direct": 0.023786787593038962,
+    "front_distill_gain_pct": 98.66963895378265,
+    "plain_sym_residual": 0.12412730757018946,
+    "distilled_spectral_sym_residual": 0.0,
+    "direct_no_distill_sym_residual": 0.0,
+    "oracle_hard_sym_residual": 0.0,
+    "plain_mse": 0.0016724659431286136,
+    "distilled_spectral_mse": 0.00037825181662769577,
+    "direct_no_distill_mse": 0.00020985213503539444,
+    "oracle_hard_mse": 0.00022213498005980132,
+    "plain_transfer_mse": 0.028995144276313008,
+    "distilled_spectral_transfer_mse": 0.029890006557546082,
+    "wall_seconds": 4.6,
+    "recorded_at": "2026-12-21T21:01:47+08:00",
+    "environment": {
+      "python": "3.11.15",
+      "platform": "macOS-12.7.6-x86_64-i386-64bit",
+      "numpy": "1.26.4",
+      "torch": "2.2.2",
+      "pinn_epochs": 30,
+      "pinn_w_obs": 3.0,
+      "smoke": true,
+      "only_cases": [
+        "C1",
+        "C4"
+      ],
+      "seeds": [
+        0
+      ],
+      "git": {
+        "head": "d922606fc251f0d10dc822885b3c77f3a2787528",
+        "dirty": true,
+        "status_excerpt": "M paper/cover_letter_NC.md\n M paper/cover_letter_NC.pdf\n M paper/cover_letter_NC.tex\n M paper/manuscript_v5_nc.md\n M paper/manuscript_v5_nc.pdf\n M paper/manuscript_v5_nc.tex\n M paper/manuscript_v6_nc.tex\n?? experiment/EXP-0010_controls_and_stats/\n?? \"paper/manuscript_v5_nc_\\344\\270\\255\\346\\226\\207\\347\\211\\210.docx\"\n?? paper/manuscript_v6_nc.md"
+      },
+      "source_hashes": {
+        "method/common.py": "dd5cd2230ab09ca6f3d9eb21b491b92d33d48ca619a6ff72ce11a89db511ff30",
+        "method/cases.py": "360309634fe6d16384a1b224feec154f54c5216b2c65754d744ace2a96ebf44d",
+        "method/pipeline.py": "fc9288a10c56b760bf90242c8e0eba2f144e241faacf82fe648fd06f95fdaa3b",
+        "method/pinn_teacher.py": "06592c68971c458bb3a705072582ce10f88ea7f6952ab9b0242b5553237af43e",
+        "experiment/EXP-0010_controls_and_stats/run_controls_and_seeds.py": "079f18ca9970c2315463a9bd5ebede3b2752dcea76efad652395db4c3521a8c4"
+      }
+    }
+  }
+]

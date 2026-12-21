@@ -1,32 +1,32 @@
-[Date]
+21 December 2026
 
-Editorial Office
+Editorial Office  
 Nature Communications
 
 Dear Editor,
 
-We submit our manuscript entitled "Representation, not clustering, governs automatic structure discovery in neural PDE solvers" for consideration in Nature Communications.
+We submit our manuscript entitled **“Representation, not clustering, governs automatic structure discovery in neural PDE solvers”** for consideration as an Article in *Nature Communications*.
 
-This work addresses a question of broad relevance to scientific machine learning: when physical structure is to be discovered automatically from a neural PDE solver, what actually determines success? Through a controlled, full-pipeline comparison we show that the answer is the representation in which structure is sought, not the clustering mechanism applied, and that the distillation step on which prior approaches depend is not essential.
+This manuscript is a controlled re-examination, and in our view a necessary correction, of a central premise of the *Nature Communications* $\Psi$-NN framework (Liu et al., *Nat. Commun.* 16:9558, 2025): that automatic structure discovery in neural PDE solvers is driven by weight-space relations extracted after knowledge distillation. Our results show that what determines success is the representation in which structure is sought, and that distillation is neither necessary nor generally beneficial.
 
 The central results are:
 
-1. **A causal head-to-head.** A spectral-relation method (S-RM) and a faithful weight-tying counterpart of $\Psi$-NN (W-RM) share the same teacher, distillation schedule and budgets, and differ only in representation. Weight tying fails to induce the target symmetry in every case, while spectral-space discovery drives the rotational residual to machine precision and reduces parity residuals by 86--89%, at 9--20$\times$ parameter compression.
+1. **A causal head-to-head.** A spectral-relation method (S-RM) and a faithful weight-tying counterpart of $\Psi$-NN share the same physics-informed teacher, distillation schedule and budgets, and differ only in representation. Weight tying fails to induce the target symmetry in all four head-to-head cases, while spectral-space discovery drives rotational residuals to machine precision and reduces parity residuals by 86–89% at 9–20× parameter compression.
 
-2. **A mechanism.** For parity, the distilled student's response is almost a pure sine sector (spectral purity 0.994--0.999), a sparse selection rule, whereas the same symmetry has no clean antipodal encoding in weight space (density $\approx0.4$). This explains why structure is recoverable in one representation and not the other.
+2. **A mechanism and positive controls.** For parity, the student response is almost a pure sine sector (spectral purity $\approx0.99$), a sparse selection rule, whereas the same symmetry has no clean antipodal encoding in weight space ($\approx0.4$). New oracle and teacher-free controls show that the S-RM student reaches the hard-constraint upper bound and that direct spectral extraction without a teacher performs comparably. The advantage therefore comes from representation and the architectural constraint, not from distillation.
 
-3. **A non-manufactured PDE test.** Beyond four benchmark cases, we solve a two-dimensional Darcy problem driven by an independent physical source whose pressure has no closed-form solution. The structural constraint removes the rotational residual in 5/5 seeds, with numerical-integrity checks confirming machine-precision divergence constraints, pressure gauge and symmetry; this rules out manufactured-field and single-mesh explanations.
+3. **Statistics and non-manufactured PDE evidence.** The two cases with unstable seed direction (Burgers and the real spectral-element Darcy solve) are extended to ten seeds with percentile bootstrap intervals: C1 symmetry reduction is +87.0% [83.6, 89.7] but held-out MSE is +2.6% [−2.8, 8.6] with only 4/10 seeds positive; C4 gains are +100% [100, 100] in symmetry and +70.0% [54.8, 82.2] in held-out MSE with 10/10 seeds positive. A separate Darcy case driven by an independent physical source, with no closed-form pressure, confirms that the result is not an artifact of manufactured fields or a single mesh.
 
-4. **Honest boundaries.** The discovered constraint behaves as a within-regime prior: it does not improve cross-parameter transfer, and equal-budget distillation is harmful in most cases, especially on sparse data. We frame these not as failures but as the conditions under which automatic structure discovery succeeds.
+4. **Honest boundaries.** The discovered constraint behaves as a within-regime prior: it does not improve cross-parameter transfer, and equal-budget distillation under a physics-informed teacher is mostly harmful. These boundaries are part of the contribution, not omitted caveats.
 
-We believe the finding -- that representation, rather than algorithmic sophistication, governs whether a neural solver can discover and hard-wire physical structure -- will interest readers working on physics-informed learning, model reduction, and scientific machine learning more broadly. All numerical data, per-seed results, analysis scripts and figure sources are archived in a code repository; figures meet the journal's display-item policy, and the manuscript is structured with Methods following Discussion.
+We believe this correction is particularly appropriate for *Nature Communications*: it revisits a premise introduced in a paper published by the journal, supplies a general design principle for scientific machine learning, and specifies when representation-guided structure discovery succeeds. The manuscript is structured with Methods following the Discussion and contains ten display items. All data, code, analysis scripts and figure sources are publicly archived at https://github.com/gengyanhui111-boop/spectral-structure-discovery-for-pinn-via-distillation-and-modal-relation-matrices.
 
-The manuscript is original, has not been published previously and is not under consideration elsewhere. All authors have read and approved the final version and declare no competing interests. The manuscript contains no author-identifying information for double-blind review; author names, affiliations and contact details are provided separately in the submission system.
+The manuscript is original, has not been published previously and is not under consideration elsewhere. The author has read and approved the final version and declares no competing interests. Submission is single-blind; author name and affiliations are included in the manuscript.
 
 Thank you for considering our submission.
 
 Sincerely,
 
-[Corresponding Author — to be entered in the submission system]
-[Affiliation]
-[Email]
+Yanhui Geng  
+Department of Civil Engineering, Hebei University of Water Resources and Electric Engineering, Cangzhou 061001, China  
+Hebei Technology Innovation Center of Phase Change Thermal Management of Data Center, Cangzhou 061001, China

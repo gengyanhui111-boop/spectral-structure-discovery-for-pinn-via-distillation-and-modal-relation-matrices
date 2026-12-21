@@ -22,7 +22,7 @@ Representation, not clustering, governs automatic structure discovery\\ in neura
 \noindent{\small $^a$ Department of Civil Engineering, Hebei University of Water Resources and Electric Engineering, Cangzhou 061001, China}\\
 \noindent{\small $^b$ Hebei Technology Innovation Center of Phase Change Thermal Management of Data Center, Cangzhou 061001, China}
 
-\noindent This file contains \textbf{Supplementary Figures~1--3}, \textbf{Supplementary Tables~1--5} and \textbf{Supplementary Notes~1--3}. It is referenced from the main text as ``Supplementary Fig.~$n$'', ``Supplementary Table~$n$'' and ``Supplementary Note~$n$''. No results in this file are used to support the central claims without an accompanying statement in the main text; they document protocols, per-run values and numerical-integrity checks.
+\noindent This file contains \textbf{Supplementary Figures~1--3}, \textbf{Supplementary Tables~1--7} and \textbf{Supplementary Notes~1--3}. It is referenced from the main text as ``Supplementary Fig.~$n$'', ``Supplementary Table~$n$'' and ``Supplementary Note~$n$''. No results in this file are used to support the central claims without an accompanying statement in the main text; they document protocols, per-run values and numerical-integrity checks.
 
 % ============================================================
 \section*{Supplementary Figures}
@@ -146,6 +146,46 @@ noise & sym-res plain $\to$ structured & MSE plain $\to$ structured & sym gain &
 }
 \end{table}
 
+\subsection*{Supplementary Table 6}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Supplementary Table 6.} Positive controls for C1 and C4. Means over ten seeds under the frozen PINN-teacher protocol; all deployed branches use width-20 students and the same 300-epoch fine-tuning budget.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Case & plain sym-res & distilled sym-res & direct sym-res & oracle sym-res & distilled MSE & direct MSE & oracle MSE & support ARI dist/direct \\
+\midrule
+C1 Burgers & 0.0557 & 0.0063 & 0.0063 & 0.0063 & 0.00302 & 0.00316 & 0.00314 & 1.000 / 0.949 \\
+C4 SEM Darcy & 0.1193 & 0.0000 & 0.0000 & 0.0000 & 0.00029 & 0.00021 & 0.00025 & n/a \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection*{Supplementary Table 7}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Supplementary Table 7.} Ten-seed percentile bootstrap intervals (10,000 resamples, fixed RNG 20261221). Gains are $100(1-x_{\mathrm{structured}}/x_{\mathrm{baseline}})$; positive values favour the structured or distilled side as named in the metric.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Case & Metric & Ratio of means & Mean per-seed gain & 95\% CI & Direction (+ / $-$ / 0) \\
+\midrule
+C1 Burgers & Symmetry-residual reduction & $+88.6\%$ & $+87.0\%$ & $[+83.6\%, +89.7\%]$ & 10 / 0 / 0 \\
+C1 Burgers & Held-out MSE improvement & $+3.8\%$ & $+2.6\%$ & $[-2.8\%, +8.6\%]$ & 4 / 6 / 0 \\
+C1 Burgers & Front-end distill gain & $-52.1\%$ & $-46.2\%$ & $[-77.0\%, -17.9\%]$ & 2 / 8 / 0 \\
+C1 Burgers & Direct minus distilled deployed sym & $-0.1\%$ & $-0.1\%$ & $[-0.6\%, +0.5\%]$ & 5 / 5 / 0 \\
+C4 SEM Darcy & Symmetry-residual reduction & $+100.0\%$ & $+100.0\%$ & $[+100.0\%, +100.0\%]$ & 10 / 0 / 0 \\
+C4 SEM Darcy & Held-out MSE improvement & $+77.3\%$ & $+70.0\%$ & $[+54.8\%, +82.2\%]$ & 10 / 0 / 0 \\
+C4 SEM Darcy & Front-end distill gain & $-109.6\%$ & $-161.8\%$ & $[-247.6\%, -75.7\%]$ & 1 / 9 / 0 \\
+C4 SEM Darcy & Direct minus distilled deployed sym & $+0.0\%$ & $+0.0\%$ & $[+0.0\%, +0.0\%]$ & 0 / 0 / 10 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 % ============================================================
 \section*{Supplementary Note 1: Numerical integrity of the reference solutions}
 
@@ -206,7 +246,7 @@ The weight-space baseline (W-RM) is our own implementation of the weight-tying i
 
 \noindent\textbf{Repository.} The complete archived reproduction package is available at \url{https://github.com/gengyanhui111-boop/spectral-structure-discovery-for-pinn-via-distillation-and-modal-relation-matrices} (commit \texttt{805aa3056247437ad41e0613bddbd2676e3041da}).
 
-\noindent\textbf{Environment.} Python 3.11.9, NumPy 1.26.4, SciPy 1.17.1, PyTorch 2.2.2, Matplotlib 3.8.4; CPU only. Randomness is controlled per run by an explicit seed; every reported seed appears in the archived per-run records.
+\noindent\textbf{Environment.} Python 3.11.9 for EXP-0009 and Python 3.11.15 for EXP-0010 controls; NumPy 1.26.4, SciPy 1.17.1, PyTorch 2.2.2, Matplotlib 3.8.4; CPU only. Randomness is controlled per run by an explicit seed; every reported seed appears in the archived per-run records.
 
 \noindent\textbf{Entry points.}
 \begin{itemize}
@@ -214,6 +254,8 @@ The weight-space baseline (W-RM) is our own implementation of the weight-tying i
 \item \texttt{experiment/\allowbreak EXP-0006\_numerical\_verification/\allowbreak verify.py} --- the fifteen numerical-integrity checks of Supplementary Note 1.
 \item \texttt{experiment/\allowbreak EXP-0009\_pinn\_teacher/\allowbreak run\_downstream.sh} --- one-command reproduction of all downstream experiments (W-RM baseline, representation mechanism, label noise and resolution study) under the same physics-informed teacher; writes \texttt{wrm\_results\_pinn.json}, \texttt{results\_pinn.json}, \texttt{noise\_results\_pinn.json} and \texttt{mesh\_convergence\_pinn.json}.
 \item \texttt{experiment/\allowbreak EXP-0009\_pinn\_teacher/\allowbreak summarize\_pinn.py} --- recomputes every table in the main text and in this file from the archived per-run records; writes \texttt{summary\_pinn.md}.
+\item \texttt{experiment/\allowbreak EXP-0010\_controls\_and\_stats/\allowbreak run\_controls\_and\_seeds.py} --- the C1/C4 ten-seed oracle, teacher-free and primary-branch controls; writes \texttt{raw\_controls\_stats.json}. The archived first attempt failed seed-0 QC and is retained as \texttt{raw\_controls\_stats\_attempt1.json} for provenance.
+\item \texttt{experiment/\allowbreak EXP-0010\_controls\_and\_stats/\allowbreak analyze\_controls\_stats.py} --- derives Supplementary Tables~6--7, including seed-0 QC and 10,000-resample percentile bootstrap intervals.
 \item \texttt{Figure/\allowbreak Data/\allowbreak FIG-0005\_field\_maps/\allowbreak code/\allowbreak export\_fields.py} and \texttt{plot.py} --- re-materializes the seed-0 models and regenerates the field maps of main-text Figs.~2--5, with a single-case mode for each panel.
 \end{itemize}
 
