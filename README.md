@@ -1,113 +1,126 @@
-# Spectral structure discovery for physics-informed neural networks via modal relation matrices
+# Representation-guided symmetry constraints for neural PDE solvers
 
-This repository contains the code, numerical records, figure sources and manuscript source for the Nature Communications submission **“Representation, not clustering, governs automatic structure discovery in neural PDE solvers”**.
+This repository is the code and numerical-data archive for the manuscript
+**“Representation, not clustering, governs symmetry-constrained surrogate
+construction in neural PDE solvers.”**
 
-> **Status.** Public repository for the submitted manuscript. All benchmark numbers in the manuscript come from the PINN-teacher pipeline in `experiment/EXP-0009_pinn_teacher/`.
+The submission's main protocol is **teacher-free**. All main numerical results
+come from `experiment/EXP-0011_teacher_free_main/`; the teacher and
+distillation pipeline preserved under EXP-0009/EXP-0010 is historical
+development material and is not used for any claim in the submitted version.
 
----
+## Main comparison
 
-## Research questions
+A single directly supervised width-20 front-end network supplies both
+representations:
 
-The study asks two questions left open by the Ψ-NN framework:
-
-1. Does the **representation** in which structure is sought matter more than the clustering mechanism?
-2. Is the **distillation step** itself essential?
-
-We implement a full `teacher → distill → extract → reconstruct → finetune` pipeline in two variants that share the teacher, the distillation schedule and every training budget:
-
-| Branch | Structure representation | Constraint imposed on the student |
-|---|---|---|
-| **W-RM** (Ψ-NN-style weight-tying baseline) | weight space — hierarchical clustering of weight magnitudes | same-cluster parameter tying, **no** hard symmetry |
-| **S-RM** (proposed) | spectral modal space — active modal support from Fourier coefficients | hard architectural symmetry (antisymmetrization / orbit averaging) |
-
-Five PDE cases span parity, rotational symmetry, parity-plus-conservation, a manufactured spectral-element Darcy solve and a non-manufactured Darcy problem solved from an independent physical source.
-
-## Headline results
-
-Symmetry residual (functional) and held-out MSE, mean over five seeds, at a matched width-20 budget:
-
-| Case | sym-res plain → structured | held-out MSE plain → structured | compression |
+| Branch | Representation | Constraint | Hard symmetry |
 |---|---|---|---|
-| C1 Burgers (odd parity) | 0.0455 → **0.0063** (−86.1%) | 0.0029 → 0.0029 (+1.5%)* | 9.18× |
-| C2 Poisson disk (rot. m=3) | 0.6646 → **0.0000** (−100%) | 0.0475 → **0.0034** (+92.9%) | 8.82× |
-| C3 standing wave (parity+cons.) | 0.1021 → **0.0113** (−88.9%) | 0.0082 → **0.0006** (+92.5%) | 20.16× |
-| C4 SEM Darcy (rot. m=2) | 0.1400 → **0.0000** (−100%) | 0.0013 → **0.0002** (+83.7%) | 8.82× |
+| S-RM | Fourier modal support | parity projection or m-fold orbit averaging | yes |
+| W-RM | last-hidden-layer weight rows | same-cluster parameter tying | no |
 
-\* The C1 mean is positive only because of one seed; 4/5 seeds are slightly worse, so the +1.5% should not be read as a reliable accuracy gain.
+Plain and constrained students use the same width-20 reconstruction and matched
+300-epoch fine-tuning budget. The formal experiment covers five PDE cases and
+seeds 0--4. No PINN teacher or distillation stage is instantiated.
 
-The repository also preserves results that do **not** favour the method: cross-parameter transfer is not systematically improved, the W-RM baseline fails to induce the target symmetry in 4/4 cases, and distillation under the physics-informed teacher is mostly harmful.
+## Main results
 
-## Repository layout
+Mean over five seeds:
+
+| Case | symmetry residual plain to S-RM | held-out MSE plain to S-RM | MSE gain |
+|---|---:|---:|---:|
+| C1 Burgers | 0.04772 to 8.63e-09 | 0.00293 to 0.00288 | +1.5% |
+| C2 Poisson disk | 0.66457 to 2.82e-07 | 0.04750 to 0.00336 | +92.9% |
+| C3 wave | 0.09864 to 1.30e-08 | 0.00825 to 0.00062 | +92.5% |
+| C4 manufactured SEM Darcy | 0.13999 to 0 | 0.00132 to 0.00022 | +83.7% |
+| C5 source-driven SEM Darcy | 0.45305 to 0 | 0.01205 to 0.00964 | +20.0% |
+
+C1 improves on 1/5 seeds and C5 on 4/5; both are reported as
+direction-inconsistent accuracy results. Cross-parameter transfer is not
+systematically improved.
+
+## Archive layout
 
 ```text
 method/
-  cases.py               C1–C5 reference solutions (pseudo-spectral, analytic, SEM)
-  common.py              distillation / student training utilities
-  pinn_teacher.py        physics-informed teacher with PDE/IC/BC/observation losses
-  pipeline.py            full per-case pipeline with TEACHER_MODE=pinn support
-  sem/                   spectral-element solver for the Darcy cases
+  cases.py                   C1–C5 reference solutions
+  common.py                  MLPs, training and metrics
+  sem/                       spectral-element Darcy solver
 
-experiment/EXP-0009_pinn_teacher/
-  run_all_pinn.py        main sweep: 5 cases × 5 seeds
-  run_downstream.sh     下游 W-RM / representation / noise / mesh runs
-  run_wrm_pinn.py        W-RM head-to-head baseline
-  run_representation_pinn.py
-  run_noise_pinn.py
-  run_mesh_pinn.py
-  summarize_pinn.py
-  full_results_pinn.json, wrm_results_pinn.json, results_pinn.json,
-  noise_results_pinn.json, mesh_convergence_pinn.json, summary_pinn.md
+experiment/EXP-0011_teacher_free_main/
+  run_teacher_free_main.py   formal teacher-free driver
+  analyze_teacher_free.py    aggregation and QC
+  teacher_free_main.json     raw 25-record formal result
+  summary_teacher_free.json  complete aggregate result
+  formal_run_report.md       protocol, results and QC
+  generate_v7_artifacts.py   source tables and main/SI plots
+  generate_v7_field_maps.py  seed-0 field materialization
 
-experiment/EXP-0010_controls_and_stats/
-  run_controls_and_seeds.py  C1/C4 ten-seed oracle and teacher-free controls
-  analyze_controls_stats.py  seed-0 QC and 10,000-resample bootstrap CIs
-  raw_controls_stats.json, summary_controls_stats.md, execution-report.md
+Source_Data/v7/
+  main_results_per_seed.csv
+  main_results_summary.csv
+  wrm_results_per_seed.csv
+  transfer_results.csv
+  representation_metrics.csv
+  parameter_counts.csv
+  solver_convergence.csv
+  fields_C1..C4.npz
 
-Figure/Data/
-  FIG-0001_结构约束主结果, FIG-0002_蒸馏消融,
-  FIG-0003_SEM分辨率收敛, FIG-0004_方法流程图,
-  FIG-0005_field_maps, FIG-0006_表示依赖性动机
-  code/plot.py           plotting script
-  data/                  exact numbers behind every drawn element
-  exports/               PDF / PNG / SVG figures
-
+Figure/Data/EXP-0011_v7/exports/
+  final v7 main and SI figures
 ```
 
-Manuscripts, supplementary information and submission materials are maintained
-locally and are not distributed through this code repository.
+The retained `teacher_free_main_invalid_c2_prior.json` and
+`smoke_teacher_free_metric_bug.json` are provenance diagnostics only. Neither is
+included in formal summary tables.
 
 ## Reproducing the main results
 
+Python 3.12.13; exact package versions:
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-
-export TEACHER_MODE=pinn
-export PINN_EPOCHS=3000
-export PINN_W_OBS=3.0
-
-python experiment/EXP-0009_pinn_teacher/run_all_pinn.py
-bash experiment/EXP-0009_pinn_teacher/run_downstream.sh
-python experiment/EXP-0009_pinn_teacher/summarize_pinn.py
-
-# C1/C4 ten-seed controls and bootstrap intervals
-SEEDS=0,1,2,3,4,5,6,7,8,9 ONLY_CASES=C1,C4 \
-python experiment/EXP-0010_controls_and_stats/run_controls_and_seeds.py
-python experiment/EXP-0010_controls_and_stats/analyze_controls_stats.py
 ```
 
-All runs are CPU-only. Determinism is controlled by explicit seeds (`seed ∈ {0,1,2,3,4}` for the main table; three seeds for the W-RM/representation analyses; `0–2` for the resolution study).
+Formal run:
 
-## Reproducing the figures
+```bash
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
+python experiment/EXP-0011_teacher_free_main/run_teacher_free_main.py
 
-Each figure directory is self-contained: `data/` holds the exact numbers, and `code/plot.py` regenerates the vector PDF. The field maps are re-materialized from seed-0 models under the frozen PINN-teacher protocol.
+python experiment/EXP-0011_teacher_free_main/analyze_teacher_free.py
+```
 
-## Environment
+The driver resumes completed case-seed pairs and refuses to mix incompatible
+configurations. Formal output records Python, NumPy, SciPy and PyTorch
+versions, source hashes and the exact teacher-free configuration.
 
-Python 3.11.9 (EXP-0009) / 3.11.15 (EXP-0010 controls) · PyTorch 2.2.2 · NumPy 1.26.4 · SciPy 1.17.1 · Matplotlib 3.8.4 · pandas 2.2.3
+Frozen environment:
 
-## Scope and limitations
+- Python 3.12.13
+- PyTorch 2.2.2+cpu
+- NumPy 1.26.4
+- SciPy 1.17.1
+- Matplotlib 3.8.4
+- pandas 2.2.3
+- CPU only
 
-- The W-RM baseline is a faithful weight-tying instantiation, not a bit-exact replica of the original Ψ-NN relation matrix with sign and permutation semantics.
-- Robustness to label noise is tested on C4 only; input-coordinate noise and distribution shift were not tested.
-- The symmetry family is fixed by the case. Automatic structure re-discovery under a regime change remains an open problem.
+## Symmetry-residual grid
+
+The 1D residual uses 513 points spanning [-1, 1], including both endpoints and
+zero, so the grid is exactly invariant under x -> -x. A half-open even-size grid
+produces a spurious floor even for an exact odd function and is not used in
+EXP-0011.
+
+## Scope
+
+- The symmetry family is fixed by each case; the method does not claim de novo
+  symmetry discovery.
+- The W-RM branch is a faithful weight-tying instantiation, not a bit-exact
+  reconstruction of the complete Ψ-NN relation-matrix semantics.
+- Support-ARI is defined for the 1D parity cases; a polar-basis ARI remains an
+  open extension for 2D symmetry.
+- The committed records are descriptive five-seed computational experiments,
+  not a significance-testing claim.

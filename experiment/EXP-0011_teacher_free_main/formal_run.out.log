@@ -1,0 +1,26 @@
+OK C1 seed 0: sym=0.0247885->5.68622e-09, support_ari=1.0, wrm=4 modes, 3.37s
+OK C1 seed 1: sym=0.0598073->1.54511e-08, support_ari=1.0, wrm=4 modes, 2.14s
+OK C1 seed 2: sym=0.0505048->7.26173e-09, support_ari=1.0, wrm=4 modes, 2.04s
+OK C1 seed 3: sym=0.0470565->5.86018e-09, support_ari=1.0, wrm=4 modes, 1.91s
+OK C1 seed 4: sym=0.0564366->8.90252e-09, support_ari=1.0, wrm=4 modes, 1.93s
+OK C2 seed 0: sym=1.50156->3.19401e-07, support_ari=None, wrm=4 modes, 2.03s
+OK C2 seed 1: sym=0.136571->2.29017e-07, support_ari=None, wrm=4 modes, 1.95s
+OK C2 seed 2: sym=0.30842->3.24151e-07, support_ari=None, wrm=4 modes, 2.18s
+OK C2 seed 3: sym=0.157998->2.9372e-07, support_ari=None, wrm=4 modes, 2.34s
+OK C2 seed 4: sym=1.21831->2.42468e-07, support_ari=None, wrm=4 modes, 2.38s
+OK C3 seed 0: sym=0.0508302->1.0384e-08, support_ari=1.0, wrm=4 modes, 2.05s
+OK C3 seed 1: sym=0.0619183->1.63116e-08, support_ari=1.0, wrm=4 modes, 1.92s
+OK C3 seed 2: sym=0.169509->1.84516e-08, support_ari=1.0, wrm=4 modes, 1.98s
+OK C3 seed 3: sym=0.15047->1.32635e-08, support_ari=1.0, wrm=4 modes, 1.97s
+OK C3 seed 4: sym=0.0604888->6.33562e-09, support_ari=1.0, wrm=4 modes, 2.95s
+OK C4 seed 0: sym=0.124127->0, support_ari=None, wrm=4 modes, 2.24s
+OK C4 seed 1: sym=0.0667364->0, support_ari=None, wrm=4 modes, 2.26s
+OK C4 seed 2: sym=0.12017->0, support_ari=None, wrm=4 modes, 2.05s
+OK C4 seed 3: sym=0.0839394->0, support_ari=None, wrm=4 modes, 2.36s
+OK C4 seed 4: sym=0.304984->0, support_ari=None, wrm=4 modes, 2.63s
+OK C5 seed 0: sym=0.588173->0, support_ari=None, wrm=4 modes, 3.04s
+OK C5 seed 1: sym=0.268075->0, support_ari=None, wrm=4 modes, 2.27s
+OK C5 seed 2: sym=0.614646->0, support_ari=None, wrm=4 modes, 2.38s
+OK C5 seed 3: sym=0.314062->0, support_ari=None, wrm=4 modes, 3.19s
+OK C5 seed 4: sym=0.48029->0, support_ari=None, wrm=4 modes, 2.19s
+DONE 25 total, 0 errors -> E:\WorkBuddy\MyProject\SCI_writing\¸øcodex½»½Ó\experiment\EXP-0011_teacher_free_main\teacher_free_main.json

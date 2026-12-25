@@ -1,0 +1,1463 @@
+{
+  "experiment": "EXP-0011",
+  "teacher_free_main": true,
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "1.26.4",
+    "torch": "2.2.2+cpu",
+    "cuda_available": false,
+    "workspace": "E:\\WorkBuddy\\MyProject\\SCI_writing\\给codex交接",
+    "config": {
+      "teacher_mode": null,
+      "distillation": false,
+      "front_epochs": 250,
+      "deployed_epochs": 300,
+      "front_width": 20,
+      "deployed_width": 20,
+      "learning_rate": 0.003,
+      "batch_size": 32,
+      "wrm_modes": [
+        "OFFICIAL",
+        "K2",
+        "K4",
+        "K8"
+      ],
+      "symmetry_residual_grid": "closed_513_points_including_endpoints"
+    },
+    "git": {
+      "head": null,
+      "dirty": false,
+      "status_excerpt": ""
+    },
+    "source_hashes": {
+      "method/common.py": "dd5cd2230ab09ca6f3d9eb21b491b92d33d48ca619a6ff72ce11a89db511ff30",
+      "method/cases.py": "360309634fe6d16384a1b224feec154f54c5216b2c65754d744ace2a96ebf44d",
+      "experiment\\EXP-0011_teacher_free_main\\run_teacher_free_main.py": "fd893ecaf46586b8e3a0f640d007faf72daa067c384041dddbb7e2b03916aef0"
+    }
+  },
+  "records": [
+    {
+      "experiment": "EXP-0011",
+      "case": "C1",
+      "case_family": "C1_burgers",
+      "seed": 0,
+      "structure": "parity",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.0028742329673895253,
+        "symmetry_residual": 0.046338055890155876,
+        "support_ari": 1.0,
+        "spectral_purity": 0.995016,
+        "weight_antipodal_density": 0.435406
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.024788534889648866,
+        "heldout_mse": 0.0029285601971677363,
+        "transfer_mse": 0.013533902567936776,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 5.6862205248552666e-09,
+        "heldout_mse": 0.0031447321900447156,
+        "transfer_mse": 0.013850505034807906,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.02750997833765463,
+          "heldout_mse": 0.0029215505450663494,
+          "transfer_mse": 0.013505404708625712,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.030383209249826952,
+          "heldout_mse": 0.0026497418111853864,
+          "transfer_mse": 0.011809755625896432,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.02993855156671908,
+          "heldout_mse": 0.003090871449291913,
+          "transfer_mse": 0.01368085534458539,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.02895118021744171,
+          "heldout_mse": 0.002887526565235525,
+          "transfer_mse": 0.01330283077735656,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 3.44,
+      "recorded_at": "2026-12-25T16:40:52+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C1",
+      "case_family": "C1_burgers",
+      "seed": 1,
+      "structure": "parity",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.0028632441730122673,
+        "symmetry_residual": 0.018581078995418988,
+        "support_ari": 1.0,
+        "spectral_purity": 0.994955,
+        "weight_antipodal_density": 0.519815
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.05980727799699443,
+        "heldout_mse": 0.003052706919088444,
+        "transfer_mse": 0.011178877765153125,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 1.5451067657993317e-08,
+        "heldout_mse": 0.0031755949729213545,
+        "transfer_mse": 0.011715222785240044,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.06168318153916837,
+          "heldout_mse": 0.0031126466166838613,
+          "transfer_mse": 0.01147875776425904,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.053419855208535046,
+          "heldout_mse": 0.0030204638332783406,
+          "transfer_mse": 0.01084414069196036,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.053570901878331016,
+          "heldout_mse": 0.0030993978965332077,
+          "transfer_mse": 0.010978741258203858,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.05877307378355926,
+          "heldout_mse": 0.0031040727605593566,
+          "transfer_mse": 0.011044874990283076,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 3.09,
+      "recorded_at": "2026-12-25T16:40:55+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C1",
+      "case_family": "C1_burgers",
+      "seed": 2,
+      "structure": "parity",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.002795770280274197,
+        "symmetry_residual": 0.04809048534544891,
+        "support_ari": 1.0,
+        "spectral_purity": 0.9948,
+        "weight_antipodal_density": 0.40813
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.05050478515456293,
+        "heldout_mse": 0.0026633333423091246,
+        "transfer_mse": 0.011425606060540508,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 7.261726641631259e-09,
+        "heldout_mse": 0.0027019965141796528,
+        "transfer_mse": 0.01146559209960665,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.05494914121594717,
+          "heldout_mse": 0.002701481751715221,
+          "transfer_mse": 0.011731610986074887,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.050593262178103525,
+          "heldout_mse": 0.0027907929427947393,
+          "transfer_mse": 0.01095212246711559,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.05378711940723974,
+          "heldout_mse": 0.002757944654243806,
+          "transfer_mse": 0.011079308651774662,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.056120273825761055,
+          "heldout_mse": 0.002703502198150697,
+          "transfer_mse": 0.011410497369427269,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 2.83,
+      "recorded_at": "2026-12-25T16:40:58+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C1",
+      "case_family": "C1_burgers",
+      "seed": 3,
+      "structure": "parity",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.0028497600914771264,
+        "symmetry_residual": 0.05992283918280017,
+        "support_ari": 1.0,
+        "spectral_purity": 0.994833,
+        "weight_antipodal_density": 0.483658
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.047056496859793226,
+        "heldout_mse": 0.002674356267202792,
+        "transfer_mse": 0.011963534895257415,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 5.8601789205048875e-09,
+        "heldout_mse": 0.0026907244818050896,
+        "transfer_mse": 0.011658143369834329,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.038976958050927525,
+          "heldout_mse": 0.002740743269935154,
+          "transfer_mse": 0.011705608251916261,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.03249752096546178,
+          "heldout_mse": 0.0027461778175385046,
+          "transfer_mse": 0.012088053815864235,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.03913013296797477,
+          "heldout_mse": 0.0027310793529637576,
+          "transfer_mse": 0.011563916808205954,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.03777996893812423,
+          "heldout_mse": 0.0027334188312055706,
+          "transfer_mse": 0.01162548253532916,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 2.34,
+      "recorded_at": "2026-12-25T16:41:00+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C1",
+      "case_family": "C1_burgers",
+      "seed": 4,
+      "structure": "parity",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.002654505709834796,
+        "symmetry_residual": 0.037222161943579656,
+        "support_ari": 1.0,
+        "spectral_purity": 0.995133,
+        "weight_antipodal_density": 0.401459
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.056436578110990725,
+        "heldout_mse": 0.003318686288061674,
+        "transfer_mse": 0.01109340124532029,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 8.902515315379201e-09,
+        "heldout_mse": 0.0027069945187784,
+        "transfer_mse": 0.011285724610304703,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.06159872816344404,
+          "heldout_mse": 0.0032698316179029146,
+          "transfer_mse": 0.01159692926698676,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.05536643229019949,
+          "heldout_mse": 0.002948100831630402,
+          "transfer_mse": 0.010608255825166023,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.05090421450104796,
+          "heldout_mse": 0.0031162794316944866,
+          "transfer_mse": 0.010361510340608624,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.05775508149864779,
+          "heldout_mse": 0.0031181897449485785,
+          "transfer_mse": 0.010798908174531252,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 2.77,
+      "recorded_at": "2026-12-25T16:41:03+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C2",
+      "case_family": "C2_poisson_disk",
+      "seed": 0,
+      "structure": "angular_order",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.0862198274838092,
+        "symmetry_residual": 0.9908035826179029,
+        "support_ari": null,
+        "spectral_purity": 0.815581,
+        "weight_antipodal_density": 0.391311
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 1.5015644335293903,
+        "heldout_mse": 0.07926918979058108,
+        "transfer_mse": 0.06717727157119885,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.5000971807845824,
+        "heldout_mse": 0.02191863852424311,
+        "transfer_mse": 0.10960202217802248,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 1.5038156265572342,
+          "heldout_mse": 0.07927516453193703,
+          "transfer_mse": 0.06802894080029406,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.15599279128780952,
+          "heldout_mse": 0.09072346882536997,
+          "transfer_mse": 0.06506455367392179,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 1.4541825935492638,
+          "heldout_mse": 0.06834621745715191,
+          "transfer_mse": 0.07214237129796636,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 1.43887456642786,
+          "heldout_mse": 0.08447939138398582,
+          "transfer_mse": 0.06685299442918534,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 3.23,
+      "recorded_at": "2026-12-25T16:41:06+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C2",
+      "case_family": "C2_poisson_disk",
+      "seed": 1,
+      "structure": "angular_order",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.08405396555278431,
+        "symmetry_residual": 1.2008246305268782,
+        "support_ari": null,
+        "spectral_purity": 0.561756,
+        "weight_antipodal_density": 0.442927
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.13657059010558198,
+        "heldout_mse": 0.007659928493777927,
+        "transfer_mse": 0.1337022792195683,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.12463891690383463,
+        "heldout_mse": 0.024580651772111436,
+        "transfer_mse": 0.08749328506649628,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.40939189674001997,
+          "heldout_mse": 0.04428317595513016,
+          "transfer_mse": 0.08210574415174,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.8894393691583572,
+          "heldout_mse": 0.02222684387082894,
+          "transfer_mse": 0.11764779370274886,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.9522788919586016,
+          "heldout_mse": 0.061402490054660634,
+          "transfer_mse": 0.06930620023205296,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 1.3242785662808272,
+          "heldout_mse": 0.06581175074796988,
+          "transfer_mse": 0.07247951201979962,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 2.46,
+      "recorded_at": "2026-12-25T16:41:09+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C2",
+      "case_family": "C2_poisson_disk",
+      "seed": 2,
+      "structure": "angular_order",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.029203384079409936,
+        "symmetry_residual": 0.5684106673031957,
+        "support_ari": null,
+        "spectral_purity": 0.515731,
+        "weight_antipodal_density": 0.427955
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.30842012029970967,
+        "heldout_mse": 0.05930101880816251,
+        "transfer_mse": 0.06899560644468945,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.3264394549437267,
+        "heldout_mse": 0.04203153938056134,
+        "transfer_mse": 0.07749781965066582,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 1.201574723319753,
+          "heldout_mse": 0.08273359257463256,
+          "transfer_mse": 0.06555326549048324,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.5907404577508466,
+          "heldout_mse": 0.09005298779201212,
+          "transfer_mse": 0.06515065033367581,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 1.13619420155838,
+          "heldout_mse": 0.08955457828901947,
+          "transfer_mse": 0.0651514752728321,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 1.249702655127644,
+          "heldout_mse": 0.0853502948887065,
+          "transfer_mse": 0.06526180491576528,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 1.96,
+      "recorded_at": "2026-12-25T16:41:11+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C2",
+      "case_family": "C2_poisson_disk",
+      "seed": 3,
+      "structure": "angular_order",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.0783460683955228,
+        "symmetry_residual": 1.2000845853292643,
+        "support_ari": null,
+        "spectral_purity": 0.530095,
+        "weight_antipodal_density": 0.421966
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.15799756649983465,
+        "heldout_mse": 0.0073528975506725516,
+        "transfer_mse": 0.13400936730228608,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.26657087738081814,
+        "heldout_mse": 0.08807208598690795,
+        "transfer_mse": 0.07484244891692779,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.6533362736411055,
+          "heldout_mse": 0.047028831089595116,
+          "transfer_mse": 0.07815935090127155,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.15320963438348129,
+          "heldout_mse": 0.0920460863835276,
+          "transfer_mse": 0.06754879824372183,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.3362608521994744,
+          "heldout_mse": 0.09203441471119904,
+          "transfer_mse": 0.0682123066452815,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.8882087054941827,
+          "heldout_mse": 0.0774369227858054,
+          "transfer_mse": 0.07541769385151868,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 2.19,
+      "recorded_at": "2026-12-25T16:41:13+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C2",
+      "case_family": "C2_poisson_disk",
+      "seed": 4,
+      "structure": "angular_order",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.025645270819669597,
+        "symmetry_residual": 0.5190819247349718,
+        "support_ari": null,
+        "spectral_purity": 0.497706,
+        "weight_antipodal_density": 0.394794
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 1.2183094856190473,
+        "heldout_mse": 0.08391083943494046,
+        "transfer_mse": 0.06699782979933455,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.9694521543875132,
+        "heldout_mse": 0.06715424476406288,
+        "transfer_mse": 0.07575192605815971,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 1.096001677157226,
+          "heldout_mse": 0.08128857290980393,
+          "transfer_mse": 0.0661648174598043,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.9047092132692014,
+          "heldout_mse": 0.08965161325898585,
+          "transfer_mse": 0.06512998008764578,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.9099374217957648,
+          "heldout_mse": 0.0889778012609805,
+          "transfer_mse": 0.06530371289024411,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 1.3669884453063048,
+          "heldout_mse": 0.08981521365099321,
+          "transfer_mse": 0.06512483186569243,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 2.11,
+      "recorded_at": "2026-12-25T16:41:15+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C3",
+      "case_family": "C3_wave",
+      "seed": 0,
+      "structure": "parity_conservation",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.030272866790664058,
+        "symmetry_residual": 0.03918975091133707,
+        "support_ari": 1.0,
+        "spectral_purity": 0.997004,
+        "weight_antipodal_density": 0.44045
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.050830194646953666,
+        "heldout_mse": 0.011244981921624063,
+        "transfer_mse": 0.5992657208181158,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 1.0383952217915573e-08,
+        "heldout_mse": 0.0002151169180693944,
+        "transfer_mse": 0.6830582651456436,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.0744494681659902,
+          "heldout_mse": 0.010461266384222713,
+          "transfer_mse": 0.5982899665374829,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.009844003918243272,
+          "heldout_mse": 0.03102599756881725,
+          "transfer_mse": 0.585839605333202,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.025996446344873195,
+          "heldout_mse": 0.008500430701821401,
+          "transfer_mse": 0.646628615266132,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.0749207905611119,
+          "heldout_mse": 0.010503120289823933,
+          "transfer_mse": 0.6133087030321773,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 2.45,
+      "recorded_at": "2026-12-25T16:41:17+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C3",
+      "case_family": "C3_wave",
+      "seed": 1,
+      "structure": "parity_conservation",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.02169428904889286,
+        "symmetry_residual": 0.05555565989750584,
+        "support_ari": 1.0,
+        "spectral_purity": 0.997683,
+        "weight_antipodal_density": 0.531077
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.06191832185662736,
+        "heldout_mse": 0.0067520728249107825,
+        "transfer_mse": 0.6331524288479113,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 1.631159099915702e-08,
+        "heldout_mse": 0.00033040572591727907,
+        "transfer_mse": 0.6841237026376287,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.10477431677989073,
+          "heldout_mse": 0.0059973679483918164,
+          "transfer_mse": 0.624179220007268,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.12610212397436543,
+          "heldout_mse": 0.043767567314823806,
+          "transfer_mse": 0.5475368088818964,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.13203594035886893,
+          "heldout_mse": 0.04190371076040669,
+          "transfer_mse": 0.5531118154488703,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.07203277499236449,
+          "heldout_mse": 0.007497848532325407,
+          "transfer_mse": 0.6218237862298882,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 2.14,
+      "recorded_at": "2026-12-25T16:41:20+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C3",
+      "case_family": "C3_wave",
+      "seed": 2,
+      "structure": "parity_conservation",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.009472449466527904,
+        "symmetry_residual": 0.052164675814166984,
+        "support_ari": 1.0,
+        "spectral_purity": 0.998657,
+        "weight_antipodal_density": 0.38164
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.16950898055407132,
+        "heldout_mse": 0.008480428819622545,
+        "transfer_mse": 0.6728131133878977,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 1.8451637941904878e-08,
+        "heldout_mse": 0.0009806359382838643,
+        "transfer_mse": 0.6705058694362316,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.10645670158183757,
+          "heldout_mse": 0.028292293481926634,
+          "transfer_mse": 0.6035239730316904,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.12513362182072288,
+          "heldout_mse": 0.01641494412450093,
+          "transfer_mse": 0.6645867693831076,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.10183511956676207,
+          "heldout_mse": 0.01369710277664458,
+          "transfer_mse": 0.6201978508841461,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.0324240042269303,
+          "heldout_mse": 0.008232282226462221,
+          "transfer_mse": 0.6655144696706952,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 2.08,
+      "recorded_at": "2026-12-25T16:41:22+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C3",
+      "case_family": "C3_wave",
+      "seed": 3,
+      "structure": "parity_conservation",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.012595474544825406,
+        "symmetry_residual": 0.2132149055574317,
+        "support_ari": 1.0,
+        "spectral_purity": 0.988197,
+        "weight_antipodal_density": 0.508698
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.15046961538704937,
+        "heldout_mse": 0.006313006763759137,
+        "transfer_mse": 0.6432701063311013,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 1.3263473850879959e-08,
+        "heldout_mse": 0.00020255449986500055,
+        "transfer_mse": 0.6829645511394403,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.060367516786901915,
+          "heldout_mse": 0.00596652757424565,
+          "transfer_mse": 0.6476324074335791,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.06410067740654166,
+          "heldout_mse": 0.027863786849711875,
+          "transfer_mse": 0.5755530134793105,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.09750665431362822,
+          "heldout_mse": 0.023564586189020905,
+          "transfer_mse": 0.5645073932778195,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.12887937111307515,
+          "heldout_mse": 0.01465073425430692,
+          "transfer_mse": 0.6362949286748314,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 1.92,
+      "recorded_at": "2026-12-25T16:41:24+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C3",
+      "case_family": "C3_wave",
+      "seed": 4,
+      "structure": "parity_conservation",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.008842963052574673,
+        "symmetry_residual": 0.174553434054495,
+        "support_ari": 1.0,
+        "spectral_purity": 0.993884,
+        "weight_antipodal_density": 0.43801
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.06048884060985932,
+        "heldout_mse": 0.008453304564624411,
+        "transfer_mse": 0.6474882838163369,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 6.335619562770618e-09,
+        "heldout_mse": 0.0013814724457737598,
+        "transfer_mse": 0.6897280763921372,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.09260661596882167,
+          "heldout_mse": 0.012548999530997458,
+          "transfer_mse": 0.6224455823063433,
+          "student_params": 481
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.33007244675831954,
+          "heldout_mse": 0.015609164037523163,
+          "transfer_mse": 0.6548180019146068,
+          "student_params": 121
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.07598408478439878,
+          "heldout_mse": 0.027902892342642014,
+          "transfer_mse": 0.5958133812780089,
+          "student_params": 161
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.025588120828116446,
+          "heldout_mse": 0.006874569536861224,
+          "transfer_mse": 0.6562999022576388,
+          "student_params": 241
+        }
+      ],
+      "wall_seconds": 1.94,
+      "recorded_at": "2026-12-25T16:41:26+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C4",
+      "case_family": "C4_darcy_sem",
+      "seed": 0,
+      "structure": "rot2",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.002837128308092973,
+        "symmetry_residual": 0.07883913486788144,
+        "support_ari": null,
+        "spectral_purity": 0.998446,
+        "weight_antipodal_density": 0.464241
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.12412711879644722,
+        "heldout_mse": 0.0016724675508251585,
+        "transfer_mse": 0.028995151453361755,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0003782502168241465,
+        "transfer_mse": 0.02988999294879386,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.18003013957363398,
+          "heldout_mse": 0.0017830578410514362,
+          "transfer_mse": 0.03391150876401116,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.1979816832467245,
+          "heldout_mse": 0.027802772783925345,
+          "transfer_mse": 0.021934422685539516,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.1313045309560491,
+          "heldout_mse": 0.001991987989787642,
+          "transfer_mse": 0.03271839685231852,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.11564390928167448,
+          "heldout_mse": 0.0016619542656689536,
+          "transfer_mse": 0.030956474036419955,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 2.22,
+      "recorded_at": "2026-12-25T16:41:28+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C4",
+      "case_family": "C4_darcy_sem",
+      "seed": 1,
+      "structure": "rot2",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.0016637026762582597,
+        "symmetry_residual": 0.08701005852532676,
+        "support_ari": null,
+        "spectral_purity": 0.998107,
+        "weight_antipodal_density": 0.49461
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.06673638805424018,
+        "heldout_mse": 0.0008918000512714762,
+        "transfer_mse": 0.028025298880360327,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00019041077073268445,
+        "transfer_mse": 0.02691465101184206,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.05115264427153891,
+          "heldout_mse": 0.0006729214094818188,
+          "transfer_mse": 0.027570616464019475,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.022509083537644255,
+          "heldout_mse": 0.0009923581290588856,
+          "transfer_mse": 0.028969033837315965,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.03173074763380727,
+          "heldout_mse": 0.0014619076780308835,
+          "transfer_mse": 0.027074737687503524,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.22522214368459142,
+          "heldout_mse": 0.0030434239129240323,
+          "transfer_mse": 0.027704338347691825,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 2.07,
+      "recorded_at": "2026-12-25T16:41:30+08:00"
+    },
+    {
+      "experiment": "EXP-0011",
+      "case": "C4",
+      "case_family": "C4_darcy_sem",
+      "seed": 2,
+      "structure": "rot2",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 250,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 501,
+        "heldout_mse": 0.001634830458860646,
+        "symmetry_residual": 0.05797160009655155,
+        "support_ari": null,
+        "spectral_purity": 0.99916,
+        "weight_antipodal_density": 0.500916
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.12017023415784293,
+        "heldout_mse": 0.0013703169056252299,
+        "transfer_mse": 0.02896192402089589,
+        "params": 501
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 300,
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00017851296491310696,
+        "transfer_mse": 0.027752501489975268,
+        "params": 501
+      },
+      "wrm": [
+        {
+          "mode": "OFFICIAL",
+          "cluster_count": 20,
+          "tie_reduction": 0.0,
+          "symmetry_residual": 0.14397436953009668,
+          "heldout_mse": 0.0019590873570590433,
+          "transfer_mse": 0.030147716583054335,
+          "student_params": 501
+        },
+        {
+          "mode": "K2",
+          "cluster_count": 2,
+          "tie_reduction": 0.9,
+          "symmetry_residual": 0.1769771169777782,
+          "heldout_mse": 0.0020920786471595116,
+          "transfer_mse": 0.03192781116494664,
+          "student_params": 141
+        },
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 0.14337438964206595,
+          "heldout_mse": 0.0022308340165209622,
+          "transfer_mse": 0.031978809570370706,
+          "student_params": 181
+        },
+        {
+          "mode": "K8",
+          "cluster_count": 8,
+          "tie_reduction": 0.6,
+          "symmetry_residual": 0.13966256789384315,
+          "heldout_mse": 0.0015148130877445935,
+          "transfer_mse": 0.02961116344961725,
+          "student_params": 261
+        }
+      ],
+      "wall_seconds": 2.37,
+      "recorded_at": "2026-12-25T16:41:32+08:00"
+    }
+  ]
+}

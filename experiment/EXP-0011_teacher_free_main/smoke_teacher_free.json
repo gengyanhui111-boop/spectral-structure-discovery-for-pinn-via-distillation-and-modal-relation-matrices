@@ -1,0 +1,90 @@
+{
+  "experiment": "EXP-0011",
+  "teacher_free_main": true,
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "1.26.4",
+    "torch": "2.2.2+cpu",
+    "cuda_available": false,
+    "workspace": "E:\\WorkBuddy\\MyProject\\SCI_writing\\给codex交接",
+    "config": {
+      "teacher_mode": null,
+      "distillation": false,
+      "front_epochs": 5,
+      "deployed_epochs": 5,
+      "front_width": 20,
+      "deployed_width": 20,
+      "learning_rate": 0.003,
+      "batch_size": 32,
+      "wrm_modes": [
+        "K4"
+      ],
+      "symmetry_residual_grid": "closed_513_points_including_endpoints"
+    },
+    "git": {
+      "head": null,
+      "dirty": false,
+      "status_excerpt": ""
+    },
+    "source_hashes": {
+      "method/common.py": "dd5cd2230ab09ca6f3d9eb21b491b92d33d48ca619a6ff72ce11a89db511ff30",
+      "method/cases.py": "360309634fe6d16384a1b224feec154f54c5216b2c65754d744ace2a96ebf44d",
+      "experiment\\EXP-0011_teacher_free_main\\run_teacher_free_main.py": "fd893ecaf46586b8e3a0f640d007faf72daa067c384041dddbb7e2b03916aef0"
+    }
+  },
+  "records": [
+    {
+      "experiment": "EXP-0011",
+      "case": "C1",
+      "case_family": "C1_burgers",
+      "seed": 0,
+      "structure": "parity",
+      "teacher_mode": null,
+      "distillation": false,
+      "structure_source": "case_prior",
+      "front_end": {
+        "width": 20,
+        "epochs": 5,
+        "learning_rate": 0.003,
+        "batch_size": 32,
+        "training_data": "true_training_labels",
+        "params": 481,
+        "heldout_mse": 0.3047371073294535,
+        "symmetry_residual": 1.6704207898597148,
+        "support_ari": 0.4858965640079027,
+        "spectral_purity": 0.989244,
+        "weight_antipodal_density": 0.394893
+      },
+      "plain": {
+        "width": 20,
+        "epochs": 5,
+        "symmetry_residual": 1.3674496821062907,
+        "heldout_mse": 0.31018160471491063,
+        "transfer_mse": 0.28190212376517215,
+        "params": 481
+      },
+      "srm": {
+        "width": 20,
+        "epochs": 5,
+        "symmetry_residual": 1.0750324087855152e-08,
+        "heldout_mse": 0.17744118265132444,
+        "transfer_mse": 0.15837885198009033,
+        "params": 481
+      },
+      "wrm": [
+        {
+          "mode": "K4",
+          "cluster_count": 4,
+          "tie_reduction": 0.8,
+          "symmetry_residual": 1.922283774806329,
+          "heldout_mse": 0.5393957387037449,
+          "transfer_mse": 0.5003617850770686,
+          "student_params": 161
+        }
+      ],
+      "wall_seconds": 0.79,
+      "recorded_at": "2026-12-25T15:14:29+08:00"
+    }
+  ]
+}
