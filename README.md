@@ -1,8 +1,8 @@
-# Representation-guided symmetry constraints for neural PDE solvers
+# Spectral symmetry constraints for neural PDE solvers
 
 This repository is the code and numerical-data archive for the manuscript
-**“Representation, not clustering, governs symmetry-constrained surrogate
-construction in neural PDE solvers.”**
+**“Spectral symmetry constraints outperform weight-tying surrogates in neural
+PDE solvers.”**
 
 The submission's main protocol is **teacher-free**. All main numerical results
 come from `experiment/EXP-0011_teacher_free_main/`; the teacher and
@@ -21,7 +21,10 @@ representations:
 
 Plain and constrained students use the same width-20 reconstruction and matched
 300-epoch fine-tuning budget. The formal experiment covers five PDE cases and
-seeds 0--4. No PINN teacher or distillation stage is instantiated.
+seeds 0--4. No PINN teacher or distillation stage is instantiated. Because the
+two branches also differ in clustering linkage and final constraint, they
+compare complete constructions and do not isolate clustering as a single
+causal factor.
 
 ## Main results
 
@@ -36,8 +39,9 @@ Mean over five seeds:
 | C5 source-driven SEM Darcy | 0.45305 to 0 | 0.01205 to 0.00964 | +20.0% |
 
 C1 improves on 1/5 seeds and C5 on 4/5; both are reported as
-direction-inconsistent accuracy results. Cross-parameter transfer is not
-systematically improved.
+direction-inconsistent accuracy results. Descriptive paired-bootstrap
+intervals remain above zero for C2–C4 and cross zero for C1 and C5.
+Cross-parameter transfer is not systematically improved.
 
 ## Archive layout
 
@@ -50,13 +54,16 @@ method/
 experiment/EXP-0011_teacher_free_main/
   run_teacher_free_main.py   formal teacher-free driver
   analyze_teacher_free.py    aggregation and QC
+  calculate_v8_statistics.py paired-seed bootstrap and direction counts
   teacher_free_main.json     raw 25-record formal result
   summary_teacher_free.json  complete aggregate result
+  v8_statistics.json         five-seed descriptive uncertainty
   formal_run_report.md       protocol, results and QC
   generate_v7_artifacts.py   source tables and main/SI plots
   generate_v7_field_maps.py  seed-0 field materialization
+  generate_v8_figures.py     two-panel representation diagnostics
 
-Source_Data/v7/
+Source_Data/v8/
   main_results_per_seed.csv
   main_results_summary.csv
   wrm_results_per_seed.csv
@@ -64,10 +71,12 @@ Source_Data/v7/
   representation_metrics.csv
   parameter_counts.csv
   solver_convergence.csv
+  paired_statistics.json
+  paired_statistics.md
   fields_C1..C4.npz
 
-Figure/Data/EXP-0011_v7/exports/
-  final v7 main and SI figures
+Figure/Data/EXP-0011_v8/exports/
+  final v8 main and SI figures
 ```
 
 The retained `teacher_free_main_invalid_c2_prior.json` and
@@ -91,6 +100,7 @@ OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
 python experiment/EXP-0011_teacher_free_main/run_teacher_free_main.py
 
 python experiment/EXP-0011_teacher_free_main/analyze_teacher_free.py
+python experiment/EXP-0011_teacher_free_main/calculate_v8_statistics.py
 ```
 
 The driver resumes completed case-seed pairs and refuses to mix incompatible
@@ -124,3 +134,6 @@ EXP-0011.
   open extension for 2D symmetry.
 - The committed records are descriptive five-seed computational experiments,
   not a significance-testing claim.
+- Because representation, clustering linkage and the final constraint differ,
+  the study compares complete constructions and does not isolate clustering
+  as a sole cause.
