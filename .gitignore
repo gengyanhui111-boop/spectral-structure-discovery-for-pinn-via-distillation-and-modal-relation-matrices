@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# LaTeX build artifacts (PDF is committed)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Third-party literature (not redistributable)
+literature/
+
+# Internal pilot experiments not reported in the manuscript
+experiment/EXP-0001_I04_pilot/
+experiment/EXP-0002_I04_confirm/
+
+# Raw per-epoch training logs and checkpoints (large, regenerable)
+experiment/*/code/Results/**/Loss/
+experiment/*/code/Results/**/Models/
+experiment/*/code/Database/
+experiment/*/logs/
+
+# Internal research-strategy and review notes (not repository artifacts)
+idea/
+journal/
+Review/
+
+# Local backups and editor-native design files
+*.backup_*
+*_backup.*
+*.miora
+
+# Root-level LaTeX build artifacts accidentally produced in the workspace
+/manuscript_v5_nc.aux
+/manuscript_v5_nc.log
+/manuscript_v5_nc.out
+
+# Local figure-polish notes
+*polish_note.md
+
+# Manuscripts and submission materials are kept locally, not in this repository
+paper/
+

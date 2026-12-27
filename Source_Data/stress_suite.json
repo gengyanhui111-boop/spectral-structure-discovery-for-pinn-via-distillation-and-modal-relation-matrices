@@ -1,0 +1,657 @@
+[
+  {
+    "experiment": "EXP-0013",
+    "case": "S1_burgers_low_viscosity",
+    "case_family": "S1_burgers_low_viscosity",
+    "seed": 0,
+    "structure": "parity",
+    "parameters": {
+      "nu": 0.000954929658551372,
+      "n_grid": 512,
+      "n_steps": 500
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 160,
+    "heldout_observations": 256,
+    "transfer_observations": 512,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.010271505459250811,
+        "heldout_mse": 0.0011764642916155114,
+        "transfer_mse": 0.013563272740696065,
+        "params": 481
+      },
+      "hard": {
+        "symmetry_residual": 1.2368148200391665e-08,
+        "heldout_mse": 0.001163730334732207,
+        "transfer_mse": 0.013535973661982507,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.004635063149593306,
+        "heldout_mse": 0.0010668430759212812,
+        "transfer_mse": 0.012717211991356017,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.017541448518004273,
+        "heldout_mse": 0.0011407689791923178,
+        "transfer_mse": 0.013009934447431447,
+        "params": 161
+      }
+    },
+    "wall_seconds": 2.759
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S1_burgers_low_viscosity",
+    "case_family": "S1_burgers_low_viscosity",
+    "seed": 1,
+    "structure": "parity",
+    "parameters": {
+      "nu": 0.000954929658551372,
+      "n_grid": 512,
+      "n_steps": 500
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 160,
+    "heldout_observations": 256,
+    "transfer_observations": 512,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.0032833907848480192,
+        "heldout_mse": 0.0010910569408450275,
+        "transfer_mse": 0.01324873068045159,
+        "params": 481
+      },
+      "hard": {
+        "symmetry_residual": 2.9681421802610684e-09,
+        "heldout_mse": 0.0010903348620346345,
+        "transfer_mse": 0.013283468789710613,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.007555470230190548,
+        "heldout_mse": 0.0010987584366247295,
+        "transfer_mse": 0.013168166274289444,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.0051978294038269824,
+        "heldout_mse": 0.0010779036635860544,
+        "transfer_mse": 0.012904162773801329,
+        "params": 161
+      }
+    },
+    "wall_seconds": 1.782
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S1_burgers_low_viscosity",
+    "case_family": "S1_burgers_low_viscosity",
+    "seed": 2,
+    "structure": "parity",
+    "parameters": {
+      "nu": 0.000954929658551372,
+      "n_grid": 512,
+      "n_steps": 500
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 160,
+    "heldout_observations": 256,
+    "transfer_observations": 512,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.0026510201152111067,
+        "heldout_mse": 0.0010509854808288268,
+        "transfer_mse": 0.012456405962715179,
+        "params": 481
+      },
+      "hard": {
+        "symmetry_residual": 9.154041066604146e-09,
+        "heldout_mse": 0.0010563753541739521,
+        "transfer_mse": 0.012796105101704688,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.003916670573180952,
+        "heldout_mse": 0.001141553535274276,
+        "transfer_mse": 0.012147507098457928,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.003699551658696518,
+        "heldout_mse": 0.0011166497746387379,
+        "transfer_mse": 0.012246499721391689,
+        "params": 161
+      }
+    },
+    "wall_seconds": 2.349
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S1_burgers_low_viscosity",
+    "case_family": "S1_burgers_low_viscosity",
+    "seed": 3,
+    "structure": "parity",
+    "parameters": {
+      "nu": 0.000954929658551372,
+      "n_grid": 512,
+      "n_steps": 500
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 160,
+    "heldout_observations": 256,
+    "transfer_observations": 512,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.0015428018252113217,
+        "heldout_mse": 0.0011089434835255467,
+        "transfer_mse": 0.01331494815026521,
+        "params": 481
+      },
+      "hard": {
+        "symmetry_residual": 1.3553054017349122e-08,
+        "heldout_mse": 0.0011422222724188592,
+        "transfer_mse": 0.013517537816150688,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.010287595119514345,
+        "heldout_mse": 0.001121974940023592,
+        "transfer_mse": 0.012871271291141455,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.009481074566951596,
+        "heldout_mse": 0.0011197176078107506,
+        "transfer_mse": 0.012942693616845784,
+        "params": 161
+      }
+    },
+    "wall_seconds": 2.43
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S1_burgers_low_viscosity",
+    "case_family": "S1_burgers_low_viscosity",
+    "seed": 4,
+    "structure": "parity",
+    "parameters": {
+      "nu": 0.000954929658551372,
+      "n_grid": 512,
+      "n_steps": 500
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 160,
+    "heldout_observations": 256,
+    "transfer_observations": 512,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.004025805860569684,
+        "heldout_mse": 0.0010822916139051207,
+        "transfer_mse": 0.013015559418031737,
+        "params": 481
+      },
+      "hard": {
+        "symmetry_residual": 6.6220679803446326e-09,
+        "heldout_mse": 0.0010973229222964946,
+        "transfer_mse": 0.013164481295130561,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.01321570553194597,
+        "heldout_mse": 0.0010500900679701606,
+        "transfer_mse": 0.01267561960642716,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.006341761515145098,
+        "heldout_mse": 0.0010834483221129414,
+        "transfer_mse": 0.013035683289566958,
+        "params": 161
+      }
+    },
+    "wall_seconds": 1.701
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S2_poisson_m5",
+    "case_family": "S2_poisson_m5",
+    "seed": 0,
+    "structure": "angular_order",
+    "parameters": {
+      "n": 96,
+      "angular_order": 5
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 6400,
+    "heldout_observations": 6393,
+    "transfer_observations": 6393,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.6862191313376953,
+        "heldout_mse": 0.05042624360471756,
+        "transfer_mse": 0.039350417841552854,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 4.5083800591489373e-07,
+        "heldout_mse": 0.010304276601546711,
+        "transfer_mse": 0.07612840344293653,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 1.1883974586389099,
+        "heldout_mse": 0.049751389313679374,
+        "transfer_mse": 0.03863943667739718,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.5497970716720668,
+        "heldout_mse": 0.049790419713652403,
+        "transfer_mse": 0.038675086191407956,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.732
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S2_poisson_m5",
+    "case_family": "S2_poisson_m5",
+    "seed": 1,
+    "structure": "angular_order",
+    "parameters": {
+      "n": 96,
+      "angular_order": 5
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 6400,
+    "heldout_observations": 6393,
+    "transfer_observations": 6393,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 1.3671704914954281,
+        "heldout_mse": 0.04995223896352432,
+        "transfer_mse": 0.038852544776439686,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 4.088879340654245e-07,
+        "heldout_mse": 0.010118274892034972,
+        "transfer_mse": 0.07780539427946115,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.4791879432070463,
+        "heldout_mse": 0.04997034257295276,
+        "transfer_mse": 0.038838641792551164,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.7224842447142775,
+        "heldout_mse": 0.04993642507544422,
+        "transfer_mse": 0.03879228382544395,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.702
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S2_poisson_m5",
+    "case_family": "S2_poisson_m5",
+    "seed": 2,
+    "structure": "angular_order",
+    "parameters": {
+      "n": 96,
+      "angular_order": 5
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 6400,
+    "heldout_observations": 6393,
+    "transfer_observations": 6393,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 1.239312164925652,
+        "heldout_mse": 0.05036277325615897,
+        "transfer_mse": 0.039214411851919095,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 8.223471527843935e-07,
+        "heldout_mse": 0.04951019533827249,
+        "transfer_mse": 0.038685891208619476,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 1.4352742521509247,
+        "heldout_mse": 0.05004341168153015,
+        "transfer_mse": 0.03888613827319828,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 1.4879222323884447,
+        "heldout_mse": 0.050079844827980335,
+        "transfer_mse": 0.03891138558291838,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.799
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S2_poisson_m5",
+    "case_family": "S2_poisson_m5",
+    "seed": 3,
+    "structure": "angular_order",
+    "parameters": {
+      "n": 96,
+      "angular_order": 5
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 6400,
+    "heldout_observations": 6393,
+    "transfer_observations": 6393,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 1.0724195673934283,
+        "heldout_mse": 0.05064276101251293,
+        "transfer_mse": 0.03951874169103514,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 3.443227580152233e-07,
+        "heldout_mse": 0.0493710292051095,
+        "transfer_mse": 0.03908666039704215,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 1.3742509781574257,
+        "heldout_mse": 0.04986384676722688,
+        "transfer_mse": 0.03871653965739316,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 1.4566155382586916,
+        "heldout_mse": 0.049878182055288364,
+        "transfer_mse": 0.03873224236382957,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.713
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S2_poisson_m5",
+    "case_family": "S2_poisson_m5",
+    "seed": 4,
+    "structure": "angular_order",
+    "parameters": {
+      "n": 96,
+      "angular_order": 5
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 6400,
+    "heldout_observations": 6393,
+    "transfer_observations": 6393,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.9925044553226361,
+        "heldout_mse": 0.051028202115387215,
+        "transfer_mse": 0.03996698918581362,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 6.648989556514956e-07,
+        "heldout_mse": 0.03559695581076326,
+        "transfer_mse": 0.04122546198798135,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 1.0262339847243984,
+        "heldout_mse": 0.050221311584536604,
+        "transfer_mse": 0.03913132023308938,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.462021465499295,
+        "heldout_mse": 0.050052083616451755,
+        "transfer_mse": 0.03894460379484288,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.604
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S3_darcy_sem_N11",
+    "case_family": "S3_darcy_sem_N11",
+    "seed": 0,
+    "structure": "rot2",
+    "parameters": {
+      "N": 11,
+      "pressure_nodes": 144,
+      "dt": 0.1
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 72,
+    "heldout_observations": 49,
+    "transfer_observations": 49,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.12195384515433423,
+        "heldout_mse": 0.0014977889884142824,
+        "transfer_mse": 0.02489847755395038,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00019066314567746224,
+        "transfer_mse": 0.022546736363015987,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.22152951344008692,
+        "heldout_mse": 0.0031777678346606567,
+        "transfer_mse": 0.02162253133601836,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.10668222186120083,
+        "heldout_mse": 0.0011474332392221076,
+        "transfer_mse": 0.02442349086534558,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.932
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S3_darcy_sem_N11",
+    "case_family": "S3_darcy_sem_N11",
+    "seed": 1,
+    "structure": "rot2",
+    "parameters": {
+      "N": 11,
+      "pressure_nodes": 144,
+      "dt": 0.1
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 72,
+    "heldout_observations": 49,
+    "transfer_observations": 49,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.06850804160542813,
+        "heldout_mse": 0.0007889200761029174,
+        "transfer_mse": 0.02403318886765108,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00014298008120965057,
+        "transfer_mse": 0.022495265077047234,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.05334735232353437,
+        "heldout_mse": 0.0009168267159027197,
+        "transfer_mse": 0.023444778751970517,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.08719132006491898,
+        "heldout_mse": 0.0012432754806201742,
+        "transfer_mse": 0.02420883714610962,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.603
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S3_darcy_sem_N11",
+    "case_family": "S3_darcy_sem_N11",
+    "seed": 2,
+    "structure": "rot2",
+    "parameters": {
+      "N": 11,
+      "pressure_nodes": 144,
+      "dt": 0.1
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 72,
+    "heldout_observations": 49,
+    "transfer_observations": 49,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.056875889529806364,
+        "heldout_mse": 0.00048090009461564267,
+        "transfer_mse": 0.022634087231389738,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00014609511332533163,
+        "transfer_mse": 0.022442302626306365,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.0374839799248997,
+        "heldout_mse": 0.0011528345202752297,
+        "transfer_mse": 0.024815452284100977,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.07066643686811902,
+        "heldout_mse": 0.0010902779224494852,
+        "transfer_mse": 0.02391005881849377,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.424
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S3_darcy_sem_N11",
+    "case_family": "S3_darcy_sem_N11",
+    "seed": 3,
+    "structure": "rot2",
+    "parameters": {
+      "N": 11,
+      "pressure_nodes": 144,
+      "dt": 0.1
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 72,
+    "heldout_observations": 49,
+    "transfer_observations": 49,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.07123667404642792,
+        "heldout_mse": 0.0013104624821427802,
+        "transfer_mse": 0.02453599065237717,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0003012925667143345,
+        "transfer_mse": 0.02290135719882568,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.04931994045931685,
+        "heldout_mse": 0.003393917440561243,
+        "transfer_mse": 0.02451667021527243,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.0781619073441237,
+        "heldout_mse": 0.0012083827105471754,
+        "transfer_mse": 0.024098254607135123,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.533
+  },
+  {
+    "experiment": "EXP-0013",
+    "case": "S3_darcy_sem_N11",
+    "case_family": "S3_darcy_sem_N11",
+    "seed": 4,
+    "structure": "rot2",
+    "parameters": {
+      "N": 11,
+      "pressure_nodes": 144,
+      "dt": 0.1
+    },
+    "teacher_mode": null,
+    "distillation": false,
+    "train_observations": 72,
+    "heldout_observations": 49,
+    "transfer_observations": 49,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.2737058195074948,
+        "heldout_mse": 0.0009550456541486597,
+        "transfer_mse": 0.023758043072256377,
+        "params": 501
+      },
+      "hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 7.009692704052054e-05,
+        "transfer_mse": 0.02234805534426578,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.1546635049964773,
+        "heldout_mse": 0.000967401579148954,
+        "transfer_mse": 0.020584572915234578,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.14061591774464569,
+        "heldout_mse": 0.00106673849812217,
+        "transfer_mse": 0.02017260522706448,
+        "params": 181
+      }
+    },
+    "wall_seconds": 1.558
+  }
+]

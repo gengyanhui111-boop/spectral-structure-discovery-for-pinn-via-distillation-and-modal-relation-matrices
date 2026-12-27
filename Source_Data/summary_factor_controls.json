@@ -1,0 +1,1000 @@
+{
+  "experiment": "EXP-0012",
+  "cases": {
+    "C1": {
+      "n": 5,
+      "branches": {
+        "plain": {
+          "symmetry_residual": {
+            "mean": 0.04771873460239803,
+            "sd": 0.01374889424841924
+          },
+          "heldout_mse": {
+            "mean": 0.0029275286027659543,
+            "sd": 0.00027503198767261905
+          },
+          "transfer_mse": {
+            "mean": 0.011839064506841624,
+            "sd": 0.0010063271152104068
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "oracle_hard": {
+          "symmetry_residual": {
+            "mean": 8.544001930153527e-09,
+            "sd": 3.485218618385181e-09
+          },
+          "heldout_mse": {
+            "mean": 0.002934280490411077,
+            "sd": 0.00022503508045386368
+          },
+          "transfer_mse": {
+            "mean": 0.011971059650829055,
+            "sd": 0.001347820190279304
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_average_hard": {
+          "symmetry_residual": {
+            "mean": 8.544001930153527e-09,
+            "sd": 3.485218618385181e-09
+          },
+          "heldout_mse": {
+            "mean": 0.002934280490411077,
+            "sd": 0.00022503508045386368
+          },
+          "transfer_mse": {
+            "mean": 0.011971059650829055,
+            "sd": 0.001347820190279304
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_ward_hard": {
+          "symmetry_residual": {
+            "mean": 8.544001930153527e-09,
+            "sd": 3.485218618385181e-09
+          },
+          "heldout_mse": {
+            "mean": 0.002934280490411077,
+            "sd": 0.00022503508045386368
+          },
+          "transfer_mse": {
+            "mean": 0.011971059650829055,
+            "sd": 0.001347820190279304
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie": {
+          "symmetry_residual": {
+            "mean": 0.04516703561264931,
+            "sd": 0.01241665333753869
+          },
+          "heldout_mse": {
+            "mean": 0.0029571999771734287,
+            "sd": 0.00019588172307639535
+          },
+          "transfer_mse": {
+            "mean": 0.011545949287420514,
+            "sd": 0.0012447891244187455
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie_hard": {
+          "symmetry_residual": {
+            "mean": 7.385455264349797e-09,
+            "sd": 3.2140955490195438e-09
+          },
+          "heldout_mse": {
+            "mean": 0.0029365147689824293,
+            "sd": 0.00022914744073954086
+          },
+          "transfer_mse": {
+            "mean": 0.01181991525109222,
+            "sd": 0.0014368660893892557
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie": {
+          "symmetry_residual": {
+            "mean": 0.04416266067022055,
+            "sd": 0.01365828556854914
+          },
+          "heldout_mse": {
+            "mean": 0.0029784049145962855,
+            "sd": 0.00019770902607816728
+          },
+          "transfer_mse": {
+            "mean": 0.011714839953951828,
+            "sd": 0.0014002383927248156
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie_hard": {
+          "symmetry_residual": {
+            "mean": 1.0613362226037288e-08,
+            "sd": 3.7364727720511616e-09
+          },
+          "heldout_mse": {
+            "mean": 0.0029059338557040197,
+            "sd": 0.0001693733040578368
+          },
+          "transfer_mse": {
+            "mean": 0.011763760290573003,
+            "sd": 0.001383291232702699
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        }
+      },
+      "paired_effects": {
+        "average_tie_add_hard_symmetry": {
+          "ratio_of_means": 99.9999836485721,
+          "per_seed_mean": 99.99998202846425,
+          "per_seed_sd": 1.185985511920439e-05,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_tie_add_hard_mse": {
+          "ratio_of_means": 0.6994862826548265,
+          "per_seed_mean": 0.6917595571768632,
+          "per_seed_sd": 4.211932846796261,
+          "positive": 3,
+          "negative": 2
+        },
+        "ward_tie_add_hard_symmetry": {
+          "ratio_of_means": 99.99997596756612,
+          "per_seed_mean": 99.99997607294969,
+          "per_seed_sd": 3.1064093313811323e-06,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_mse": {
+          "ratio_of_means": 2.4332171403930625,
+          "per_seed_mean": 2.382173354867463,
+          "per_seed_sd": 1.6438168291007773,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_to_ward_no_hard_symmetry": {
+          "ratio_of_means": 2.223690195305783,
+          "per_seed_mean": 3.0185648025952005,
+          "per_seed_sd": 15.022674245400504,
+          "positive": 3,
+          "negative": 2
+        },
+        "average_to_ward_no_hard_mse": {
+          "ratio_of_means": -0.71706132782825,
+          "per_seed_mean": -0.7525181661533485,
+          "per_seed_sd": 2.9789761564409973,
+          "positive": 2,
+          "negative": 3
+        }
+      },
+      "max_parameter_differences": {
+        "oracle_vs_spectral_average_max_param_diff": 0.0,
+        "oracle_vs_spectral_ward_max_param_diff": 0.0,
+        "spectral_average_vs_ward_max_param_diff": 0.0
+      },
+      "support_ari_average_vs_ward_mean": 1.0
+    },
+    "C2": {
+      "n": 5,
+      "branches": {
+        "plain": {
+          "symmetry_residual": {
+            "mean": 0.6645724392107127,
+            "sd": 0.6460318962142557
+          },
+          "heldout_mse": {
+            "mean": 0.04749877481562691,
+            "sd": 0.037660708365649075
+          },
+          "transfer_mse": {
+            "mean": 0.09417647086741544,
+            "sd": 0.03623072035684065
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "oracle_hard": {
+          "symmetry_residual": {
+            "mean": 2.465831075076504e-07,
+            "sd": 5.072938136339247e-08
+          },
+          "heldout_mse": {
+            "mean": 0.0027179406275787948,
+            "sd": 0.0005548046786612108
+          },
+          "transfer_mse": {
+            "mean": 0.15046037732523243,
+            "sd": 0.0018820553923732876
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_average_hard": {
+          "symmetry_residual": {
+            "mean": 2.465831075076504e-07,
+            "sd": 5.072938136339247e-08
+          },
+          "heldout_mse": {
+            "mean": 0.0027179406275787948,
+            "sd": 0.0005548046786612108
+          },
+          "transfer_mse": {
+            "mean": 0.15046037732523243,
+            "sd": 0.0018820553923732876
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_ward_hard": {
+          "symmetry_residual": {
+            "mean": 2.465831075076504e-07,
+            "sd": 5.072938136339247e-08
+          },
+          "heldout_mse": {
+            "mean": 0.0027179406275787948,
+            "sd": 0.0005548046786612108
+          },
+          "transfer_mse": {
+            "mean": 0.15046037732523243,
+            "sd": 0.0018820553923732876
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie": {
+          "symmetry_residual": {
+            "mean": 0.9993112553264993,
+            "sd": 0.4421496499959653
+          },
+          "heldout_mse": {
+            "mean": 0.08831546272875429,
+            "sd": 0.003830292570946747
+          },
+          "transfer_mse": {
+            "mean": 0.0671239652353073,
+            "sd": 0.002695651727769097
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie_hard": {
+          "symmetry_residual": {
+            "mean": 2.8819863040929416e-07,
+            "sd": 4.408233105718527e-08
+          },
+          "heldout_mse": {
+            "mean": 0.002644399474353303,
+            "sd": 0.0014276873630912482
+          },
+          "transfer_mse": {
+            "mean": 0.1510094947988782,
+            "sd": 0.0034325947626310375
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie": {
+          "symmetry_residual": {
+            "mean": 1.0406583559033888,
+            "sd": 0.22492315048091419
+          },
+          "heldout_mse": {
+            "mean": 0.08231064847941666,
+            "sd": 0.011903955065170084
+          },
+          "transfer_mse": {
+            "mean": 0.06950101757405916,
+            "sd": 0.0052928484950127645
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie_hard": {
+          "symmetry_residual": {
+            "mean": 2.592095690025861e-07,
+            "sd": 3.0425094251541786e-08
+          },
+          "heldout_mse": {
+            "mean": 0.0034829909224080705,
+            "sd": 0.0016477599887997209
+          },
+          "transfer_mse": {
+            "mean": 0.14851835967741348,
+            "sd": 0.004310864198120942
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        }
+      },
+      "paired_effects": {
+        "average_tie_add_hard_symmetry": {
+          "ratio_of_means": 99.99997116027374,
+          "per_seed_mean": 99.99995967442875,
+          "per_seed_sd": 3.367099833325046e-05,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_tie_add_hard_mse": {
+          "ratio_of_means": 97.00573445164963,
+          "per_seed_mean": 97.04034143826368,
+          "per_seed_sd": 1.528716068720639,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_symmetry": {
+          "ratio_of_means": 99.99997509177075,
+          "per_seed_mean": 99.99997421644896,
+          "per_seed_sd": 5.848781329382271e-06,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_mse": {
+          "ratio_of_means": 95.76848076554874,
+          "per_seed_mean": 95.71454219762867,
+          "per_seed_sd": 1.9709122110959973,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_to_ward_no_hard_symmetry": {
+          "ratio_of_means": -4.137559779948652,
+          "per_seed_mean": -28.302170877585706,
+          "per_seed_sd": 71.43801114260188,
+          "positive": 2,
+          "negative": 3
+        },
+        "average_to_ward_no_hard_mse": {
+          "ratio_of_means": 6.799278477179438,
+          "per_seed_mean": 7.126257963603521,
+          "per_seed_sd": 10.150094914498244,
+          "positive": 3,
+          "negative": 2
+        }
+      },
+      "max_parameter_differences": {
+        "oracle_vs_spectral_average_max_param_diff": 0.0,
+        "oracle_vs_spectral_ward_max_param_diff": 0.0,
+        "spectral_average_vs_ward_max_param_diff": 0.0
+      },
+      "support_ari_average_vs_ward_mean": null
+    },
+    "C3": {
+      "n": 5,
+      "branches": {
+        "plain": {
+          "symmetry_residual": {
+            "mean": 0.0986431906109122,
+            "sd": 0.05656520901008049
+          },
+          "heldout_mse": {
+            "mean": 0.008248758978908189,
+            "sd": 0.0019403651599770846
+          },
+          "transfer_mse": {
+            "mean": 0.6391979306402726,
+            "sd": 0.026675937448378876
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "oracle_hard": {
+          "symmetry_residual": {
+            "mean": 1.600605928555862e-08,
+            "sd": 5.4652624561613885e-09
+          },
+          "heldout_mse": {
+            "mean": 0.001833764667249,
+            "sd": 0.002981366513370887
+          },
+          "transfer_mse": {
+            "mean": 0.6750174064985978,
+            "sd": 0.028500108366225567
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_average_hard": {
+          "symmetry_residual": {
+            "mean": 1.600605928555862e-08,
+            "sd": 5.4652624561613885e-09
+          },
+          "heldout_mse": {
+            "mean": 0.001833764667249,
+            "sd": 0.002981366513370887
+          },
+          "transfer_mse": {
+            "mean": 0.6750174064985978,
+            "sd": 0.028500108366225567
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_ward_hard": {
+          "symmetry_residual": {
+            "mean": 1.600605928555862e-08,
+            "sd": 5.4652624561613885e-09
+          },
+          "heldout_mse": {
+            "mean": 0.001833764667249,
+            "sd": 0.002981366513370887
+          },
+          "transfer_mse": {
+            "mean": 0.6750174064985978,
+            "sd": 0.028500108366225567
+          },
+          "params": {
+            "mean": 481.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie": {
+          "symmetry_residual": {
+            "mean": 0.07422712696807343,
+            "sd": 0.0327168629934902
+          },
+          "heldout_mse": {
+            "mean": 0.022757621781132244,
+            "sd": 0.011515086164641088
+          },
+          "transfer_mse": {
+            "mean": 0.6028111091445065,
+            "sd": 0.025386918808357424
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie_hard": {
+          "symmetry_residual": {
+            "mean": 2.128690512125671e-08,
+            "sd": 1.2444479100344639e-08
+          },
+          "heldout_mse": {
+            "mean": 0.004659431765789351,
+            "sd": 0.002747379912670528
+          },
+          "transfer_mse": {
+            "mean": 0.6483533906978279,
+            "sd": 0.02607509089611969
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie": {
+          "symmetry_residual": {
+            "mean": 0.07210916478881832,
+            "sd": 0.028203401269833464
+          },
+          "heldout_mse": {
+            "mean": 0.015328405687680843,
+            "sd": 0.008503560081935856
+          },
+          "transfer_mse": {
+            "mean": 0.6276479208784043,
+            "sd": 0.02506472745311211
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie_hard": {
+          "symmetry_residual": {
+            "mean": 1.3872339772271223e-08,
+            "sd": 3.6316172800616467e-09
+          },
+          "heldout_mse": {
+            "mean": 0.0023710382511205187,
+            "sd": 0.002907111723135704
+          },
+          "transfer_mse": {
+            "mean": 0.6653891783231967,
+            "sd": 0.022695035727876844
+          },
+          "params": {
+            "mean": 161.0,
+            "sd": 0.0
+          }
+        }
+      },
+      "paired_effects": {
+        "average_tie_add_hard_symmetry": {
+          "ratio_of_means": 99.99997132193312,
+          "per_seed_mean": 99.99995630417175,
+          "per_seed_sd": 4.993048907814436e-05,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_tie_add_hard_mse": {
+          "ratio_of_means": 79.52584057068579,
+          "per_seed_mean": 78.84880676106226,
+          "per_seed_sd": 13.412480033754617,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_symmetry": {
+          "ratio_of_means": 99.99998076202961,
+          "per_seed_mean": 99.99997788435765,
+          "per_seed_sd": 9.68033818101848e-06,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_mse": {
+          "ratio_of_means": 84.53173604984843,
+          "per_seed_mean": 78.5450756987455,
+          "per_seed_sd": 27.998811551707714,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_to_ward_no_hard_symmetry": {
+          "ratio_of_means": 2.8533533032554126,
+          "per_seed_mean": -5.197931316029459,
+          "per_seed_sd": 31.474078113743087,
+          "positive": 2,
+          "negative": 3
+        },
+        "average_to_ward_no_hard_mse": {
+          "ratio_of_means": 32.64495809316406,
+          "per_seed_mean": 12.806245865934693,
+          "per_seed_sd": 71.85457811702011,
+          "positive": 4,
+          "negative": 1
+        }
+      },
+      "max_parameter_differences": {
+        "oracle_vs_spectral_average_max_param_diff": 0.0,
+        "oracle_vs_spectral_ward_max_param_diff": 0.0,
+        "spectral_average_vs_ward_max_param_diff": 0.0
+      },
+      "support_ari_average_vs_ward_mean": 1.0
+    },
+    "C4": {
+      "n": 5,
+      "branches": {
+        "plain": {
+          "symmetry_residual": {
+            "mean": 0.1399914647162273,
+            "sd": 0.09536151735162014
+          },
+          "heldout_mse": {
+            "mean": 0.0013220312277993432,
+            "sd": 0.000300872851985778
+          },
+          "transfer_mse": {
+            "mean": 0.029180474615544193,
+            "sd": 0.0009992115785184936
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "oracle_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.00022479941959242024,
+            "sd": 8.961296719531517e-05
+          },
+          "transfer_mse": {
+            "mean": 0.02760692385918349,
+            "sd": 0.0007230633178800838
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_average_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.00022479941959242024,
+            "sd": 8.961296719531517e-05
+          },
+          "transfer_mse": {
+            "mean": 0.02760692385918349,
+            "sd": 0.0007230633178800838
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_ward_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.00022479941959242024,
+            "sd": 8.961296719531517e-05
+          },
+          "transfer_mse": {
+            "mean": 0.02760692385918349,
+            "sd": 0.0007230633178800838
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie": {
+          "symmetry_residual": {
+            "mean": 0.09064614039693439,
+            "sd": 0.04983988088275022
+          },
+          "heldout_mse": {
+            "mean": 0.0018972707113654665,
+            "sd": 0.000574345894363757
+          },
+          "transfer_mse": {
+            "mean": 0.031021408196230272,
+            "sd": 0.002317438286585493
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.00044980129395968336,
+            "sd": 0.00028639440842020606
+          },
+          "transfer_mse": {
+            "mean": 0.028563075299938855,
+            "sd": 0.0013276057922338325
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie": {
+          "symmetry_residual": {
+            "mean": 0.12994657333378185,
+            "sd": 0.0753313020808479
+          },
+          "heldout_mse": {
+            "mean": 0.0022330446499934536,
+            "sd": 0.0012656540175483388
+          },
+          "transfer_mse": {
+            "mean": 0.03016377977422859,
+            "sd": 0.00139146050904702
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.00042603240015022395,
+            "sd": 0.0002350736023746149
+          },
+          "transfer_mse": {
+            "mean": 0.027835116645086477,
+            "sd": 0.0016417320705185813
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        }
+      },
+      "paired_effects": {
+        "average_tie_add_hard_symmetry": {
+          "ratio_of_means": 100.0,
+          "per_seed_mean": 100.0,
+          "per_seed_sd": 0.0,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_tie_add_hard_mse": {
+          "ratio_of_means": 76.29219218611343,
+          "per_seed_mean": 77.13224745369168,
+          "per_seed_sd": 12.264230635541177,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_symmetry": {
+          "ratio_of_means": 100.0,
+          "per_seed_mean": 100.0,
+          "per_seed_sd": 0.0,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_mse": {
+          "ratio_of_means": 80.92145626593393,
+          "per_seed_mean": 74.53627395011266,
+          "per_seed_sd": 21.576796809982937,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_to_ward_no_hard_symmetry": {
+          "ratio_of_means": -43.35588119334486,
+          "per_seed_mean": -72.32578221770183,
+          "per_seed_sd": 129.79659555476093,
+          "positive": 2,
+          "negative": 3
+        },
+        "average_to_ward_no_hard_mse": {
+          "ratio_of_means": -17.697734783790043,
+          "per_seed_mean": -15.589617249413646,
+          "per_seed_sd": 48.435940989103315,
+          "positive": 3,
+          "negative": 2
+        }
+      },
+      "max_parameter_differences": {
+        "oracle_vs_spectral_average_max_param_diff": 0.0,
+        "oracle_vs_spectral_ward_max_param_diff": 0.0,
+        "spectral_average_vs_ward_max_param_diff": 0.0
+      },
+      "support_ari_average_vs_ward_mean": null
+    },
+    "C5": {
+      "n": 5,
+      "branches": {
+        "plain": {
+          "symmetry_residual": {
+            "mean": 0.45304919070189253,
+            "sd": 0.15704059787185667
+          },
+          "heldout_mse": {
+            "mean": 0.012049978540300921,
+            "sd": 0.0053116616972611165
+          },
+          "transfer_mse": {
+            "mean": 0.009749749863127984,
+            "sd": 0.003600553287174025
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "oracle_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.010856838213657797,
+            "sd": 0.003546585209180376
+          },
+          "transfer_mse": {
+            "mean": 0.012673161870757432,
+            "sd": 0.0024412241475172906
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_average_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.010856838213657797,
+            "sd": 0.003546585209180376
+          },
+          "transfer_mse": {
+            "mean": 0.012673161870757432,
+            "sd": 0.0024412241475172906
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "spectral_ward_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.010856838213657797,
+            "sd": 0.003546585209180376
+          },
+          "transfer_mse": {
+            "mean": 0.012673161870757432,
+            "sd": 0.0024412241475172906
+          },
+          "params": {
+            "mean": 501.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie": {
+          "symmetry_residual": {
+            "mean": 0.44964615525249824,
+            "sd": 0.13230966537025032
+          },
+          "heldout_mse": {
+            "mean": 0.012625552412845515,
+            "sd": 0.004544998370616897
+          },
+          "transfer_mse": {
+            "mean": 0.009482371597687427,
+            "sd": 0.0023610095744516528
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_average_tie_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.012046533873637976,
+            "sd": 0.004843780037790869
+          },
+          "transfer_mse": {
+            "mean": 0.01441785388447967,
+            "sd": 0.004841319080444037
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie": {
+          "symmetry_residual": {
+            "mean": 0.3524590077663719,
+            "sd": 0.1447887220690936
+          },
+          "heldout_mse": {
+            "mean": 0.011498477181900661,
+            "sd": 0.003434519933621471
+          },
+          "transfer_mse": {
+            "mean": 0.009002872212170044,
+            "sd": 0.002145557921362986
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        },
+        "weight_ward_tie_hard": {
+          "symmetry_residual": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "heldout_mse": {
+            "mean": 0.010503816488661822,
+            "sd": 0.001772187916513449
+          },
+          "transfer_mse": {
+            "mean": 0.014380408347608703,
+            "sd": 0.0032530911269955313
+          },
+          "params": {
+            "mean": 181.0,
+            "sd": 0.0
+          }
+        }
+      },
+      "paired_effects": {
+        "average_tie_add_hard_symmetry": {
+          "ratio_of_means": 100.0,
+          "per_seed_mean": 100.0,
+          "per_seed_sd": 0.0,
+          "positive": 5,
+          "negative": 0
+        },
+        "average_tie_add_hard_mse": {
+          "ratio_of_means": 4.586084792760692,
+          "per_seed_mean": 5.363284016193852,
+          "per_seed_sd": 10.58187356288291,
+          "positive": 4,
+          "negative": 1
+        },
+        "ward_tie_add_hard_symmetry": {
+          "ratio_of_means": 100.0,
+          "per_seed_mean": 100.0,
+          "per_seed_sd": 0.0,
+          "positive": 5,
+          "negative": 0
+        },
+        "ward_tie_add_hard_mse": {
+          "ratio_of_means": 8.650368892365146,
+          "per_seed_mean": 5.28164807586388,
+          "per_seed_sd": 15.301890630968428,
+          "positive": 3,
+          "negative": 2
+        },
+        "average_to_ward_no_hard_symmetry": {
+          "ratio_of_means": 21.614139551921895,
+          "per_seed_mean": 21.272657651411674,
+          "per_seed_sd": 26.22714391176447,
+          "positive": 4,
+          "negative": 1
+        },
+        "average_to_ward_no_hard_mse": {
+          "ratio_of_means": 8.926937959547354,
+          "per_seed_mean": 6.78694506343748,
+          "per_seed_sd": 16.800846368357348,
+          "positive": 2,
+          "negative": 3
+        }
+      },
+      "max_parameter_differences": {
+        "oracle_vs_spectral_average_max_param_diff": 0.0,
+        "oracle_vs_spectral_ward_max_param_diff": 0.0,
+        "spectral_average_vs_ward_max_param_diff": 0.0
+      },
+      "support_ari_average_vs_ward_mean": null
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "sem": [
+    {
+      "N": 5,
+      "pressure_dof": 25,
+      "div_residual": 6.498986395567941e-15,
+      "pressure_mean": 6.505213034913028e-19,
+      "p_L2_error": 0.002046568519417757,
+      "u_L2_error": 0.002474489870031677,
+      "rot2_residual": 1.015207925743645e-15
+    },
+    {
+      "N": 7,
+      "pressure_dof": 49,
+      "div_residual": 1.1944036410848317e-14,
+      "pressure_mean": 1.0842021724855052e-19,
+      "p_L2_error": 3.1016656631852796e-05,
+      "u_L2_error": 0.0003224205131826868,
+      "rot2_residual": 4.939772791687056e-16
+    },
+    {
+      "N": 9,
+      "pressure_dof": 81,
+      "div_residual": 1.3602661699118854e-14,
+      "pressure_mean": -3.279711571768651e-18,
+      "p_L2_error": 2.6726966368788777e-07,
+      "u_L2_error": 0.00032035857805295937,
+      "rot2_residual": 1.0404133825175664e-15
+    },
+    {
+      "N": 11,
+      "pressure_dof": 121,
+      "div_residual": 8.850873838454046e-15,
+      "pressure_mean": 7.392903563635538e-18,
+      "p_L2_error": 1.4995316150833688e-09,
+      "u_L2_error": 0.00032035842723263384,
+      "rot2_residual": 1.4126131269369045e-15
+    }
+  ],
+  "structures": {
+    "C1_burgers_odd_residual": 9.544035867522303e-15,
+    "C3_wave_odd_residual": 2.1648901405887326e-17,
+    "C2_poisson_rot3_residual": 1.6626847803907938e-15,
+    "note": "All residuals at machine precision; structure labels are exact invariants."
+  },
+  "verdict": "PASS"
+}

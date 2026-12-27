@@ -1,0 +1,98 @@
+{
+  "experiment": "EXP-0013",
+  "cases": {
+    "S1_burgers_low_viscosity": {
+      "n": 5,
+      "symmetry_residual_plain_mean": 0.004354904809018188,
+      "symmetry_residual_hard_mean": 8.933090688990127e-09,
+      "heldout_mse_plain_mean": 0.0011019483621440066,
+      "heldout_mse_hard_mean": 0.0011099971491312294,
+      "symmetry_effect": {
+        "ratio_of_means": 99.99979487288286,
+        "ci95": [
+          99.999505662721,
+          99.99987751808243
+        ],
+        "per_seed_mean": 99.99968018516442,
+        "per_seed_sd": 0.00032759130172125525,
+        "positive": 5,
+        "negative": 0
+      },
+      "heldout_mse_effect": {
+        "ratio_of_means": -0.7304141703666334,
+        "ci95": [
+          -2.043117465460953,
+          0.41896763800179926
+        ],
+        "per_seed_mean": -0.7508105095965201,
+        "per_seed_sd": 1.5455523241393996,
+        "positive": 2,
+        "negative": 3
+      },
+      "weight_average_tie_symmetry_mean": 0.007922100920885024,
+      "weight_ward_tie_symmetry_mean": 0.008452333132524893
+    },
+    "S2_poisson_m5": {
+      "n": 5,
+      "symmetry_residual_plain_mean": 1.071525162094968,
+      "symmetry_residual_hard_mean": 5.382589612862861e-07,
+      "heldout_mse_plain_mean": 0.0504824437904602,
+      "heldout_mse_hard_mean": 0.03098014636954539,
+      "symmetry_effect": {
+        "ratio_of_means": 99.99994976702551,
+        "ci95": [
+          99.9999334868269,
+          99.99996483164455
+        ],
+        "per_seed_mean": 99.9999477878598,
+        "per_seed_sd": 1.9378246206303822e-05,
+        "positive": 5,
+        "negative": 0
+      },
+      "heldout_mse_effect": {
+        "ratio_of_means": 38.631841005684855,
+        "ci95": [
+          7.777395858136282,
+          69.62328071864046
+        ],
+        "per_seed_mean": 38.750885326297364,
+        "per_seed_sd": 39.06829106245546,
+        "positive": 5,
+        "negative": 0
+      },
+      "weight_average_tie_symmetry_mean": 1.100668923375741,
+      "weight_ward_tie_symmetry_mean": 0.9357681105065552
+    },
+    "S3_darcy_sem_N11": {
+      "n": 5,
+      "symmetry_residual_plain_mean": 0.1184560539686983,
+      "symmetry_residual_hard_mean": 0.0,
+      "heldout_mse_plain_mean": 0.0010066234590848564,
+      "heldout_mse_hard_mean": 0.00017022556679345988,
+      "symmetry_effect": {
+        "ratio_of_means": 100.0,
+        "ci95": [
+          100.0,
+          100.0
+        ],
+        "per_seed_mean": 100.0,
+        "per_seed_sd": 0.0,
+        "positive": 5,
+        "negative": 0
+      },
+      "heldout_mse_effect": {
+        "ratio_of_means": 83.08944965894042,
+        "ci95": [
+          76.261672967931,
+          88.66262889593435
+        ],
+        "per_seed_mean": 81.68727385826936,
+        "per_seed_sd": 8.93185053467291,
+        "positive": 5,
+        "negative": 0
+      },
+      "weight_average_tie_symmetry_mean": 0.10326885822886303,
+      "weight_ward_tie_symmetry_mean": 0.09666356077660164
+    }
+  }
+}

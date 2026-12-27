@@ -1,0 +1,1702 @@
+[
+  {
+    "experiment": "EXP-0012",
+    "case": "C1",
+    "case_family": "C1_burgers",
+    "seed": 0,
+    "structure": "parity",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.024788534889648866,
+        "heldout_mse": 0.0029285601971677363,
+        "transfer_mse": 0.013533902567936776,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 2.939258159065873e-09,
+        "heldout_mse": 0.003199768761789654,
+        "transfer_mse": 0.014227987221475256,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 2.939258159065873e-09,
+        "heldout_mse": 0.003199768761789654,
+        "transfer_mse": 0.014227987221475256,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 2.939258159065873e-09,
+        "heldout_mse": 0.003199768761789654,
+        "transfer_mse": 0.014227987221475256,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.02993855156671908,
+        "heldout_mse": 0.003090871449291913,
+        "transfer_mse": 0.01368085534458539,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.022454755465519675,
+        "heldout_mse": 0.0032126860209164823,
+        "transfer_mse": 0.014082719135148263,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 1.1312829343769434e-08,
+        "heldout_mse": 0.003256705008471638,
+        "transfer_mse": 0.014123825481751832,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 5.1371707051279074e-09,
+        "heldout_mse": 0.0031059921368243003,
+        "transfer_mse": 0.013881518200930646,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 4.538
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C1",
+    "case_family": "C1_burgers",
+    "seed": 1,
+    "structure": "parity",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.05980727799699443,
+        "heldout_mse": 0.003052706919088444,
+        "transfer_mse": 0.011178877765153125,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.098695572643479e-08,
+        "heldout_mse": 0.003021912133838075,
+        "transfer_mse": 0.010933370193700977,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.098695572643479e-08,
+        "heldout_mse": 0.003021912133838075,
+        "transfer_mse": 0.010933370193700977,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.098695572643479e-08,
+        "heldout_mse": 0.003021912133838075,
+        "transfer_mse": 0.010933370193700977,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.04163868423738315,
+        "heldout_mse": 0.0030696488877473994,
+        "transfer_mse": 0.01071713144679637,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.04827712523256846,
+        "heldout_mse": 0.003076240746995508,
+        "transfer_mse": 0.010828119578368059,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 3.0215913694026943e-09,
+        "heldout_mse": 0.0030244452082815103,
+        "transfer_mse": 0.010810474215781825,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.0028719747899731e-08,
+        "heldout_mse": 0.003020796670743445,
+        "transfer_mse": 0.010699744778406862,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.575
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C1",
+    "case_family": "C1_burgers",
+    "seed": 2,
+    "structure": "parity",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.05050478515456293,
+        "heldout_mse": 0.0026633333423091246,
+        "transfer_mse": 0.011425606060540508,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.0607354637308302e-08,
+        "heldout_mse": 0.0026645455591092276,
+        "transfer_mse": 0.011372534916989446,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.0607354637308302e-08,
+        "heldout_mse": 0.0026645455591092276,
+        "transfer_mse": 0.011372534916989446,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.0607354637308302e-08,
+        "heldout_mse": 0.0026645455591092276,
+        "transfer_mse": 0.011372534916989446,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.05378711940723974,
+        "heldout_mse": 0.002757944654243806,
+        "transfer_mse": 0.011079308651774662,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.05367016869389462,
+        "heldout_mse": 0.0027231056108979676,
+        "transfer_mse": 0.01118565101800223,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 5.8971738962014e-09,
+        "heldout_mse": 0.002670829732781524,
+        "transfer_mse": 0.011091858919295957,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.5320706494311766e-08,
+        "heldout_mse": 0.0026723980984912667,
+        "transfer_mse": 0.011127653381729982,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.237
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C1",
+    "case_family": "C1_burgers",
+    "seed": 3,
+    "structure": "parity",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.047056496859793226,
+        "heldout_mse": 0.002674356267202792,
+        "transfer_mse": 0.011963534895257415,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 7.312053436526375e-09,
+        "heldout_mse": 0.0027374004320360554,
+        "transfer_mse": 0.012182757165956437,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 7.312053436526375e-09,
+        "heldout_mse": 0.0027374004320360554,
+        "transfer_mse": 0.012182757165956437,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 7.312053436526375e-09,
+        "heldout_mse": 0.0027374004320360554,
+        "transfer_mse": 0.012182757165956437,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.03913013296797477,
+        "heldout_mse": 0.0027310793529637576,
+        "transfer_mse": 0.011563916808205954,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.03999133365329267,
+        "heldout_mse": 0.002830982932519977,
+        "transfer_mse": 0.011837345260610808,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 7.167435829500557e-09,
+        "heldout_mse": 0.0027677055746844533,
+        "transfer_mse": 0.01232439063717521,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.0185711913399295e-08,
+        "heldout_mse": 0.0028223357915137816,
+        "transfer_mse": 0.01243389341495134,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.221
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C1",
+    "case_family": "C1_burgers",
+    "seed": 4,
+    "structure": "parity",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.056436578110990725,
+        "heldout_mse": 0.003318686288061674,
+        "transfer_mse": 0.01109340124532029,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.087438769143229e-08,
+        "heldout_mse": 0.003047775565282372,
+        "transfer_mse": 0.011138648756023162,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.087438769143229e-08,
+        "heldout_mse": 0.003047775565282372,
+        "transfer_mse": 0.011138648756023162,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.087438769143229e-08,
+        "heldout_mse": 0.003047775565282372,
+        "transfer_mse": 0.011138648756023162,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.061340689883929794,
+        "heldout_mse": 0.0031364555416202693,
+        "transfer_mse": 0.0106885341857402,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.056419920305827334,
+        "heldout_mse": 0.0030490092616514935,
+        "transfer_mse": 0.010640364777629778,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 9.5282458828749e-09,
+        "heldout_mse": 0.0029628883206930206,
+        "transfer_mse": 0.010749027001456279,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.2394502269447741e-08,
+        "heldout_mse": 0.002908146580947305,
+        "transfer_mse": 0.010675991676846183,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 4.88
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C2",
+    "case_family": "C2_poisson_disk",
+    "seed": 0,
+    "structure": "angular_order",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 1.5015644335293903,
+        "heldout_mse": 0.07926918979058108,
+        "transfer_mse": 0.06717727157119885,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 2.987706475457724e-07,
+        "heldout_mse": 0.0022419740007719627,
+        "transfer_mse": 0.14896583349843423,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 2.987706475457724e-07,
+        "heldout_mse": 0.0022419740007719627,
+        "transfer_mse": 0.14896583349843423,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 2.987706475457724e-07,
+        "heldout_mse": 0.0022419740007719627,
+        "transfer_mse": 0.14896583349843423,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 1.1533044841296407,
+        "heldout_mse": 0.09022425353129668,
+        "transfer_mse": 0.06502613677352044,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 1.359215039772905,
+        "heldout_mse": 0.08290309346881253,
+        "transfer_mse": 0.06668292119771202,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 2.809469333063591e-07,
+        "heldout_mse": 0.003874962729190345,
+        "transfer_mse": 0.14512115446364549,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 2.5677008827938407e-07,
+        "heldout_mse": 0.0041660604731094016,
+        "transfer_mse": 0.14478528121288603,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 4.028
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C2",
+    "case_family": "C2_poisson_disk",
+    "seed": 1,
+    "structure": "angular_order",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.13657059010558198,
+        "heldout_mse": 0.007659928493777927,
+        "transfer_mse": 0.1337022792195683,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 2.7928101561526237e-07,
+        "heldout_mse": 0.002717642443839489,
+        "transfer_mse": 0.148201865542596,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 2.7928101561526237e-07,
+        "heldout_mse": 0.002717642443839489,
+        "transfer_mse": 0.148201865542596,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 2.7928101561526237e-07,
+        "heldout_mse": 0.002717642443839489,
+        "transfer_mse": 0.148201865542596,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 1.494901059832658,
+        "heldout_mse": 0.0816245279361229,
+        "transfer_mse": 0.07030570510673995,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 1.05273977593046,
+        "heldout_mse": 0.06191332742778407,
+        "transfer_mse": 0.0695278197618235,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 2.38810862306059e-07,
+        "heldout_mse": 0.0012479511982329474,
+        "transfer_mse": 0.15253790429721562,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 2.2600730482797098e-07,
+        "heldout_mse": 0.0034064401347253886,
+        "transfer_mse": 0.14659708335458232,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 4.5
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C2",
+    "case_family": "C2_poisson_disk",
+    "seed": 2,
+    "structure": "angular_order",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.30842012029970967,
+        "heldout_mse": 0.05930101880816251,
+        "transfer_mse": 0.06899560644468945,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.714049845996406e-07,
+        "heldout_mse": 0.002737451501241855,
+        "transfer_mse": 0.15061396162669347,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.714049845996406e-07,
+        "heldout_mse": 0.002737451501241855,
+        "transfer_mse": 0.15061396162669347,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.714049845996406e-07,
+        "heldout_mse": 0.002737451501241855,
+        "transfer_mse": 0.15061396162669347,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 1.13619420155838,
+        "heldout_mse": 0.08955457828901947,
+        "transfer_mse": 0.0651514752728321,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.924223863422131,
+        "heldout_mse": 0.09012159562164904,
+        "transfer_mse": 0.06509291192548441,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 2.663315254488215e-07,
+        "heldout_mse": 0.001296827034159117,
+        "transfer_mse": 0.1540139221882485,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 2.487912606205976e-07,
+        "heldout_mse": 0.00467318406975233,
+        "transfer_mse": 0.1449899854899152,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 4.197
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C2",
+    "case_family": "C2_poisson_disk",
+    "seed": 3,
+    "structure": "angular_order",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.15799756649983465,
+        "heldout_mse": 0.0073528975506725516,
+        "transfer_mse": 0.13400936730228608,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 2.6175844584488107e-07,
+        "heldout_mse": 0.0036171364439554037,
+        "transfer_mse": 0.1518524928796168,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 2.6175844584488107e-07,
+        "heldout_mse": 0.0036171364439554037,
+        "transfer_mse": 0.1518524928796168,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 2.6175844584488107e-07,
+        "heldout_mse": 0.0036171364439554037,
+        "transfer_mse": 0.1518524928796168,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.3022191093160527,
+        "heldout_mse": 0.09119615262635189,
+        "transfer_mse": 0.06983279613319986,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.7543377058598484,
+        "heldout_mse": 0.09126369369759453,
+        "transfer_mse": 0.07852139645400233,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 2.981137335650307e-07,
+        "heldout_mse": 0.004330532016539275,
+        "transfer_mse": 0.15198470322831983,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 2.5554597632316927e-07,
+        "heldout_mse": 0.0045026236684657115,
+        "transfer_mse": 0.15208592172107377,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 4.495
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C2",
+    "case_family": "C2_poisson_disk",
+    "seed": 4,
+    "structure": "angular_order",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 1.2183094856190473,
+        "heldout_mse": 0.08391083943494046,
+        "transfer_mse": 0.06699782979933455,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 2.2170044393269577e-07,
+        "heldout_mse": 0.002275498748085263,
+        "transfer_mse": 0.1526677330788216,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 2.2170044393269577e-07,
+        "heldout_mse": 0.002275498748085263,
+        "transfer_mse": 0.1526677330788216,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 2.2170044393269577e-07,
+        "heldout_mse": 0.002275498748085263,
+        "transfer_mse": 0.1526677330788216,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.9099374217957648,
+        "heldout_mse": 0.0889778012609805,
+        "transfer_mse": 0.06530371289024411,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 1.1127753945315997,
+        "heldout_mse": 0.08535153218124313,
+        "transfer_mse": 0.06768003853127356,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 3.567900974202005e-07,
+        "heldout_mse": 0.0024717243936448314,
+        "transfer_mse": 0.1513897898169617,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 3.089332149618087e-07,
+        "heldout_mse": 0.0006666462659875202,
+        "transfer_mse": 0.15413352660861007,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 5.092
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C3",
+    "case_family": "C3_wave",
+    "seed": 0,
+    "structure": "parity_conservation",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.050830194646953666,
+        "heldout_mse": 0.011244981921624063,
+        "transfer_mse": 0.5992657208181158,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.9216890233171366e-08,
+        "heldout_mse": 0.00707642413423053,
+        "transfer_mse": 0.6247529920644869,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.9216890233171366e-08,
+        "heldout_mse": 0.00707642413423053,
+        "transfer_mse": 0.6247529920644869,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.9216890233171366e-08,
+        "heldout_mse": 0.00707642413423053,
+        "transfer_mse": 0.6247529920644869,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.027337887472462956,
+        "heldout_mse": 0.04066743000147218,
+        "transfer_mse": 0.5707990597988147,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.037226425161568835,
+        "heldout_mse": 0.01018135178039346,
+        "transfer_mse": 0.6212313335224298,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 3.554514431100107e-08,
+        "heldout_mse": 0.007006254434022106,
+        "transfer_mse": 0.619714451406149,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.2747478723655988e-08,
+        "heldout_mse": 0.0030178752773877943,
+        "transfer_mse": 0.6412371987759069,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.083
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C3",
+    "case_family": "C3_wave",
+    "seed": 1,
+    "structure": "parity_conservation",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.06191832185662736,
+        "heldout_mse": 0.0067520728249107825,
+        "transfer_mse": 0.6331524288479113,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.874662387794916e-08,
+        "heldout_mse": 0.0003954666049759889,
+        "transfer_mse": 0.6806812820653683,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.874662387794916e-08,
+        "heldout_mse": 0.0003954666049759889,
+        "transfer_mse": 0.6806812820653683,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.874662387794916e-08,
+        "heldout_mse": 0.0003954666049759889,
+        "transfer_mse": 0.6806812820653683,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.05886321499187102,
+        "heldout_mse": 0.017012727928020444,
+        "transfer_mse": 0.5916207352816547,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.07970925525762534,
+        "heldout_mse": 0.01586816190067069,
+        "transfer_mse": 0.5890504338596867,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 2.333280371958043e-08,
+        "heldout_mse": 0.007034255681890419,
+        "transfer_mse": 0.6218167931258167,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.6946443751165653e-08,
+        "heldout_mse": 0.0015386574749139538,
+        "transfer_mse": 0.657941282162096,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.165
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C3",
+    "case_family": "C3_wave",
+    "seed": 2,
+    "structure": "parity_conservation",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.16950898055407132,
+        "heldout_mse": 0.008480428819622545,
+        "transfer_mse": 0.6728131133878977,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 6.385178702761891e-09,
+        "heldout_mse": 0.0001499396662101402,
+        "transfer_mse": 0.6856639038817585,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 6.385178702761891e-09,
+        "heldout_mse": 0.0001499396662101402,
+        "transfer_mse": 0.6856639038817585,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 6.385178702761891e-09,
+        "heldout_mse": 0.0001499396662101402,
+        "transfer_mse": 0.6856639038817585,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.10183511956676207,
+        "heldout_mse": 0.01369710277664458,
+        "transfer_mse": 0.6201978508841461,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.06727653748148776,
+        "heldout_mse": 0.010056843197280153,
+        "transfer_mse": 0.6510078650662162,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 6.490851482359184e-09,
+        "heldout_mse": 0.003226624016794923,
+        "transfer_mse": 0.6714588593307755,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.7967782432613077e-08,
+        "heldout_mse": 6.989275808323556e-05,
+        "transfer_mse": 0.6892531995694174,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 2.87
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C3",
+    "case_family": "C3_wave",
+    "seed": 3,
+    "structure": "parity_conservation",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.15046961538704937,
+        "heldout_mse": 0.006313006763759137,
+        "transfer_mse": 0.6432701063311013,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.675398494758601e-08,
+        "heldout_mse": 9.659115750171391e-05,
+        "transfer_mse": 0.6914254414666381,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.675398494758601e-08,
+        "heldout_mse": 9.659115750171391e-05,
+        "transfer_mse": 0.6914254414666381,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.675398494758601e-08,
+        "heldout_mse": 9.659115750171391e-05,
+        "transfer_mse": 0.6914254414666381,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.10711532802487231,
+        "heldout_mse": 0.014507955856882006,
+        "transfer_mse": 0.6356245184799084,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.11432125480131941,
+        "heldout_mse": 0.02990820209075127,
+        "transfer_mse": 0.6284279470497198,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 3.0328698699219176e-08,
+        "heldout_mse": 0.000608370311840828,
+        "transfer_mse": 0.6729661368508554,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 8.979517613970526e-09,
+        "heldout_mse": 0.0001282061622045445,
+        "transfer_mse": 0.689530932046944,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.206
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C3",
+    "case_family": "C3_wave",
+    "seed": 4,
+    "structure": "parity_conservation",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.06048884060985932,
+        "heldout_mse": 0.008453304564624411,
+        "transfer_mse": 0.6474882838163369,
+        "params": 481
+      },
+      "oracle_hard": {
+        "symmetry_residual": 1.892761866632467e-08,
+        "heldout_mse": 0.0014504017733266274,
+        "transfer_mse": 0.6925634130147371,
+        "params": 481
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 1.892761866632467e-08,
+        "heldout_mse": 0.0014504017733266274,
+        "transfer_mse": 0.6925634130147371,
+        "params": 481
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 1.892761866632467e-08,
+        "heldout_mse": 0.0014504017733266274,
+        "transfer_mse": 0.6925634130147371,
+        "params": 481
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.07598408478439878,
+        "heldout_mse": 0.027902892342642014,
+        "transfer_mse": 0.5958133812780089,
+        "params": 161
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.06201235124209026,
+        "heldout_mse": 0.010627469469308648,
+        "transfer_mse": 0.648522024893969,
+        "params": 161
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 1.0737027394123693e-08,
+        "heldout_mse": 0.005421654384398476,
+        "transfer_mse": 0.6558107127755433,
+        "params": 161
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 1.272047633995087e-08,
+        "heldout_mse": 0.007100559583013065,
+        "transfer_mse": 0.6489832790616189,
+        "params": 161
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": 1.0,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.038
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C4",
+    "case_family": "C4_darcy_sem",
+    "seed": 0,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.12412711879644722,
+        "heldout_mse": 0.0016724675508251585,
+        "transfer_mse": 0.028995151453361755,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0003176354446413268,
+        "transfer_mse": 0.028471122785157697,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0003176354446413268,
+        "transfer_mse": 0.028471122785157697,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0003176354446413268,
+        "transfer_mse": 0.028471122785157697,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.14041577767850658,
+        "heldout_mse": 0.0018191847958387603,
+        "transfer_mse": 0.03274234274815485,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.18509431155098502,
+        "heldout_mse": 0.001743717033468123,
+        "transfer_mse": 0.030512263544138385,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002833476009227088,
+        "transfer_mse": 0.029707581497029716,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0001075393582404381,
+        "transfer_mse": 0.026811402882333756,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.686
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C4",
+    "case_family": "C4_darcy_sem",
+    "seed": 1,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.06673638805424018,
+        "heldout_mse": 0.0008918000512714762,
+        "transfer_mse": 0.028025298880360327,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002098513657353565,
+        "transfer_mse": 0.027043707731150605,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002098513657353565,
+        "transfer_mse": 0.027043707731150605,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002098513657353565,
+        "transfer_mse": 0.027043707731150605,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.03173074763380727,
+        "heldout_mse": 0.0014619076780308835,
+        "transfer_mse": 0.027074737687503524,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.056144975183158044,
+        "heldout_mse": 0.0018550636621697592,
+        "transfer_mse": 0.029757794195204752,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0005679490849396446,
+        "transfer_mse": 0.028776776275340855,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0004546540202692858,
+        "transfer_mse": 0.028019433468030756,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.931
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C4",
+    "case_family": "C4_darcy_sem",
+    "seed": 2,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.12017023415784293,
+        "heldout_mse": 0.0013703169056252299,
+        "transfer_mse": 0.02896192402089589,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00022213455101654207,
+        "transfer_mse": 0.027131165911772864,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00022213455101654207,
+        "transfer_mse": 0.027131165911772864,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00022213455101654207,
+        "transfer_mse": 0.027131165911772864,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.14337438964206595,
+        "heldout_mse": 0.0022308340165209622,
+        "transfer_mse": 0.031978809570370706,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.12316053001965993,
+        "heldout_mse": 0.004353176597747402,
+        "transfer_mse": 0.02950518689730095,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00041068432373186047,
+        "transfer_mse": 0.027578461063246257,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002858673961667869,
+        "transfer_mse": 0.025603058984020804,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.356
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C4",
+    "case_family": "C4_darcy_sem",
+    "seed": 3,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.08393944489416544,
+        "heldout_mse": 0.0011775274465317589,
+        "transfer_mse": 0.030785177354255545,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002882907974929602,
+        "transfer_mse": 0.028321053508125436,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002882907974929602,
+        "transfer_mse": 0.028321053508125436,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0002882907974929602,
+        "transfer_mse": 0.028321053508125436,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.08021335855826088,
+        "heldout_mse": 0.002693050109041726,
+        "transfer_mse": 0.032437657105448325,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.05947509916666641,
+        "heldout_mse": 0.0022171518495461605,
+        "transfer_mse": 0.032361425414086986,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0008683925639150696,
+        "transfer_mse": 0.029901948353967773,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0006987978517693037,
+        "transfer_mse": 0.02936145988270588,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.029
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C4",
+    "case_family": "C4_darcy_sem",
+    "seed": 4,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.3049841376784407,
+        "heldout_mse": 0.0014980441847430924,
+        "transfer_mse": 0.029134821368847465,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 8.608493907591552e-05,
+        "transfer_mse": 0.027067569359710858,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 8.608493907591552e-05,
+        "transfer_mse": 0.027067569359710858,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 8.608493907591552e-05,
+        "transfer_mse": 0.027067569359710858,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.05749642847203131,
+        "heldout_mse": 0.001281376957395,
+        "transfer_mse": 0.030873493869673963,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.22585795074843976,
+        "heldout_mse": 0.0009961141070358235,
+        "transfer_mse": 0.02868222882041186,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.000118632896289133,
+        "transfer_mse": 0.026850609310109665,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.0005833033743053054,
+        "transfer_mse": 0.029380228008341197,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.043
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C5",
+    "case_family": "C5_darcy_source",
+    "seed": 0,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.5881730285215225,
+        "heldout_mse": 0.011502610530128129,
+        "transfer_mse": 0.010694216360574242,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.009961084360895283,
+        "transfer_mse": 0.014985462906574265,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.009961084360895283,
+        "transfer_mse": 0.014985462906574265,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.009961084360895283,
+        "transfer_mse": 0.014985462906574265,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.4153409012476508,
+        "heldout_mse": 0.015012985034312629,
+        "transfer_mse": 0.010568943778733025,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.31162412246319543,
+        "heldout_mse": 0.015381677538198534,
+        "transfer_mse": 0.011562658383819343,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.01468562293701077,
+        "transfer_mse": 0.02167158609561218,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.012716022082039927,
+        "transfer_mse": 0.018451968593558972,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.118
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C5",
+    "case_family": "C5_darcy_source",
+    "seed": 1,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.2680754475729936,
+        "heldout_mse": 0.01182339826085482,
+        "transfer_mse": 0.008061828083262366,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.008258389959150639,
+        "transfer_mse": 0.010274127587618715,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.008258389959150639,
+        "transfer_mse": 0.010274127587618715,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.008258389959150639,
+        "transfer_mse": 0.010274127587618715,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.4089107535826954,
+        "heldout_mse": 0.009242739503198486,
+        "transfer_mse": 0.007745031040253278,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.1745504824375341,
+        "heldout_mse": 0.009464166819308287,
+        "transfer_mse": 0.007046897324761324,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.009741924955671579,
+        "transfer_mse": 0.012562953231229596,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.01048258176434729,
+        "transfer_mse": 0.015718243045975643,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.297
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C5",
+    "case_family": "C5_darcy_source",
+    "seed": 2,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.6146464052445652,
+        "heldout_mse": 0.007137045880654532,
+        "transfer_mse": 0.006201206293566406,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00828449734274202,
+        "transfer_mse": 0.009976431426091966,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00828449734274202,
+        "transfer_mse": 0.009976431426091966,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.00828449734274202,
+        "transfer_mse": 0.009976431426091966,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.6830285683820175,
+        "heldout_mse": 0.009772226551792043,
+        "transfer_mse": 0.008073774871517714,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.5470110542976753,
+        "heldout_mse": 0.010828608974811225,
+        "transfer_mse": 0.008222302529473906,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.007536773316756509,
+        "transfer_mse": 0.010779237271743573,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.009733088108247539,
+        "transfer_mse": 0.011773023263273221,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.134
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C5",
+    "case_family": "C5_darcy_source",
+    "seed": 3,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.3140615480411325,
+        "heldout_mse": 0.008885223162631862,
+        "transfer_mse": 0.008268625741622734,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.010911825895039404,
+        "transfer_mse": 0.013173263292113166,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.010911825895039404,
+        "transfer_mse": 0.013173263292113166,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.010911825895039404,
+        "transfer_mse": 0.013173263292113166,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.38006068118285774,
+        "heldout_mse": 0.009553054225367697,
+        "transfer_mse": 0.007866885300321142,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.4432727152402433,
+        "heldout_mse": 0.007246844264564525,
+        "transfer_mse": 0.007166359027951848,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.009009801760193701,
+        "transfer_mse": 0.010153408577898222,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.008052183121899231,
+        "transfer_mse": 0.0104065726420072,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 3.353
+  },
+  {
+    "experiment": "EXP-0012",
+    "case": "C5",
+    "case_family": "C5_darcy_source",
+    "seed": 4,
+    "structure": "rot2",
+    "teacher_mode": null,
+    "distillation": false,
+    "epochs": 300,
+    "branches": {
+      "plain": {
+        "symmetry_residual": 0.4802895241292488,
+        "heldout_mse": 0.020901614867235258,
+        "transfer_mse": 0.015522872836614177,
+        "params": 501
+      },
+      "oracle_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.016868393510461644,
+        "transfer_mse": 0.014956524141389047,
+        "params": 501
+      },
+      "spectral_average_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.016868393510461644,
+        "transfer_mse": 0.014956524141389047,
+        "params": 501
+      },
+      "spectral_ward_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.016868393510461644,
+        "transfer_mse": 0.014956524141389047,
+        "params": 501
+      },
+      "weight_average_tie": {
+        "symmetry_residual": 0.36088987186726984,
+        "heldout_mse": 0.019546756749556724,
+        "transfer_mse": 0.01315722299761198,
+        "params": 181
+      },
+      "weight_ward_tie": {
+        "symmetry_residual": 0.28583666439321126,
+        "heldout_mse": 0.014571088312620736,
+        "transfer_mse": 0.011016143794843801,
+        "params": 181
+      },
+      "weight_average_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.019258546398557324,
+        "transfer_mse": 0.016922084245914785,
+        "params": 181
+      },
+      "weight_ward_tie_hard": {
+        "symmetry_residual": 0.0,
+        "heldout_mse": 0.011535207366775125,
+        "transfer_mse": 0.015552234193228482,
+        "params": 181
+      }
+    },
+    "equality": {
+      "oracle_vs_spectral_average_max_param_diff": 0.0,
+      "oracle_vs_spectral_ward_max_param_diff": 0.0,
+      "spectral_average_vs_ward_max_param_diff": 0.0,
+      "spectral_support_ari_average_vs_ward": null,
+      "support_labels_used_to_select_final_operator": false
+    },
+    "wall_seconds": 4.199
+  }
+]
